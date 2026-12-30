@@ -96,7 +96,7 @@ var UI = (function () {
   const escribir = () => `<button class="boton teclear" data-a="teclear" data-tip="También con la barra espaciadora">${S.img('codigo', 40)}<span><b>Escribir código</b><small>+${num(m.clic())} por pulsación</small></span></button>`;
 
   // ---------- pestañas ----------
-  const TABS = [['ias', 'IAs', 'chatbot'], ['mejoras', 'Mejoras', 'mejora'], ['id', 'I+D', 'id'], ['gente', 'Gente', 'gente'], ['marketing', 'Marketing', 'megafono'], ['catalogo', 'Catálogo', 'catalogo'], ['logros', 'Logros', 'trofeo'], ['pivotar', 'Pivotar', 'slop']];
+  const TABS = [['ias', 'IAs', 'chatbot'], ['mejoras', 'Mejoras', 'mejora'], ['id', 'I+D', 'id'], ['gente', 'Gente', 'gente'], ['marketing', 'Promo', 'megafono'], ['catalogo', 'Catálogo', 'catalogo'], ['logros', 'Logros', 'trofeo'], ['pivotar', 'Pivotar', 'slop']];
   function avisoTab(t) {
     const E = m.E; switch (t) {
       case 'mejoras': return F.mejoras.filter(u => m.mejVisible(u) && E.din.gte(u.c)).length;
@@ -254,7 +254,7 @@ var UI = (function () {
       case 'publicar': { SONIDO.fx('publicar', d.nota); const ya = performance.now(); if (ya > resenaT - 2500 || d.nuevo || d.nota >= 95) { resena = d; resenaT = ya + 6500; } break; }
       case 'ambicion': brindis('Ambición nueva: ' + m.nomAmb(d), 'estrella'); if (m.E.ambSel === d - 1 && !(m.M.auto.ambicion)) { } break;
       case 'logro': SONIDO.fx('logro'); brindis('Logro: ' + d[0], 'trofeo', 'largo'); break; case 'suceso': SONIDO.fx(d.id === 'escandalo' ? 'mal' : 'aviso'); break;
-      case 'persona': SONIDO.fx('logro'); brindis(d.n + ' se une al estudio', S.persona(d), 'largo'); break; case 'nivel': brindis(m.GENTE[d.id].n + ' sube a nivel ' + d.n, S.persona(m.GENTE[d.id])); SONIDO.fx('mejora'); break;
+      case 'persona': SONIDO.fx('logro'); brindis(d.n + ' se une al estudio', S.persona(d), 'largo'); break; case 'nivel': if (d.n % 5) break; brindis(m.GENTE[d.id].n + ' sube a nivel ' + d.n, S.persona(m.GENTE[d.id])); SONIDO.fx('mejora'); break;
       case 'palabra': SONIDO.fx('logro'); brindis(d.n + ' superada: ' + d.p.toLowerCase(), d.ic, 'largo'); break; case 'gala': SONIDO.fx(d.gana ? 'logro' : 'mal'); brindis(d.gana ? 'Gala del año ' + d.ano + ': gana «' + d.nom + '» con un ' + d.nota + '. +3 % de ventas' : 'Gala del año ' + d.ano + ': gana la competencia con un ' + d.rival + '. Tú, ' + (d.nota || 'nada'), 'trofeo', 'largo'); break;
       case 'final': creditos(); break;
       case 'globo': ESCENA.lanzarGlobo(); break; case 'campana': SONIDO.fx('salto'); break; case 'moda': if (m.E.juegos) brindis('Nueva moda: ' + m.GEN[d.g].n + ' y ' + m.TEM[d.t].n, 'estrella'); break;
