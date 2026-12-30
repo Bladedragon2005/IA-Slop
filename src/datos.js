@@ -87,10 +87,10 @@ DATOS.coletillas = ['', '', '', '', ': Remake', ' 2', ': Edición de Oro', ' Onl
 
 DATOS.criticos = ['PíxelRoto', 'La Gaceta del Mando', 'Juegos y Croquetas', 'Meristasis', 'xX_Paco_Xx', 'La madre del CEO', 'Polígono Industrial', 'Revista Cartucho', 'Un bot de reseñas', 'El primo que sabe'];
 DATOS.criticas = {
-  horror: ['El protagonista tiene siete manos y ninguna sirve.', 'Me ha pedido perdón el propio juego.', 'He devuelto el juego y también el ordenador.', 'El tutorial dura más que mi matrimonio.', 'La voz del narrador se queda "pensando" a mitad de frase.', 'Compila. Es lo mejor que puedo decir.'],
-  flojo: ['Se deja jugar si miras hacia otro lado.', 'Huele a plantilla recalentada.', 'Todos los personajes dicen "¡Excelente pregunta!".', 'Lo jugué entero esperando que empezara.', 'Correcto, como una sopa de sobre.', 'El menú de pausa es lo más divertido.'],
-  bien: ['Sorprendentemente, tiene un juego dentro.', 'Una tarde estupenda, y luego otra.', 'Le sobran dedos, pero le sobra encanto.', 'No sé quién lo ha hecho, pero que le suban el sueldo.', 'He dicho "una partida más" a las cuatro de la mañana.', 'Los bugs son los secundarios mejor escritos.'],
-  genial: ['He llorado y no era una escena triste.', 'Mi gato lo ha recomendado a otros gatos.', 'Pónganle una estatua. Con cinco dedos, por favor.', 'Obra maestra. He llamado a mi ex para contárselo.', 'Si esto lo ha hecho una IA, que me sustituya ya.', 'Diez de diez. Once de diez con el parche.']
+  horror: ['El protagonista tiene siete manos y ninguna sirve.', 'Me ha pedido perdón el propio juego.', 'He devuelto el juego y también el ordenador.', 'El tutorial dura más que mi matrimonio.', 'La voz del narrador se queda "pensando" a mitad de frase.', 'Compila. Es lo mejor que puedo decir.', 'He jugado a pantallas de carga con más argumento.', 'El botón de saltar abre una encuesta.', 'Mi abuelo lo confundió con el correo no deseado.', 'Lo mejor es el silencio de después de desinstalarlo.', 'El jefe final se rinde antes de que llegues. Lo entiendo.', 'Hay una puerta. No se abre. Es el juego entero.', 'Se ha cerrado solo, y se lo agradezco.', 'El mapa es una foto de otro mapa.'],
+  flojo: ['Se deja jugar si miras hacia otro lado.', 'Huele a plantilla recalentada.', 'Todos los personajes dicen "¡Excelente pregunta!".', 'Lo jugué entero esperando que empezara.', 'Correcto, como una sopa de sobre.', 'El menú de pausa es lo más divertido.', 'No es malo. Tampoco es.', 'Lo he terminado por cortesía.', 'Tiene corazón, pero está mal colocado.', 'Buen juego para tener algo de fondo mientras juegas a otro.', 'La música es la misma del ascensor de mi trabajo.', 'El tutorial te felicita por respirar. Luego se acaba.', 'Recomendado si ya has visto toda la pared.', 'Se nota el esfuerzo de no esforzarse.'],
+  bien: ['Sorprendentemente, tiene un juego dentro.', 'Una tarde estupenda, y luego otra.', 'Le sobran dedos, pero le sobra encanto.', 'No sé quién lo ha hecho, pero que le suban el sueldo.', 'He dicho "una partida más" a las cuatro de la mañana.', 'Los bugs son los secundarios mejor escritos.', 'Iba a escribir la crítica ayer, pero estaba jugando.', 'Alguien ha cuidado cada píxel. Dadle un abrazo y vacaciones.', 'Me he saltado la cena. Dos veces.', 'El segundo nivel es mejor que casi todos los juegos.', 'Se me ha olvidado mirar el móvil. Eso ya es noticia.', 'Buenísimo hasta el final, y el final también.', 'Tiene más ideas que la reunión donde nació.', 'Por fin un cofre que merece abrirse.'],
+  genial: ['He llorado y no era una escena triste.', 'Mi gato lo ha recomendado a otros gatos.', 'Pónganle una estatua. Con cinco dedos, por favor.', 'Obra maestra. He llamado a mi ex para contárselo.', 'Si esto lo ha hecho una IA, que me sustituya ya.', 'Diez de diez. Once de diez con el parche.', 'He dejado mi trabajo. No por el juego, pero me ha dado valor.', 'Lo pondrán en los museos, al lado de la salida, para que duela.', 'He vuelto a creer en los menús.', 'Mi pueblo le ha dedicado una rotonda.', 'Quien haya hecho esto merece firmarlo con su nombre.', 'Me lo he pasado, lo he borrado y he vuelto a empezar llorando.', 'Los créditos se me han hecho cortos. ¿No falta gente?', 'Se lo he puesto a mi planta y ha echado una flor.']
 };
 
 // ---------- Mejoras que se compran con dinero ----------
@@ -227,7 +227,23 @@ DATOS.sucesos = [
   { id: 'nube', t: 'La nube está nublada', x: 'El proveedor lo llama "degradación parcial del servicio".', op: [
     ['Esperar', { prod: [0.6, 25], nota: 5 }, 'El equipo juega a su propio juego y encuentra fallos.'], ['Soplar', { prod: [1.25, 60] }, 'Contra todo pronóstico, funciona.']] },
   { id: 'gato', t: 'Un gato se ha subido al servidor principal', x: 'Ha escrito "ggggggggggg7" en producción.', op: [
-    ['Dejarlo ahí', { prod: [1.4, 75] }, 'El código del gato pasa todas las pruebas.'], ['Bajarlo con jamón', { hype: 20, fans: 0.05 }, 'El vídeo tiene cuatro millones de visitas.']] }
+    ['Dejarlo ahí', { prod: [1.4, 75] }, 'El código del gato pasa todas las pruebas.'], ['Bajarlo con jamón', { hype: 20, fans: 0.05 }, 'El vídeo tiene cuatro millones de visitas.']] },
+  { id: 'dominio', t: 'Se os ha olvidado renovar el dominio', x: 'Vuestra web es ahora una tienda de sombreros para caballos.', op: [
+    ['Comprar un sombrero', { dinero: -0.08, fans: 0.12 }, 'El caballo os sigue en redes. Y sus amigos.'], ['Asociarse con ellos', { venta: [1.5, 80] }, 'Edición especial con sombrero. Se agota.']] },
+  { id: 'becarios', t: 'Han llegado once becarios', x: 'Nadie los ha pedido. Traen mochila y muchísima ilusión.', op: [
+    ['Enseñarles bien', { prod: [0.75, 40], id: 0.45 }, 'En un mes te enseñan ellos.'], ['Darles la impresora', { bugs: 6, prod: [1.35, 60] }, 'La han arreglado y ahora programa.']] },
+  { id: 'speedrun', t: 'Alguien se ha pasado tu juego en 4 segundos', x: 'Atraviesa una pared, saluda al jefe final y salen los créditos.', op: [
+    ['Arreglar la pared', { bugs: -12, fans: -0.04 }, 'La comunidad guarda un minuto de silencio por la pared.'], ['Poner un cartel en la pared', { fans: 0.18 }, '"Atajo por aquí". Os adoran.']] },
+  { id: 'consultor', t: 'Ha venido un consultor', x: 'Trae 90 diapositivas. En la primera pone "Gracias".', op: [
+    ['Escucharlo entero', { prod: [0.65, 35], venta: [1.7, 90] }, 'Contra todo pronóstico, la 74 era buena.'], ['Enseñarle la salida de emergencia', { prod: [1.3, 60] }, 'La valora con un 4 sobre 5.']] },
+  { id: 'traduccion', t: 'La traducción ha salido regular', x: 'El dragón se llama ahora "Señor Lagarto Grande de Fuego Nº 2".', op: [
+    ['Dejarlo así', { hype: 30 }, 'Hay camisetas. Hay muchas camisetas.'], ['Pagar a una traductora', { dinero: -0.06, nota: 7 }, 'Arregla el texto, el argumento y tu forma de saludar. +7 de nota.']] },
+  { id: 'nino', t: 'Una niña de ocho años os manda un diseño', x: 'Es un gusano con sombrero que cobra impuestos. Está muy bien pensado.', op: [
+    ['Hacerlo tal cual', { nota: 9 }, 'El próximo juego sale con +9 de nota. Pide un 10 % en gominolas.'], ['Ofrecerle un puesto', { id: 0.4 }, 'Dice que tiene cole, pero os deja sus apuntes.']] },
+  { id: 'subasta', t: 'Subastan el primer mando de la historia', x: 'Está pegajoso. Los expertos dicen que es buena señal.', op: [
+    ['Pujar', { dinero: -0.1, hype: 45 }, 'Es tuyo. No lo toques.'], ['Vender el vuestro', { dinero: 0.14 }, 'Decís que es el segundo. Técnicamente nadie puede negarlo.']] },
+  { id: 'musica', t: 'La canción del menú se ha hecho viral', x: 'Son tres notas y un estornudo. Suena en las bodas.', op: [
+    ['Sacar el disco', { venta: [1.8, 70] }, 'Triple platino. El estornudo cobra derechos.'], ['Regalarla', { fans: 0.2 }, 'La silba hasta el cartero.']] }
 ];
 // Suceso especial: cuando la sospecha llega a 100
 DATOS.escandalo = { t: '¡EXCLUSIVA! «Su IA eran 500 personas»',
@@ -289,7 +305,7 @@ DATOS.chispas = [
 DATOS.objetivos = [
   ['Publica tu primer juego', ['juegos', 1], ['dinero', 15]], ['Contrata la IA Propia™', ['ia', 'propia', 1], ['id', 1]], ['Investiga algo en I+D', ['inv', 1], ['dinero', 60]],
   ['Compra una mejora', ['mej', 1], ['hype', 25]], ['Ten 10 grupos de 500: rendirán el doble', ['ia', 'propia', 10], ['dinero', 200]], ['Prueba 4 combinaciones distintas', ['combos', 4], ['id', 4]],
-  ['Lanza una campaña de marketing', ['campanas', 1], ['dinero', 300]], ['Saca un juego con 60 de nota', ['nota', 60], ['id', 8]], ['Atiende a alguien de los 500 que levante la mano', ['ayudas', 1], ['id', 6]], ['Investiga el Botón de repetir', ['inven', 'auto1'], ['min', 2]],
+  ['Lanza una campaña de marketing', ['campanas', 1], ['dinero', 300]], ['Saca un juego con 60 de nota', ['nota', 60], ['id', 8]], ['Alguien de los 500 levanta la mano en la torre: pincha y escúchale', ['ayudas', 1], ['id', 6]], ['Investiga el Botón de repetir', ['inven', 'auto1'], ['min', 2]],
   ['Monta el segundo equipo', ['inven', 'lin2'], ['min', 2]], ['Aplasta 30 bugs', ['aplastados', 30], ['id', 15]], ['Pincha un inversor en globo', ['globos', 1], ['hype', 50]],
   ['Contrata un Enjambre de Agentes', ['ia', 'agentes', 1], ['min', 3]], ['Descubre 15 combinaciones', ['combos', 15], ['idmin', 4]], ['Decide qué hacer con los 500', ['escandalo', 1], ['min', 3]],
   ['Cumple un encargo', ['encargos', 1], ['min', 2]], ['Saca un juego con 80 de nota', ['nota', 80], ['idmin', 5]], ['Haz una reforma en una planta', ['reformas', 1], ['min', 2]], ['Enciende una Granja de GPUs', ['ia', 'granja', 1], ['min', 3]], ['Ten a 4 personas en la plantilla', ['gente', 4], ['idmin', 5]],
@@ -339,6 +355,7 @@ DATOS.valores = [
 
 // ---------- Noticias ----------
 DATOS.noticias = [
+  'Una startup vende silencio por suscripción. La versión gratis incluye anuncios.', 'Un robot aspirador pide una excedencia para encontrarse a sí mismo.', 'El 40 % de los correos ya los escriben y los leen máquinas. El otro 60 % son de tu tía.', 'Abre el primer restaurante sin comida: «Es una experiencia».', 'Un influencer pasa 24 horas sin decir "literalmente". Está estable.', 'Actualizan el diccionario: "gratis" ahora lleva asterisco.', 'Un juego anuncia que no tendrá pase de batalla. Suben sus acciones y baja su presidente.', 'La niebla demanda a la nube por competencia desleal.', 'Un pueblo entero gana un concurso de mirar a la pantalla de carga.', 'Inventan un botón que no hace nada. Ya tiene 12 millones de usuarios.', 'Un CEO predice el fin del trabajo desde su tercera reunión del día.', 'Sacan un reloj inteligente que sabe la hora, pero prefiere hablar de ti.', 'Un gato consigue la verificación oficial antes que el ayuntamiento.', 'Se agota el humo. Los inversores piden calma y un mechero.', 'Una impresora funciona a la primera. Se investiga.', 'Un videojuego incluye un nivel para hacer la declaración. Es el más jugado.', 'Los coches voladores se retrasan por el tráfico.', 'Nace un movimiento a favor de los tutoriales que se pueden saltar.', 'La palabra del año es "sinergia". Nadie ha votado por ella.', 'Un estudio independiente depende de otro estudio independiente.',
   'Una IA aprueba el examen de conducir. El coche, no.', 'Dimite el inventor del botón "Aceptar todo".', 'Estudio: 9 de cada 10 estudios los ha escrito el décimo.',
   'Lanzan una nevera con IA que opina de tu cena.', 'Un juego sale terminado y sus creadores piden disculpas.', 'La bolsa sube porque alguien ha dicho "agéntico" en un ascensor.',
   'Detenido un hombre por leer las condiciones de uso.', 'Un chatbot se declara a otro chatbot. Los dos responden "¡excelente pregunta!".', 'Suben las GPUs. Bajan los pantalones de los fundadores.',
@@ -346,6 +363,7 @@ DATOS.noticias = [
   'Nuevo récord: un tutorial de 11 horas para un juego de 2.', 'Una IA pinta un bodegón. La pera tiene cinco dedos.', 'Los expertos recomiendan apagar y volver a encender el sector.'
 ];
 DATOS.noticias500 = [
+  'Divya: «He leído el prompt del cliente en voz alta. Hemos aplaudido por no llorar».', 'Karthik: «Llevamos 40 minutos fingiendo que "cargamos". Se está bien».', 'Lakshmi: «He puesto mi nombre en un comentario del código. A ver quién lo encuentra».', 'Nikhil: «Me han pedido una alucinación. He dicho que el jefe programa».', 'Farah: «Hoy cumplo diez años como inteligencia de última generación».', 'Joseph: «El café de la máquina sabe a máquina. En eso sí somos auténticos».', 'Asha: «El modelo nuevo somos nosotros con la silla más alta».', 'Leela: «Me ha dado las gracias un usuario. Lo hemos impreso».',
   'Priya: «El cliente pide que sea "más IA". Le he puesto un degradado morado».', 'Arjun: «Me han preguntado si soy un robot. He tardado 0,3 segundos en decir que no. Sospechoso».',
   'Kavya: «He arreglado 40 bugs y he comido. En ese orden, por desgracia».', 'Rohan: «Si alguien pregunta, me llamo Módulo de Atención 7».',
   'Meera: «El jefe dice "red neuronal" y señala el router».', 'Vikram: «He optimizado el motor. Ahora la presentación dice que lo hizo el modelo».',

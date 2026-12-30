@@ -1,6 +1,6 @@
 // IA-SLOP · sonido: todo se sintetiza, no hay ni un archivo de audio.
 var SONIDO = (function () {
-  let ac, gM, gE, vM = 0.35, vE = 0.6, prox = 0, paso = 0, prog = 0, rnd = 7;
+  let ac, gM, gE, vM = 0.35, vE = 0.6, prox = 0, paso = 0, prog = 0, rnd = 7, motivo = [], clima = { noche: 0, alto: false };
   const az = () => (rnd = rnd * 16807 % 2147483647) / 2147483647;
   const f = n => 440 * Math.pow(2, (n - 69) / 12);
   function abrir() {
@@ -22,11 +22,13 @@ var SONIDO = (function () {
     if (prox < ac.currentTime - 0.5) prox = ac.currentTime + 0.1;
     while (prox < ac.currentTime + 0.5) {
       const b = Math.floor(paso / 16) % 4, s = paso % 16, [r, q] = PROG[prog][b], ac3 = q === 'M' ? [0, 4, 7, 12] : [0, 3, 7, 12], t = prox + (s & 1 ? 0.02 : 0);
-      if (s % 8 === 0 || s === 6) nota(gM, 'triangle', r - 12, t, 0.32, 0.32);
-      if (s % 2 === 0) nota(gM, 'square', r + 12 + ac3[(s / 2 + (b & 1)) % 4], t, 0.13, 0.045);
-      if (az() < (s % 4 === 0 ? 0.55 : 0.2)) nota(gM, 'square', r + 24 + ac3[Math.floor(az() * 4)] + (az() < 0.2 ? 2 : 0), t, 0.24, 0.05);
-      if (s % 8 === 4) ruido(gM, t, 0.09, 0.12, 1800); if (s % 2 === 0) ruido(gM, t, 0.03, 0.035, 7000);
-      paso++; prox += 0.155; if (paso % 128 === 0) prog = Math.floor(az() * 4);
+      const z = clima.noche > 0.5, alto = clima.alto, col = q === 'M' ? [0, 2, 4, 7, 9, 12] : [0, 3, 5, 7, 10, 12]; if (paso % 64 === 0) motivo = Array.from({ length: 16 }, (_, i) => az() < (i % 4 === 0 ? 0.75 : i & 1 ? 0.22 : 0.45) ? Math.floor(az() * 6) : -1);
+      if (s % 8 === 0 || s === 6 || (s === 11 && !z)) nota(gM, 'triangle', r - 12 + (s === 11 ? 7 : 0), t, 0.32, 0.32);
+      if (s === 0) for (const a of [ac3[1], ac3[2]]) nota(gM, 'triangle', r + 12 + a, t, 2.2, alto ? 0.09 : 0.05);
+      if (s % 2 === 0 && !(z && s % 4)) nota(gM, alto ? 'triangle' : 'square', r + 12 + ac3[(s / 2 + (b & 1)) % 4], t, z ? 0.3 : 0.13, alto ? 0.12 : 0.04);
+      const me = motivo[(s + (b === 3 ? 8 : 0)) % 16]; if (me >= 0 && !(b === 2 && s > 11)) { const n = r + 24 + col[me], d = z || alto ? 0.5 : 0.24; nota(gM, z ? 'triangle' : 'square', n, t, d, z ? 0.13 : 0.045); if (z || alto) nota(gM, 'triangle', n, t + 0.31, d, 0.04); }
+      if (!z) { if (s % 8 === 4) ruido(gM, t, 0.09, 0.12, 1800); if (s % 2 === 0) ruido(gM, t, 0.03, 0.035, 7000); if (s % 8 === 0) nota(gM, 'sine', 48, t, 0.12, 0.35, 30); } else if (s % 8 === 4) ruido(gM, t, 0.06, 0.05, 3200);
+      paso++; prox += clima.noche > 0.5 ? 0.18 : 0.155; if (paso % 128 === 0) prog = Math.floor(az() * 4);
     }
   }
   const ult = {};
@@ -40,6 +42,7 @@ var SONIDO = (function () {
       case 'salto': N('square', [60, 67, 72, 79, 84], 0.18, 0.1, 0.07); N('triangle', [48, 55], 0.4, 0.2, 0.1); break;
       case 'bug': nota(gE, 'sawtooth', 62, t, 0.08, 0.1, 45); ruido(gE, t, 0.05, 0.2, 900); break;
       case 'publicar': N('square', a >= 80 ? [72, 76, 79, 84, 88] : a >= 50 ? [67, 72, 76] : a >= 30 ? [64, 62] : [55, 53, 48], 0.2, 0.09, 0.09); break;
+      case 'mano': N('triangle', [76, 81, 85], 0.22, 0.18, 0.07); break;
       case 'moneda': N('square', [83, 88], 0.16, 0.08, 0.07); break;
       case 'logro': N('triangle', [72, 76, 79, 84, 79, 84], 0.2, 0.2, 0.08); break;
       case 'aviso': N('square', [76, 71], 0.12, 0.07, 0.1); break;
@@ -50,5 +53,5 @@ var SONIDO = (function () {
   }
   function vol(a, b) { vM = a; vE = b; if (gM) { gM.gain.value = a * a * 1.2; gE.gain.value = b * b * 1.4; } }
   setInterval(musica, 120);
-  return { abrir, fx, vol, dormir(b) { if (ac) b ? ac.suspend() : ac.resume(); } };
+  return { clima(n, a) { clima.noche = n; clima.alto = a; }, abrir, fx, vol, dormir(b) { if (ac) b ? ac.suspend() : ac.resume(); } };
 })();

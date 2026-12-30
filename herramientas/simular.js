@@ -13,6 +13,7 @@ while (m.E.t < horas * 3600) {
   if (E.t < sig) continue; sig = E.t + 1;
   E.lineas.forEach((p, k) => { if (p) { if (p.bugs >= 1 && Math.random() < .8) { m.aplastar(k); m.aplastar(k); } if (p.listo && p.bugs < 2) m.publicar(k); } else { const [g, t] = m.combosBuenas(); m.crear(k, g, t, m.ambIdeal()); } });
   E.ambSel = m.ambIdeal();
+  if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
   E.lineas.forEach((p, k) => { if (p && Math.random() < .2) { let b = null, v = -1; for (const g of F.gente) if (E.gente[g.id]) { const casa = (g.g && g.g.includes(p.g)) || (g.t && g.t.includes(p.t)), x = m.nivel(g.id) * (casa ? 2 : 1) + (E.asig[k] === g.id ? 1 : 0); if (x > v && (!E.asig.includes(g.id) || E.asig[k] === g.id)) { v = x; b = g.id; } } if (b && E.asig[k] !== b) m.asignar(b, k); } }); if (globos && Math.random() < .3) { m.globo(); globos = 0; }
   for (const c of F.campanas) m.campana(c.id);
