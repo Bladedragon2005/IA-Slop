@@ -6,7 +6,7 @@
   "scripts": {
     "librerias": "node herramientas/copiar-librerias.js",
     "simular": "node herramientas/simular.js",
-    "probar": "node pruebas/motor.js && node pruebas/navegador.js"
+    "probar": "node pruebas/motor.js && node pruebas/navegador.js && node pruebas/mono.js 20"
   },
   "license": "UNLICENSED",
   "dependencies": {

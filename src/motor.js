@@ -152,6 +152,7 @@ var MOTOR = (function () {
   }
   function aplastar(k) { const p = E.lineas[k]; if (!p || p.bugs < 1) return false; p.bugs--; E.st.aplastados++; avisar('bug', p); return true; }
   function prevista(p) { // nota esperada, sin el azar
+    if (p.saga && !E.sagas[p.saga]) p.saga = null; // la saga se cerró con esta entrega a medias
     const e = E.exp[p.g] || 0;
     return 43 + PUNTOS[afin(p.g, p.t)] + M.nota + E.notaExtra + Math.min(12, 3 * Math.log2(1 + e / 3)) - Math.min(30, Math.floor(p.bugs) * 1.5) - Math.min(18, 6 * repes(p.g, p.t)) + aporta(E.lineas.indexOf(p), p).nota - (p.saga ? Math.min(20, 2 * E.sagas[p.saga].n) : 0);
   }
@@ -161,7 +162,7 @@ var MOTOR = (function () {
   const secreto = () => !E.verdad && (E.ia.propia || 0) > 0;
   const multVenta = () => M.venta * M.fama * M.trofeo * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
   function publicar(k) {
-    const p = E.lineas[k]; if (!p || !p.listo) return false;
+    const p = E.lineas[k]; if (!p || !p.listo) return false; if (p.saga && !E.sagas[p.saga]) p.saga = null;
     const ap = aporta(k, p), nota = E.palabra === 'cuantico' ? 1 + Math.floor(az() * 100) : Math.max(1, Math.min(100, Math.round(prevista(p) + (az() + az() - 1) * 8))), moda = enModa(p.g, p.t);
     const nS = p.saga ? E.sagas[p.saga].n : 0;
     const R = p.req.mul(valorAmb(p.a)).mul(multNota(nota)).mul(multVenta()).mul(moda * ap.venta * multSaga(nS)).mul(E.palabra === 'blockchain' ? 0.05 + az() * 2.45 : E.palabra === 'metaverso' ? 3 / 8 * 1.5 : 1), combo = p.g + '_' + p.t;
@@ -174,7 +175,7 @@ var MOTOR = (function () {
     E.exp[p.g] = (E.exp[p.g] || 0) + 1;
     E.ultimas.push(combo); while (E.ultimas.length > ventana()) E.ultimas.shift();
     if (p.saga) { const s = E.sagas[p.saga]; s.n++; s.nota = nota; E.st.saga = Math.max(E.st.saga, s.n); if (nota < 45) { delete E.sagas[p.saga]; j.finSaga = 1; } }
-    else if (nota >= 75) { const id2 = 's' + E.st.juegos; E.sagas[id2] = { nom: p.nom.replace(/( 2|: .*| \(.*| HD| Online| Definitivo| Battle Royale| con DLC)$/, ''), g: p.g, t: p.t, n: 1, nota, sem: p.sem }; const v = Object.keys(E.sagas); if (v.length > 8) delete E.sagas[v[0]]; }
+    else if (nota >= 75) { const id2 = 's' + E.st.juegos; E.sagas[id2] = { nom: p.nom.replace(/( 2|: .*| \(.*| HD| Online| Definitivo| Battle Royale| con DLC)$/, ''), g: p.g, t: p.t, n: 1, nota, sem: p.sem }; const v = Object.keys(E.sagas); const q = v.length > 8 && v.find(s => !E.lineas.some(l => l && l.saga === s)); if (q) delete E.sagas[q]; }
     if (nota > E.ano.mejor) { E.ano.mejor = nota; E.ano.nom = p.nom; }
     { const id = E.asig[k]; if (id && E.gente[id]) { const a = nivel(id); E.gente[id].xp += (1 + 0.25 * p.a) * (GENTE[id].xp || 1) * (M.maestros ? 3 : 1) * (nota >= 80 ? 1.5 : 1); E.gente[id].j = (E.gente[id].j || 0) + 1; if (nivel(id) > a) { recalcular(); avisar('nivel', { id, n: nivel(id) }); } } }
     E.juegos++; E.st.juegos++; if (moda > 1 && E.moda.g === p.g) E.st.modas++;
