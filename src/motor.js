@@ -148,7 +148,7 @@ var MOTOR = (function () {
     E.st.notaMax = Math.max(E.st.notaMax, nota); E.st.notaMin = Math.min(E.st.notaMin, nota);
     if (!E.mejor || nota > E.mejor.nota) E.mejor = { nom: p.nom, g: p.g, t: p.t, nota, sem: p.sem, a: p.a };
     const nivel = nota < 30 ? 'horror' : nota < 55 ? 'flojo' : nota < 80 ? 'bien' : 'genial', qui = F.criticos.slice().sort(() => az() - 0.5);
-    j.crit = [0, 1].map(i => [qui[i], elige(F.criticas[nivel])]);
+    { const l = F.criticas[nivel], i = Math.floor(az() * l.length); j.crit = [[qui[0], l[i]], [qui[1], l[(i + 1 + Math.floor(az() * (l.length - 1))) % l.length]]]; }
     E.ventas.unshift(j); E.hist.unshift({ nom: j.nom, g: j.g, t: j.t, a: j.a, nota, tot: R, sem: j.sem, n: j.n }); if (E.hist.length > 60) E.hist.pop();
     if (nota >= 40) { E.ambN[p.a] = (E.ambN[p.a] || 0) + 1; if (p.a === E.amb && E.ambN[p.a] >= 5) { E.amb++; E.ambN[E.amb] = 0; avisar('ambicion', E.amb); } }
     E.lineas[k] = null;

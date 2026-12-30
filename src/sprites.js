@@ -33,7 +33,7 @@ var SPR = (function () {
     roguelike: '............/...wwwwww.../..wwwwwwww../..wkkwwkkw../..wkrwwrkw../..wwwkkwww../...wwwwww.../...wkwkww.../............/.w........w./..wwwwwwww../.w........w.',
     incremental: '............/.....yyyyy../....yyoooyy./....yoyyyoy./..yyyyyyyoy./.yyoooyyyoy./.yoyyyoyyoy./.yoyyyoyyyy./.yoyyyoyyy../.yyoooyy..../..yyyyy...../............',
     // IAs
-    propia: '............/...kkkkkk.../..kkkkkkkk../..kmmmmmmk../..mkmmmmkm../..mmmmmmmm../..mmkkkkmm../...mwwwwm.../....mmmm..../..tttyyttt../.ttttyytttt./.ttttyytttt.',
+    propia: '............/....kkkk..../...kkkkkk.../...kmmmmk.../...mkmmkm.../.kkkmmmmkkk./kkkkkxxkkkkk/kmmkttttkmmk/mkmmttttmmkm/mmmmyyrrmmmm/ooyyyyrrrrbb/ooyyyyrrrrbb',
     teclado: '...kkkkkk.../..kssssssk../..kswwwwsk../..kssssssk../..ksnnnnsk../..kssssssk../..kwgwgwgk../..kgwgwgwk../..kwgwgwgk../..kgwwwwgk../..kkkggkkk../...kkkkkk...',
     chatbot: '............/.wwwwwwwwww./wwwwwwwwwwww/wwkwwwwwwkww/wwkwwwwwwkww/wwwwwwwwwwww/wwwkwwwwkwww/wwwwkkkkwwww/.wwwwwwwwww./...www....../..ww......../............',
     manos: '..c..c.c..../..c.cc.c.c../..c.cc.c.c../.cc.cccc.c.c/.cc.cccc.c.c/.cccccccccc./cccccccccccc/ccccccccccc./.cccccccccc./..cccccccc../...cccccc.../...bbbbbb...',
@@ -101,8 +101,8 @@ var PORTADA = (function () {
   const az = s => () => { s = (s * 16807) % 2147483647; return (s & 0xfffffff) / 0x10000000; };
   function lienzo(j) {
     const k = j.g + j.t + j.sem; if (cache[k]) return cache[k];
-    const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'), r = az((j.sem % 2147483646) + 1), [a, b] = FON[j.t];
-    x.fillStyle = a; x.fillRect(0, 0, 40, 40); x.fillStyle = b;
+    const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d', { alpha: true }), r = az((j.sem % 2147483646) + 1), [a, b] = FON[j.t];
+    x.imageSmoothingEnabled = false; x.fillStyle = a; x.fillRect(0, 0, 40, 40); x.fillStyle = b;
     const est = Math.floor(r() * 4);
     for (let y = 0; y < 40; y++) for (let i = 0; i < 40; i++) {
       let v; if (est === 0) v = y / 40; else if (est === 1) v = (Math.floor(Math.atan2(y - 20, i - 20) / 0.3927) & 1) ? 0.9 : 0.1; else if (est === 2) v = Math.hypot(i - 20, y - 20) / 26; else v = ((i + y) >> 3) & 1 ? 0.85 : 0.15;

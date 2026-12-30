@@ -1,0 +1,271 @@
+// IA-SLOP · interfaz. Cada panel es una función que devuelve HTML; morph() actualiza solo lo que cambia.
+var UI = (function () {
+  const m = MOTOR, F = DATOS, S = SPR, $ = s => document.querySelector(s);
+  const CLAVE = 'iaslop', AJ = 'iaslop-ajustes';
+  let aj = { mus: 35, fx: 60, cien: 0, quieto: 0 }, tab = 'ias', lote = 1, form = { g: null, t: null }, idSel = null, resena = null, resenaT = 0, abiertos = {}, movil = 'estudio', visto = {};
+  const esct = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ---------- números ----------
+  const SUF = ['', ' mil', ' M', ' mil M', ' B', ' mil B', ' T', ' mil T', ' C', ' mil C', ' Q', ' mil Q'];
+  function num(v, dec) {
+    v = v instanceof Decimal ? v : new Decimal(v); if (v.lt(0)) return '−' + num(v.neg());
+    if (v.lt(1000)) { const n = v.toNumber(); return n.toLocaleString('es-ES', { maximumFractionDigits: dec != null ? dec : n < 10 ? 1 : 0 }); }
+    const e = Math.floor(v.e / 3); if (aj.cien || e >= SUF.length) return v.m.toFixed(2).replace('.', ',') + 'e' + v.e;
+    if (v.lt(100000)) return Math.floor(v.toNumber()).toLocaleString('es-ES', { useGrouping: true });
+    const n = v.m * Math.pow(10, v.e % 3); return (Math.floor(n * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: n < 100 ? 1 : 0, maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 }) + SUF[e];
+  }
+  const pct = f => f > 0 && f < 0.01 ? 'menos del 1 %' : Math.round(f * 100) + ' %';
+  const eur = v => num(v) + ' €';
+  function dur(s) { s = Math.max(0, Math.ceil(s)); if (!isFinite(s) || s > 8.64e6) return 'una eternidad'; if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min ' + (s % 60 ? s % 60 + ' s' : ''); return Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; }
+  const tarda = c => { const f = m.E.din.gte(c) ? 0 : new Decimal(c).sub(m.E.din).div(Math.max(1e-9, m.E.media)).toNumber(); return f ? 'Lo tendrás en ' + dur(f) : ''; };
+
+  // ---------- morph ----------
+  function morph(el, html) {
+    if (el._h === html) return; el._h = html; const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
+  }
+  function sinc(a, b) {
+    const A = a.childNodes, B = b.childNodes; while (A.length > B.length) a.removeChild(a.lastChild);
+    for (let i = 0; i < B.length; i++) {
+      const x = A[i], y = B[i]; if (!x) { a.appendChild(y.cloneNode(true)); continue; }
+      if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || (x.dataset && x.dataset.k !== y.dataset.k)) { a.replaceChild(y.cloneNode(true), x); continue; }
+      if (x.nodeType === 3) { if (x.data !== y.data) x.data = y.data; continue; }
+      if (x.isEqualNode(y)) continue;
+      for (const t of [...x.attributes]) if (!y.hasAttribute(t.name)) x.removeAttribute(t.name);
+      for (const t of y.attributes) if (x.getAttribute(t.name) !== t.value) x.setAttribute(t.name, t.value);
+      sinc(x, y);
+    }
+  }
+  const barra = (f, cl) => `<span class="barra ${cl || ''}"><b style="width:${Math.round(Math.max(0, Math.min(1, f)) * 1000) / 10}%"></b></span>`;
+
+  // ---------- cabecera ----------
+  function cabecera() {
+    const E = m.E, sec = m.secreto();
+    const buffs = E.buffs.map(b => `<span class="buff ${b.x < 1 ? 'malo' : ''}" data-tip="${esct(b.n)}">${b.k === 'prod' ? 'Código' : 'Ventas'} ×${num(b.x, 2)} <small>${Math.ceil(b.fin - E.t)} s</small></span>`).join('');
+    return `<div class="marca">IA<i>-</i>SLOP</div>
+    <div class="dato grande" data-tip="Dinero. Entra según se venden tus juegos.">${S.img('dinero', 42)}<div><b>${eur(E.din)}</b><small>${eur(E.media)} por segundo</small></div></div>
+    <div class="dato" data-tip="Código por segundo que escriben tus IAs. Cada equipo lo recibe entero.">${S.img('codigo', 34)}<div><b>${num(m.cps().mul(E.lineas.some(p => p && !p.listo) ? 1 : 1))}</b><small>código por s</small></div></div>
+    <div class="dato" data-tip="Fans. Multiplican tus ventas ×${num(m.multFans(), 2)}.">${S.img('fans', 34)}<div><b>${num(Math.floor(E.fans))}</b><small>fans · ventas ×${num(m.multFans(), 2)}</small></div></div>
+    <div class="dato" data-tip="Investigación. La ganas al publicar juegos: más cuanto mejores y más ambiciosos.">${S.img('id', 34)}<div><b>${num(Math.floor(E.id))}</b><small>I+D</small></div></div>
+    ${E.slopT ? `<div class="dato" data-tip="Slop total: ${num(E.slopT)}. Tu código va ×${num(m.M.slop, 2)}.">${S.img('slop', 34)}<div><b>${num(E.slop)}</b><small>slop</small></div></div>` : ''}
+    <div class="medidores">
+      <div data-tip="Hype. Sube con el marketing y multiplica las ventas de lo que publiques. Cada lanzamiento gasta una parte.">${S.img('hype', 22)}${barra(E.hype / 100, 'hype')}<small>ventas ×${num(1 + E.hype / 50, 2)}</small></div>
+      ${sec ? `<div data-tip="Sospecha. Si llega a 100, alguien contará las sillas de Bangalore. Mientras nadie lo sepa, vendes un 30 % más." class="${E.sos > 75 ? 'alarma' : ''}">${S.img('ojo', 22)}${barra(E.sos / 100, 'sos')}<small>sospecha</small></div>` : ''}
+    </div>
+    <div class="buffs">${buffs}</div>
+    <button class="boton icono" data-a="ajustes" aria-label="Ajustes" data-tip="Ajustes, sonido y partida guardada">${S.img('ajustes', 28)}</button>`;
+  }
+
+  // ---------- estudio (columna izquierda) ----------
+  const colNota = n => n >= 80 ? 'genial' : n >= 55 ? 'bien' : n >= 30 ? 'flojo' : 'horror';
+  function chipG(g) { const mo = m.E.moda && m.E.moda.g === g.id; return `<button class="ficha ${form.g === g.id ? 'si' : ''} ${mo ? 'moda' : ''}" data-a="fg" data-v="${g.id}" data-tip="${g.n}${mo ? ' (de moda)' : ''}. ${m.E.exp[g.id] || 0} publicados.">${S.img(g.id, 34)}<span>${g.n}</span></button>`; }
+  function chipT(t) {
+    const mo = m.E.moda && m.E.moda.t === t.id, c = form.g && m.E.combos[form.g + '_' + t.id], sabe = form.g && c != null, a = sabe ? m.afin(form.g, t.id) : -1;
+    return `<button class="ficha ${form.t === t.id ? 'si' : ''} ${mo ? 'moda' : ''}" data-a="ft" data-v="${t.id}" data-tip="${t.n}${mo ? ' (de moda)' : ''}. ${sabe ? ['Combina fatal', 'Combina regular', 'Combina bien', 'Combina de maravilla'][a] + ' con ' + m.GEN[form.g].n + '. Mejor nota: ' + c : form.g ? 'Combinación sin probar.' : ''}">${S.img(t.id, 34)}<span>${t.n}</span>${sabe ? `<em class="af a${a}"></em>` : ''}</button>`;
+  }
+  function selAmb() {
+    const E = m.E, a = E.ambSel, c = m.cps(), seg = m.reqAmb(a).div(Decimal.max(c, 1)).toNumber();
+    return `<div class="amb"><button class="boton mini" data-a="amb" data-v="-1" ${a ? '' : 'disabled'} aria-label="Menos ambición">−</button><div><b>${m.nomAmb(a)}</b><small>${num(m.reqAmb(a))} de código${c.gt(0) ? ' · ' + dur(Math.max(2.5, seg)) : ''}</small></div><button class="boton mini" data-a="amb" data-v="1" ${a < E.amb ? '' : 'disabled'} aria-label="Más ambición">+</button></div>
+    ${a === E.amb ? `<small class="pista">Publica ${5 - (E.ambN[a] || 0)} más con 40 de nota para desbloquear: ${m.nomAmb(a + 1)}</small>` : ''}`;
+  }
+  function mesa(k) {
+    return `<div class="caja mesa" data-k="mesa"><h3>Equipo ${k + 1}: ¿qué hacemos?</h3>
+      <div class="fichas" role="group" aria-label="Género">${m.generos().map(chipG).join('')}</div><div class="fichas" role="group" aria-label="Temática">${m.temas().map(chipT).join('')}</div>
+      ${selAmb()}
+      <div class="fila"><button class="boton prim" data-a="crear" data-v="${k}" ${form.g && form.t ? '' : 'disabled'}>Crear juego</button><button class="boton" data-a="sorpresa" data-v="${k}" data-tip="Elige por ti (tecla N)">Sorpréndeme</button></div></div>`;
+  }
+  function proyecto(p, k) {
+    const f = p.hecho.div(p.req).toNumber(), n = Math.round(m.prevista(p)), b = Math.floor(p.bugs), c = m.cps(), falta = p.req.sub(p.hecho).div(Decimal.max(c, 0.01)).toNumber();
+    const bichos = Array.from({ length: Math.min(b, 8) }, (_, i) => `<i class="px s-bug bicho" style="width:22px;height:22px;left:${(i * 37 + (p.sem & 31)) % 72}%;top:${(i * 53 + (p.sem >> 5 & 31)) % 70}%"></i>`).join('');
+    return `<div class="caja proy ${p.listo ? 'listo' : ''}" data-k="p${p.sem}"><button class="port" data-a="bug" data-v="${k}" data-tip="${b ? b + ' bugs. Cada uno quita 1,5 de nota. Pincha para aplastarlos.' : 'Sin bugs. Qué raro.'}">${PORTADA.img(p, 76)}${bichos}</button>
+      <div class="info"><b class="tit">${esct(p.nom)}</b><small>${m.GEN[p.g].n} · ${m.TEM[p.t].n} · ${m.nomAmb(p.a)}</small>${barra(f, p.listo ? 'ok' : 'cod')}
+      <div class="fila"><small>${p.listo ? 'Terminado' : c.gt(0) ? dur(Math.max(falta, (1 - f) * 2.5)) : 'Escribe código'}</small><small class="nota ${colNota(n)}" data-tip="Nota prevista, con un margen de 8 puntos.">nota ${Math.max(1, Math.min(100, n))}</small><small class="${b ? 'conbugs' : ''}">${b} bugs</small></div>
+      ${p.listo ? `<button class="boton prim" data-a="publicar" data-v="${k}">Publicar</button>` : ''}</div></div>`;
+  }
+  function estudio() {
+    const E = m.E, libre = E.lineas.findIndex(p => !p), auto = m.M.auto.crear && E.aut.crear;
+    let h = '';
+    E.lineas.forEach((p, k) => { if (p) h += proyecto(p, k); else if (k === libre && !auto) h += mesa(k); else h += `<div class="caja vacio" data-k="v${k}">Equipo ${k + 1}: libre</div>`; });
+    if (E.moda && E.juegos) h += `<div class="caja modas" data-k="moda" data-tip="Los juegos de moda venden más. Si coinciden género y temática, se multiplican.">${S.img('estrella', 26)}<div><small>De moda durante ${dur(E.moda.fin - E.t)}</small><div class="fila">${S.img(E.moda.g, 26)}<b>${m.GEN[E.moda.g].n}</b> ${S.img(E.moda.t, 26)}<b>${m.TEM[E.moda.t].n}</b></div>${m.M.moda > 1 ? `<small>Después: ${m.GEN[E.moda.sig.g].n} y ${m.TEM[E.moda.sig.t].n}</small>` : ''}</div></div>`;
+    if (E.ventas.length) h += `<div class="caja ventas" data-k="ventas"><h3>En las tiendas</h3>${E.ventas.slice(0, 7).map(v => `<div class="venta" data-k="${v.n}"><span>${esct(v.nom)}</span><small class="nota ${colNota(v.nota)}">${v.nota}</small>${barra(v.resto.div(v.tot).toNumber(), 'din')}</div>`).join('')}</div>`;
+    return h;
+  }
+  const escribir = () => `<button class="boton teclear" data-a="teclear" data-tip="También con la barra espaciadora">${S.img('codigo', 40)}<span><b>Escribir código</b><small>+${num(m.clic())} por pulsación</small></span></button>`;
+
+  // ---------- pestañas ----------
+  const TABS = [['ias', 'IAs', 'chatbot'], ['mejoras', 'Mejoras', 'mejora'], ['id', 'I+D', 'id'], ['marketing', 'Marketing', 'megafono'], ['catalogo', 'Catálogo', 'catalogo'], ['logros', 'Logros', 'trofeo'], ['pivotar', 'Pivotar', 'slop']];
+  function avisoTab(t) {
+    const E = m.E; switch (t) {
+      case 'mejoras': return F.mejoras.filter(u => m.mejVisible(u) && E.din.gte(u.c)).length;
+      case 'id': return F.id.filter(n => m.invDisp(n) && E.id >= n.c).length;
+      case 'marketing': return m.M.auto.marketing && E.aut.marketing ? 0 : F.campanas.filter(c => m.cumple(c.v) && (E.rec[c.id] || 0) <= E.t).length;
+      case 'pivotar': return (m.slopGanado() > 0 && m.slopGanado() >= E.slopT * 0.5 ? 1 : 0) + F.slop.filter(n => m.slDisp(n) && E.slop >= n.c).length;
+      case 'logros': return Object.keys(E.logros).length - (visto.logros || 0);
+    } return 0;
+  }
+  const visibleTab = t => t === 'pivotar' ? m.E.st.pivotes || m.E.gan.gte(1e8) : t === 'mejoras' || t === 'ias' ? true : m.E.st.juegos > 0;
+  const pestanas = () => TABS.map(([id, n, ic], i) => { const v = visibleTab(id), a = v ? avisoTab(id) : 0; return `<button class="pest ${tab === id ? 'si' : ''}" data-a="tab" data-v="${id}" ${v ? '' : 'disabled'} data-tip="${v ? n + ' (tecla ' + (i + 1) + ')' : 'Todavía no'}">${S.img(v ? ic : 'candado', 30)}<span>${v ? n : '???'}</span>${a > 0 ? `<em>${a > 99 ? '99' : a}</em>` : ''}</button>`; }).join('');
+  const inter = (k, n) => m.M.auto[k] ? `<button class="inter ${m.E.aut[k] ? 'si' : ''}" data-a="auto" data-v="${k}" aria-pressed="${!!m.E.aut[k]}"><i></i>${n}</button>` : '';
+  const cuantos = id => { const n = m.E.ia[id] || 0; return lote === 'max' ? Math.max(1, m.maxIA(id)) : lote === 'salto' ? (m.proxSalto(n) || n + 100) - n : lote; };
+  const P = {
+    ias() {
+      const E = m.E, tot = m.cps(), g = m.multGlobal(); let h = `<div class="lote"><span>Comprar</span>${[[1, '×1'], [10, '×10'], ['salto', 'Salto'], ['max', 'Máx']].map(([v, n]) => `<button class="boton mini ${lote === v ? 'si' : ''}" data-a="lote" data-v="${v}" ${v === 'salto' ? 'data-tip="Hasta el próximo salto, que duplica esa IA"' : ''}>${n}</button>`).join('')}${inter('comprar', 'Comprar solo')}</div>`;
+      let enigma = 0;
+      for (const a of F.ias) {
+        const n = E.ia[a.id] || 0; if (!m.visibleIA(a.id)) { if (!enigma++) h += `<div class="ia oculta" data-k="${a.id}">${S.img('candado', 44)}<div><b>???</b><small>Compra la anterior para descubrirla</small></div></div>`; continue; }
+        const k = cuantos(a.id), c = m.precioIA(a.id, k), ok = E.din.gte(c), s = m.proxSalto(n), ant = n ? F.saltos.filter(q => q <= n).pop() || 0 : 0, da = m.cpsIA(a.id).mul(g), una = n ? da.div(n) : m.cpsIA(a.id, 1).mul(g);
+        h += `<button class="ia ${ok ? 'ok' : ''}" data-k="${a.id}" data-a="ia" data-v="${a.id}" data-tip="${esct(a.id === 'propia' && E.verdad ? a.d2 : a.d)}${ok ? '' : ' ' + tarda(c)}">${S.img(S.ia(a.id), 52)}<div class="cuerpo"><div class="fila"><b>${a.n}</b><b class="cant">${num(n)}</b></div>
+          <small>${n ? `${num(da)} código/s · ${pct(da.div(Decimal.max(tot, 1e-9)).toNumber())} del total` : `Cada ${a.u} da ${num(una)} código/s`}</small>${s ? `<div class="fila sal">${barra((n - ant) / (s - ant), 'salto')}<small>×2 en ${s}</small></div>` : ''}</div>
+          <div class="precio"><b>${eur(c)}</b><small>+${num(k)}</small></div></button>`;
+      } return h;
+    },
+    mejoras() {
+      const E = m.E, v = F.mejoras.filter(m.mejVisible).sort((a, b) => a.c - b.c), hechas = F.mejoras.filter(u => E.mej[u.id]);
+      return (v.length > 1 ? `<div class="lote"><button class="boton" data-a="mejtodas" ${v.some(u => E.din.gte(u.c)) ? '' : 'disabled'}>Comprar todas las que pueda</button></div>` : '') + (v.length ? v.map(u => `<button class="item ${E.din.gte(u.c) ? 'ok' : ''}" data-k="${u.id}" data-a="mejora" data-v="${u.id}" ${E.din.gte(u.c) ? '' : `data-tip="${tarda(u.c)}"`}>${S.img(u.ef[0] === 'ia' ? S.ia(u.ef[1]) : { venta: 'dinero', fans: 'fans', clic: 'codigo', clicpct: 'codigo' }[u.ef[0]] || 'mejora', 40)}<div><b>${u.n}</b><small>${u.d}</small></div><b class="precio">${eur(u.c)}</b></button>`).join('') : '<p class="nada">Nada nuevo de momento. Compra más IAs y publica más juegos.</p>') + (hechas.length ? `<h3>Compradas: ${hechas.length} de ${F.mejoras.length}</h3><div class="hechas">${hechas.map(u => `<span data-tip="${esct(u.n + '. ' + u.d)}">${S.img(u.ef[0] === 'ia' ? S.ia(u.ef[1]) : { venta: 'dinero', fans: 'fans', clic: 'codigo', clicpct: 'codigo' }[u.ef[0]] || 'mejora', 30)}</span>`).join('')}</div>` : '');
+    },
+    id() {
+      const E = m.E, s = m.INV[idSel] || F.id.find(n => m.invDisp(n)) || F.id[0], hecho = E.inv[s.id], disp = m.invDisp(s);
+      return `<div class="detalle"><b>${s.n}</b><p>${s.d}</p>${hecho ? '<span class="hecho">Investigado</span>' : `<button class="boton prim" data-a="inv" data-v="${s.id}" ${disp && E.id >= s.c ? '' : 'disabled'}>${disp ? `Investigar por ${num(s.c)} I+D` : 'Antes hace falta lo anterior'}</button>`}</div>` +
+        F.ramas.map((r, x) => `<div class="rama"><h3>${r}${x === 3 ? '' : ''}</h3><div class="nodos">${F.id.filter(n => n.x === x).map(n => { const d = m.invDisp(n); return `<button class="nodo ${E.inv[n.id] ? 'hecho' : d ? E.id >= n.c ? 'ok' : 'disp' : 'no'} ${s.id === n.id ? 'si' : ''}" data-a="nodo" data-v="${n.id}" data-tip="${esct(n.n + '. ' + n.d)}">${S.img(E.inv[n.id] || d ? { generos: 'lucha', temas: 'magia', nota: 'estrella', qa: 'bug', bugs: 'bug', prod: 'codigo', linea: 'agentes', auto: 'robots', venta: 'dinero', hype: 'hype', moda: 'estrella' }[n.ef[0]] : 'candado', 30)}<small>${E.inv[n.id] ? 'Hecho' : num(n.c)}</small></button>`; }).join('')}</div>${x === 3 ? `<div class="inters">${inter('crear', 'Crear solo')}${inter('publicar', 'Publicar solo')}${inter('listo', 'Elegir bien')}${inter('comprar', 'Comprar IAs')}${inter('marketing', 'Campañas')}${inter('ambicion', 'Ambición')}</div>` : ''}</div>`).join('');
+    },
+    marketing() {
+      const E = m.E, fila = (c, ic) => { const r = (E.rec[c.id] || 0) - E.t, l = !m.cumple(c.v); return `<button class="item ${r <= 0 && !l ? 'ok' : ''}" data-k="${c.id}" data-a="campana" data-v="${c.id}" ${l ? 'disabled' : ''}>${S.img(l ? 'candado' : ic, 40)}<div><b>${l ? '???' : c.n}</b><small>${l ? 'Publica ' + c.v[1] + ' juegos en esta empresa' : c.d}</small>${r > 0 ? barra(1 - r / c.seg, 'rec') : ''}</div><b class="precio">${r > 0 ? dur(r) : l ? '' : 'Listo'}</b></button>`; };
+      return `<div class="lote">${inter('marketing', 'Lanzar campañas solo')}</div>` + F.campanas.map(c => fila(c, c.venta ? 'dinero' : 'megafono')).join('') + (m.secreto() ? `<h3>Disimular</h3><p class="texto">Nadie sabe que tu IA son 500 personas. Mientras dure el secreto vendes un 30 % más.</p>` + F.disimulos.map(c => fila(c, 'ojo')).join('') : E.verdad ? `<h3>Sin secretos</h3><p class="texto">Los 500 son socios de la empresa. Rinden ×4 y duermen mejor. Tú también.</p>` : '');
+    },
+    catalogo() {
+      const E = m.E, n = Object.keys(E.combos).length;
+      return `<div class="cifras"><div><b>${num(E.st.juegos)}</b><small>juegos publicados</small></div><div><b>${E.st.notaMax || '–'}</b><small>mejor nota</small></div><div><b>${n} de 192</b><small>combinaciones</small></div></div>
+      <details class="combos" ${abiertos.combos ? 'open' : ''}><summary data-a="combos">Libro de combinaciones</summary><div class="tabla" style="--n:${F.temas.length}"><i></i>${F.temas.map(t => `<span data-tip="${t.n}">${S.img(t.id, 20)}</span>`).join('')}${F.generos.map(g => `<span data-tip="${g.n}">${S.img(g.id, 20)}</span>` + F.temas.map(t => { const c = E.combos[g.id + '_' + t.id]; return `<u class="${c == null ? '' : 'a' + m.afin(g.id, t.id)}" data-tip="${g.n} + ${t.n}: ${c == null ? 'sin probar' : 'mejor nota ' + c}"></u>`; }).join('')).join('')}</div><small>Verde combina de maravilla o bien, amarillo regular, rojo fatal.</small></details>
+      ${E.hist.length ? E.hist.slice(0, 30).map(v => `<div class="cat" data-k="${v.n}">${PORTADA.img(v, 56)}<div><b class="tit">${esct(v.nom)}</b><small>${m.GEN[v.g].n} · ${m.TEM[v.t].n} · ${m.nomAmb(v.a)}</small><small>${eur(v.tot)}</small></div><b class="nota ${colNota(v.nota)}">${v.nota}</b></div>`).join('') : '<p class="nada">Aún no has publicado nada.</p>'}`;
+    },
+    logros() {
+      const E = m.E, n = Object.keys(E.logros).length; return `<div class="cifras"><div><b>${n} de ${F.logros.length}</b><small>logros</small></div><div><b>+${n} %</b><small>de código</small></div></div><div class="logros">${F.logros.map((l, i) => `<div class="logro ${E.logros[i] ? 'si' : ''}">${S.img(E.logros[i] ? 'trofeo' : 'candado', 30)}<div><b>${l[0]}</b><small>${l[1]}</small></div></div>`).join('')}</div>`;
+    },
+    pivotar() {
+      const E = m.E, s = m.slopGanado(), tras = 1 + 0.08 * Math.pow(E.slopT + s, 0.7);
+      return `<div class="detalle pivote">${S.img('slop', 72)}<div><b>Pivotar</b><p>Cierras la empresa, abres otra igual con otro nombre y te llevas el slop. Pierdes dinero, IAs, mejoras, fans e I+D.</p>
+        <p>${s ? `Ahora te llevas <b class="slopn">${num(s)} de slop</b>. Tu código pasaría de ×${num(m.M.slop, 2)} a ×${num(tras, 2)} para siempre.` : `Necesitas ganar ${eur(m.UMBRAL)} en esta empresa. Llevas ${eur(E.gan)}.`}</p>${s ? `<small>El siguiente slop, al ganar ${eur(m.ganPara(s + 1))}</small>` : barra(E.gan.add(1).log(10) / 10, 'slopb')}
+        <button class="boton prim" data-a="pivotar" ${s ? '' : 'disabled'}>Pivotar</button></div></div>
+        <h3>Lo que aprendiste (${num(E.slop)} de slop)</h3>${F.slop.map(n => { const d = m.slDisp(n), h = E.sl[n.id]; return !h && !d && !(n.req || []).some(r => E.sl[r] || m.slDisp(m.SL[r])) ? '' : `<button class="item slopi ${h ? 'hecho' : d && E.slop >= n.c ? 'ok' : ''}" data-k="${n.id}" data-a="slop" data-v="${n.id}" ${h ? 'disabled' : ''}>${S.img(h || d ? 'slop' : 'candado', 36)}<div><b>${n.n}</b><small>${n.d}${!h && !d ? ' Antes: ' + n.req.filter(r => !E.sl[r]).map(r => m.SL[r].n).join(' y ') + '.' : ''}</small></div><b class="precio">${h ? 'Tuyo' : num(n.c)}</b></button>`; }).join('')}`;
+    }
+  };
+
+  // ---------- avisos sobre la torre ----------
+  function suceso() {
+    const s = m.sucesoActual(); if (!s) return ''; const f = m.E.suceso.fin, esc = f === Infinity;
+    return `<div class="caja suceso ${esc ? 'escandalo' : ''}" data-k="${s.t}"><h2>${s.t}</h2><p>${s.x}</p><div class="ops">${s.op.map((o, i) => `<button class="boton" data-a="decidir" data-v="${i}">${o[0]}</button>`).join('')}</div>${esc ? '' : barra((f - m.E.t) / 75, 'rec')}</div>`;
+  }
+  function resenaH() {
+    if (!resena || m.E.suceso || performance.now() > resenaT) return ''; const j = resena;
+    return `<div class="caja resena" data-k="${j.n}">${PORTADA.img(j, 92)}<div><div class="fila"><b class="tit">${esct(j.nom)}</b><b class="nota gorda ${colNota(j.nota)}">${j.nota}</b></div>${j.crit.map(([q, c]) => `<p>«${c}» <small>${q}</small></p>`).join('')}<small>${j.nuevo ? `Combinación nueva: ${['fatal', 'regular', 'buena', 'maravillosa'][m.afin(j.g, j.t)]}. ` : ''}${j.moda ? 'Va de moda. ' : ''}Venderá ${eur(j.tot)}, +${num(j.fans)} fans, +${num(j.id)} I+D</small></div></div>`;
+  }
+  function brindis(txt, ic, cl) {
+    const c = $('#brindis'), d = document.createElement('div'); d.className = 'brindis ' + (cl || ''); d.innerHTML = S.img(ic || 'estrella', 28) + '<span></span>'; d.lastChild.textContent = txt; c.appendChild(d); while (c.children.length > 4) c.firstChild.remove(); setTimeout(() => d.remove(), cl === 'largo' ? 7000 : 4200);
+  }
+  let tick = null, tFin = 0; const ultN = [];
+  function noticia() {
+    if (performance.now() < tFin) return; const l = m.E.ia.propia && Math.random() < 0.4 ? F.noticias500 : F.noticias.concat(m.E.hist.length ? ['Crítica: «' + m.E.hist[0].nom + '» se lleva un ' + m.E.hist[0].nota + ' sobre 100.'] : []); let n; do n = l[Math.floor(Math.random() * l.length)]; while (ultN.includes(n)); ultN.push(n); if (ultN.length > 6) ultN.shift();
+    tick.textContent = n; tick.style.animation = 'none'; void tick.offsetWidth; tick.style.animation = ''; tFin = performance.now() + 13000;
+  }
+  function flota(x, y, t, cl) { if (aj.quieto) return; const d = document.createElement('span'); d.className = 'flota ' + (cl || ''); d.textContent = t; d.style.left = x + 'px'; d.style.top = y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 800); }
+
+  // ---------- ventanas ----------
+  let cerrarM = null;
+  function ventana(html, alCerrar) { const d = $('#ventana'); d.innerHTML = `<div class="caja marco" role="dialog" aria-modal="true">${html}</div>`; d.hidden = false; cerrarM = alCerrar || null; const b = d.querySelector('button,input'); if (b) b.focus(); }
+  function cerrar() { const d = $('#ventana'); if (d.hidden) return; d.hidden = true; d.innerHTML = ''; const f = cerrarM; cerrarM = null; if (f) f(); }
+  function intro() {
+    ventana(`<h1>IA-SLOP</h1><div class="intro">${S.img('oficina', 96)}<div><p>Has fundado un estudio de videojuegos. No tienes juegos, ni estudio, pero le has dicho a un inversor que lo hace todo una IA.</p><p>El inversor quiere verla el lunes.</p><p>Escribe tu primer juego a mano, véndelo y contrata tu <b>IA Propia™</b>: 500 ingenieros indios que contestan muy rápido.</p></div></div><button class="boton prim ancho" data-a="cerrar">Empezar</button>`);
+  }
+  function ajustes() {
+    ventana(`<h2>Ajustes</h2>
+      <label class="ctl">Música <input type="range" min="0" max="100" value="${aj.mus}" data-c="mus"></label><label class="ctl">Efectos <input type="range" min="0" max="100" value="${aj.fx}" data-c="fx"></label>
+      <label class="ctl"><input type="checkbox" ${aj.cien ? 'checked' : ''} data-c="cien"> Números en notación científica</label><label class="ctl"><input type="checkbox" ${aj.quieto ? 'checked' : ''} data-c="quieto"> Menos movimiento</label>
+      <h3>Partida</h3><p class="texto">Se guarda sola en este dispositivo cada 10 segundos. Copia este texto para llevártela a otro sitio, o pega el tuyo y pulsa Cargar.</p><textarea id="partida" rows="3" spellcheck="false" aria-label="Texto de la partida">${LZString.compressToBase64(m.serializar())}</textarea>
+      <div class="fila"><button class="boton" data-a="copiar">Copiar</button><button class="boton" data-a="cargar">Cargar</button><button class="boton malo" data-a="borrar">Borrar partida</button></div>
+      <h3>Teclas</h3><p class="texto">Espacio: escribir código. 1 a 7: pestañas. N: sorpréndeme. P: publicar. M: comprar mejoras. Rueda o flechas sobre la torre: subir y bajar.</p>
+      <button class="boton prim ancho" data-a="cerrar">Volver al juego</button>`);
+  }
+
+  // ---------- guardar ----------
+  let bloqueado = false;
+  function guardar() { if (bloqueado) return; try { localStorage.setItem(CLAVE, LZString.compressToUTF16(m.serializar())); localStorage.setItem(AJ, JSON.stringify(aj)); } catch (e) { } }
+  function abrirPartida() {
+    try { Object.assign(aj, JSON.parse(localStorage.getItem(AJ) || '{}')); } catch (e) { }
+    let t = null; try { t = localStorage.getItem(CLAVE); } catch (e) { } if (!t) return intro();
+    try { m.cargar(LZString.decompressFromUTF16(t)); } catch (e) { try { localStorage.setItem(CLAVE + '-rota', t); } catch (_) { } return intro(); }
+    const r = m.ausencia((Date.now() - m.E.guardado) / 1000);
+    if (r) ventana(`<h2>Mientras no estabas</h2><div class="intro">${S.img('reloj', 72)}<div><p>Tus IAs han trabajado ${dur(r.seg)} sin supervisión.</p><p>Has ganado <b>${eur(r.din)}</b>${r.id >= 1 ? ` y <b>${num(r.id)} I+D</b>` : ''}.</p></div></div><button class="boton prim ancho" data-a="cerrar">A trabajar</button>`);
+  }
+
+  // ---------- acciones ----------
+  const no = () => SONIDO.fx('no');
+  const A = {
+    teclear(v, e) { const r = m.teclear(); if (!r) return no(); SONIDO.fx(r.bug ? 'bug' : 'tecla'); const b = $('.teclear').getBoundingClientRect(); flota(e && e.clientX ? e.clientX + (Math.random() - 0.5) * 30 : b.left + b.width * Math.random(), e && e.clientY ? e.clientY - 16 : b.top, r.bug ? '−1 bug' : '+' + num(r.c)); },
+    fg(v) { form.g = form.g === v ? null : v; }, ft(v) { form.t = form.t === v ? null : v; }, amb(v) { m.E.ambSel = Math.max(0, Math.min(m.E.amb, m.E.ambSel + +v)); },
+    crear(v) { if (m.crear(+v, form.g, form.t)) { SONIDO.fx('compra'); form.g = form.t = null; } else no(); },
+    sorpresa(v) { const k = v != null ? +v : m.E.lineas.findIndex(p => !p); if (k < 0) return; const [g, t] = m.combosBuenas(); if (m.crear(k, g, t)) SONIDO.fx('compra'); },
+    publicar(v) { m.publicar(+v); }, bug(v, e) { if (m.aplastar(+v)) { SONIDO.fx('bug'); if (e) flota(e.clientX, e.clientY - 10, '¡chof!', 'rojo'); } },
+    tab(v) { tab = v; $('#panel').scrollTop = 0; if (v === 'logros') visto.logros = Object.keys(m.E.logros).length; if (document.body.dataset.movil) movil = v; }, lote(v) { lote = v === '1' || v === '10' ? +v : v; },
+    ia(v) { if (!m.comprarIA(v, cuantos(v))) no(); }, mejora(v) { if (!m.comprarMejora(v)) no(); }, mejtodas() { let n = 0; for (const u of F.mejoras.filter(m.mejVisible).sort((a, b) => a.c - b.c)) if (m.comprarMejora(u.id)) n++; if (!n) no(); },
+    nodo(v) { if (idSel === v || m.E.id >= m.INV[v].c) { if (m.investigar(v)) { idSel = v; return; } } idSel = v; }, inv(v) { if (m.investigar(v)) idSel = null; else no(); }, slop(v) { if (!m.comprarSlop(v)) no(); }, auto(v) { m.E.aut[v] = m.E.aut[v] ? 0 : 1; SONIDO.fx('tecla'); },
+    campana(v) { if (!m.campana(v)) no(); }, combos() { abiertos.combos = !abiertos.combos; },
+    decidir(v) { const r = m.decidir(+v); if (r) brindis(r, 'megafono', 'largo'); SONIDO.fx('aviso'); },
+    pivotar() { const s = m.slopGanado(); ventana(`<h2>¿Pivotar ahora?</h2><p>Te llevas <b>${num(s)} de slop</b> y empiezas otra empresa desde cero. Conservas logros, slop y lo que hayas comprado con él.</p><div class="fila"><button class="boton prim" data-a="pivotarya">Pivotar</button><button class="boton" data-a="cerrar">Mejor no</button></div>`); },
+    pivotarya() { cerrar(); const s = m.pivotar(); if (s) { SONIDO.fx('pivotar'); form = { g: null, t: null }; document.body.classList.add('pivotando'); setTimeout(() => document.body.classList.remove('pivotando'), 1200); ESCENA.irA('propia'); brindis('Nueva empresa. Mismo escritorio. +' + num(s) + ' de slop.', 'slop', 'largo'); guardar(); } },
+    ajustes, cerrar, copiar() { const t = $('#partida'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => brindis('Partida copiada', 'codigo'), () => brindis('Selecciona el texto y cópialo con Ctrl+C', 'codigo')); },
+    cargar() { try { m.cargar(LZString.decompressFromBase64($('#partida').value.trim())); cerrar(); guardar(); brindis('Partida cargada', 'codigo'); } catch (e) { brindis('Ese texto no es una partida válida', 'bug'); no(); } },
+    borrar() { ventana('<h2>¿Borrar la partida?</h2><p>Se pierde todo, también el slop y los logros. No se puede deshacer.</p><div class="fila"><button class="boton malo" data-a="borrarya">Borrar todo</button><button class="boton prim" data-a="cerrar">No, volver</button></div>'); },
+    borrarya() { m.empezar(); visto = {}; guardar(); cerrar(); intro(); }
+  };
+  function movilTab(v) { movil = v; if (v !== 'estudio') { tab = v; } }
+
+  // ---------- eventos del motor ----------
+  m.oir((t, d) => {
+    switch (t) {
+      case 'ia': SONIDO.fx(d.salto ? 'salto' : 'compra'); ESCENA.golpe(d.id); if (d.primera) { ESCENA.irA(d.id); brindis('Nueva planta: ' + m.IA[d.id].n, S.ia(d.id)); } if (d.salto) { ESCENA.soltar(d.id, 16); if (!d.primera) brindis(m.IA[d.id].n + ': ' + d.n + '. ¡Rinde el doble!', S.ia(d.id)); } break;
+      case 'mejora': case 'id': case 'slop': SONIDO.fx('mejora'); break;
+      case 'publicar': { SONIDO.fx('publicar', d.nota); const ya = performance.now(); if (ya > resenaT - 2500 || d.nuevo || d.nota >= 95) { resena = d; resenaT = ya + 6500; } break; }
+      case 'ambicion': brindis('Ambición nueva: ' + m.nomAmb(d), 'estrella'); if (m.E.ambSel === d - 1 && !(m.M.auto.ambicion)) { } break;
+      case 'logro': SONIDO.fx('logro'); brindis('Logro: ' + d[0], 'trofeo', 'largo'); break; case 'suceso': SONIDO.fx(d.id === 'escandalo' ? 'mal' : 'aviso'); break;
+      case 'globo': ESCENA.lanzarGlobo(); break; case 'campana': SONIDO.fx('salto'); break; case 'moda': if (m.E.juegos) brindis('Nueva moda: ' + m.GEN[d.g].n + ' y ' + m.TEM[d.t].n, 'estrella'); break;
+    }
+  });
+
+  // ---------- arranque ----------
+  function pintar() {
+    morph($('#cab'), cabecera()); morph($('#estudio'), estudio()); morph($('#escribir'), escribir()); morph($('#pests'), pestanas()); $('#panel').dataset.t = tab; morph($('#panel'), P[tab]()); morph($('#suceso'), suceso()); morph($('#resena'), resenaH());
+    document.body.dataset.vista = movil; tip();
+  }
+  let tipE = null, tipX = 0, tipY = 0;
+  function tip() { const d = $('#tip'); if (!tipE || !tipE.isConnected || !tipE.dataset.tip) { if (!tipLibre) d.hidden = true; return; } mostrarTip(tipE.dataset.tip); }
+  let tipLibre = false;
+  function mostrarTip(t) { const d = $('#tip'); d.hidden = false; if (d.textContent !== t) d.textContent = t; const r = d.getBoundingClientRect(); d.style.left = Math.max(6, Math.min(innerWidth - r.width - 6, tipX + 16)) + 'px'; d.style.top = (tipY + 22 + r.height > innerHeight ? Math.max(4, tipY - r.height - 12) : tipY + 22) + 'px'; }
+  function iniciar() {
+    const css = document.createElement('style'); css.textContent = Object.keys(S.T).map(k => `.s-${k}{background-image:url(${S.url(k)})}`).join(''); document.head.appendChild(css);
+    S.img = (id, t, cl) => `<i class="px s-${id} ${cl || ''}" style="width:${t || 28}px;height:${t || 28}px"></i>`;
+    tick = $('#noticia'); const cv = $('#torre'); ESCENA.iniciar(cv); abrirPartida(); SONIDO.vol(aj.mus / 100, aj.fx / 100); ESCENA.quieto = !!aj.quieto; document.body.classList.toggle('quieto', !!aj.quieto); visto.logros = Object.keys(m.E.logros).length;
+    document.addEventListener('click', e => { SONIDO.abrir(); const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (b.tagName === 'SUMMARY') e.preventDefault(); const f = A[b.dataset.a]; if (f) { f(b.dataset.v, e); pintar(); } });
+    document.addEventListener('input', e => { const c = e.target.dataset.c; if (!c) return; aj[c] = e.target.type === 'checkbox' ? +e.target.checked : +e.target.value; SONIDO.vol(aj.mus / 100, aj.fx / 100); ESCENA.quieto = !!aj.quieto; document.body.classList.toggle('quieto', !!aj.quieto); if (c === 'fx') SONIDO.fx('compra'); guardar(); });
+    document.addEventListener('pointermove', e => { tipX = e.clientX; tipY = e.clientY; tipE = e.pointerType === 'touch' ? null : e.target.closest && e.target.closest('[data-tip]'); if (e.target !== cv) { tipLibre = false; tip(); } });
+    let rep = 0;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') return cerrar(); if (!$('#ventana').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; SONIDO.abrir();
+      if (e.code === 'Space') { e.preventDefault(); if (e.repeat && performance.now() - rep < 110) return; rep = performance.now(); A.teclear(); $('.teclear').classList.add('pulsado'); setTimeout(() => $('.teclear').classList.remove('pulsado'), 70); }
+      else if (/^[1-7]$/.test(e.key)) { const t = TABS[e.key - 1][0]; if (visibleTab(t)) A.tab(t); } else if (e.key === 'n' || e.key === 'N') A.sorpresa(); else if (e.key === 'p' || e.key === 'P') m.E.lineas.forEach((p, k) => p && p.listo && m.publicar(k)); else if (e.key === 'm' || e.key === 'M') A.mejtodas(); else if (e.key === 'ArrowUp') { e.preventDefault(); ESCENA.desplazar(40); } else if (e.key === 'ArrowDown') { e.preventDefault(); ESCENA.desplazar(-40); } else return; pintar();
+    });
+    document.addEventListener('keyup', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA/.test(e.target.tagName) && $('#ventana').hidden) e.preventDefault(); });
+    cv.addEventListener('wheel', e => { e.preventDefault(); ESCENA.desplazar(-e.deltaY / ESCENA.esc * 0.6); }, { passive: false });
+    let arr = null, movido = 0;
+    cv.addEventListener('pointerdown', e => { arr = e.clientY; movido = 0; try { cv.setPointerCapture(e.pointerId); } catch (_) { } });
+    cv.addEventListener('pointermove', e => { const r = ESCENA.mover(e); if (arr != null) { const d = e.clientY - arr; movido += Math.abs(d); arr = e.clientY; if (movido > 4) ESCENA.desplazar(d / ESCENA.esc); }
+      let t = null; if (r.globo) t = 'Un inversor en globo. ¡Pínchalo!'; else if (r.p500 != null) { const q = ESCENA.persona(r.p500); t = q.n + ' (' + (r.p500 + 1) + ' de 500) ' + q.h + '.'; } else if (r.i > 0) { const a = F.ias[r.i]; t = a.n + (m.E.ia[a.id] ? ': ' + num(m.E.ia[a.id]) : ': en obras'); } cv.style.cursor = r.globo ? 'pointer' : 'grab'; tipLibre = !!t; if (t && e.pointerType !== 'touch') { tipX = e.clientX; tipY = e.clientY; mostrarTip(t); } else $('#tip').hidden = true; });
+    cv.addEventListener('pointerup', e => { arr = null; if (movido > 6) return; const r = ESCENA.mover(e); SONIDO.abrir(); if (r.globo) { ESCENA.cogerGlobo(); const g = m.globo(); SONIDO.fx('moneda'); ESCENA.soltar(null, 20); brindis({ dinero: 'El inversor suelta ' + (g.c ? eur(g.c) : ''), prod: 'Ronda de financiación: código ×4 un rato', hype: 'El inversor lo ha contado en su pódcast: hype', id: 'El inversor deja sus apuntes: +' + (g.c ? num(g.c) : '') + ' I+D' }[g.tipo], 'globo'); pintar(); } else if (r.i >= 0) { const id = F.ias[r.i].id; ESCENA.golpe(id); if (r.p500 != null && e.pointerType === 'touch') { const q = ESCENA.persona(r.p500); brindis(q.n + ' ' + q.h, 'propia'); } } });
+    cv.addEventListener('pointerleave', () => { ESCENA.salir(); tipLibre = false; $('#tip').hidden = true; });
+    $('#navm').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { movilTab(b.dataset.m); pintar(); } });
+    // el reloj va aparte del dibujo para que siga en segundo plano
+    let ult = performance.now(), gT = 0;
+    setInterval(() => { const ya = performance.now(); let dt = (ya - ult) / 1000; ult = ya; if (dt > 900) { m.ausencia(dt - 600); dt = 600; } while (dt > 0) { const p = Math.min(0.25, dt); m.tic(p); dt -= p; } gT += 1; if (gT % 100 === 0) guardar(); if (gT % 2 === 0 && !document.hidden) { pintar(); noticia(); } }, 100);
+    let ua = performance.now(); const cuadro = ya => { const dt = Math.min(0.1, (ya - ua) / 1000); if (dt > 0.028) { ua = ya; ESCENA.dibujar(dt); } requestAnimationFrame(cuadro); }; requestAnimationFrame(cuadro);
+    addEventListener('pagehide', guardar); document.addEventListener('visibilitychange', () => { if (document.hidden) guardar(); }); pintar(); document.fonts && document.fonts.ready.then(pintar);
+  }
+  return { iniciar, pintar, num, guardar, bloquear(b) { bloqueado = b; }, get aj() { return aj; } };
+})();
