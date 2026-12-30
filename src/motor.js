@@ -2,72 +2,91 @@
 var MOTOR = (function () {
   const D = x => new Decimal(x), F = DATOS;
   const porId = l => Object.fromEntries(l.map(o => [o.id, o]));
-  const IA = porId(F.ias), MEJ = porId(F.mejoras), INV = porId(F.id), SL = porId(F.slop), CAMP = porId(F.campanas.concat(F.disimulos)), GEN = porId(F.generos), TEM = porId(F.temas), SUC = porId(F.sucesos);
-  const CREC = 1.15, VERSION = 1;
+  const IA = porId(F.ias), MEJ = porId(F.mejoras), INV = porId(F.id), SL = porId(F.slop), CAMP = porId(F.campanas.concat(F.disimulos)), GEN = porId(F.generos), TEM = porId(F.temas), SUC = porId(F.sucesos), GENTE = porId(F.gente), PAL = porId(F.palabras), CHI = porId(F.chispas);
+  const VERSION = 2, crec = () => 1.15 - M.crec;
   let E, az = Math.random, oyentes = [];
   const avisar = (t, d) => { for (const f of oyentes) f(t, d); };
   const elige = l => l[Math.floor(az() * l.length)];
 
   function empresa() { // lo que se pierde al pivotar
     return { din: D(0), gan: D(0), fans: 0, hype: 0, sos: 0, verdad: 0, negado: 0, ia: {}, mej: {}, inv: {}, id: 0, amb: 0, ambSel: 0, ambN: [0],
-      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0 };
+      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' } };
   }
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
-      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1 }, hist: [], media: 0, mediaId: 0, ganT: D(0), mejor: null,
-      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {} }, guardado: Date.now() });
+      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, media: 0, mediaId: 0, ganT: D(0), mejor: null,
+      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, tapas: 0, final: 0 }, guardado: Date.now() });
   }
 
   // ---------- multiplicadores ----------
   let M = {};
   function recalcular() {
-    M = { clic: 1, clicpct: 0, venta: 1, fans: 1, nota: 0, prod: 1, qa: 0, bugs: 1, hype: 1, moda: 1, linea: 1, precio: 1, idmul: 1, globo: 1, ia: {}, auto: {}, quinientos: 0, noche: 0, memoria: 0, generos: 2, temas: 3, guarda: {}, inicio: 0 };
+    M = { clic: 1, clicpct: 0, venta: 1, fans: 1, nota: 0, prod: 1, qa: 0, bugs: 1, hype: 1, moda: 1, linea: 1, precio: 1, idmul: 1, globo: 1, ia: {}, auto: {}, quinientos: 0, noche: 0, memoria: 0, generos: 2, temas: 3, guarda: {}, inicio: 0, slopmul: 1, tiempo: 1, crec: 0, maestros: 0, doblereto: 0, final: 0, despierta: 0 };
     const ap = ef => {
       if (!ef) return; const [k, a, b] = ef;
       if (k === 'ia') M.ia[a] = (M.ia[a] || 1) * b;
       else if (k === 'auto') M.auto[a] = 1;
       else if (k === 'guarda') M.guarda[a] = 1;
-      else if (['nota', 'qa', 'linea', 'clicpct', 'generos', 'temas', 'inicio', 'noche', 'memoria', 'quinientos'].includes(k)) M[k] += a;
+      else if (['nota', 'qa', 'linea', 'clicpct', 'generos', 'temas', 'inicio', 'noche', 'memoria', 'quinientos', 'crec', 'maestros', 'doblereto', 'final', 'despierta'].includes(k)) M[k] += a;
       else M[k] *= a;
     };
+    for (const n of F.chispas) if (E.ch[n.id]) ap(n.ef);
+    for (const p of F.palabras) for (let i = 0, l = nivelPal(p.id) * (M.doblereto ? 2 : 1); i < l; i++) ap(p.ef);
+    if (E.palabra === 'artesanal') M.ia.propia = (M.ia.propia || 1) * 25;
     for (const m of F.mejoras) if (E.mej[m.id]) { ap(m.ef); ap(m.ef2); }
     for (const n of F.id) if (E.inv[n.id]) ap(n.ef);
     for (const n of F.slop) if (E.sl[n.id]) ap(n.ef);
     if (E.verdad) M.ia.propia = (M.ia.propia || 1) * 4;
     if (M.quinientos) M.ia.propia = (M.ia.propia || 1) * M.quinientos;
     M.logros = 1 + Object.keys(E.logros).length * 0.01;
-    M.slop = 1 + 0.08 * Math.pow(E.slopT, 0.7);
+    M.slop = multSlop(E.slopT); M.chispa = Math.pow(1 + E.chisT, 1.5); M.gente = 1 + 0.01 * F.gente.reduce((a, g) => a + (E.gente[g.id] ? nivel(g.id) : 0), 0);
+    M.trofeo = 1 + 0.03 * E.trofeos; if (E.palabra === 'minimalista') M.linea = 1;
     while (E.lineas.length < M.linea) E.lineas.push(null);
     return M;
   }
+  const multSlop = n => 1 + 0.08 * Math.pow(n, 0.7);
+  const nivelPal = id => E.pal[id] || 0;
+  // ---------- gente ----------
+  const xpNivel = l => Math.round(4 * Math.pow(l, 1.7)); // experiencia total para llegar al nivel l+1
+  const nivelMax = () => M.maestros ? 40 : 20;
+  function nivel(id) { const x = E.gente[id] ? E.gente[id].xp : 0; let l = 1; while (l < nivelMax() && x >= xpNivel(l)) l++; return l; }
+  function aporta(k, p) { // lo que suma la persona del equipo k al proyecto p
+    const r = { vel: 1, nota: 0, venta: 1, fans: 1, id: 1, bugs: 1, casa: false }, id = E.asig[k], g = GENTE[id]; if (!g || !E.gente[id]) return r;
+    r.casa = !!(p && ((g.g && g.g.includes(p.g)) || (g.t && g.t.includes(p.t)))); const l = nivel(id) * (r.casa ? 2 : 1), e = g.ef;
+    r.vel += (e.vel || 0) * l; r.nota += (e.nota || 0) * l; r.venta += (e.venta || 0) * l; r.fans += (e.fans || 0) * l; r.id += (e.id || 0) * l; r.bugs = Math.max(0.1, 1 - (e.bugs || 0) * l); return r;
+  }
+  function asignar(id, k) { if (!E.gente[id]) return false; const antes = E.asig.indexOf(id); if (antes === k) { E.asig[k] = null; return true; } if (antes >= 0) E.asig[antes] = E.asig[k] || null; E.asig[k] = id; return true; }
+  function asignarSolo() { for (let k = 0; k < E.lineas.length; k++) if (!E.asig[k]) { const l = F.gente.filter(g => E.gente[g.id] && !E.asig.includes(g.id)).sort((a, b) => nivel(b.id) - nivel(a.id)); if (l[0]) E.asig[k] = l[0].id; } }
   const buff = k => E.buffs.reduce((a, b) => b.k === k ? a * b.x : a, 1);
   const saltos = n => { let s = 0; while (s < F.saltos.length && n >= F.saltos[s]) s++; return s; };
   const proxSalto = n => F.saltos.find(s => s > n) || null;
   function cpsIA(id, n) { // código/s de un tipo, sin multiplicadores globales
     const i = IA[id]; n = n == null ? (E.ia[id] || 0) : n; if (!n) return D(0);
+    if (E.palabra === 'artesanal' && id !== 'propia') return D(0);
     let x = D(i.p).mul(n).mul(Decimal.pow(2, saltos(n))).mul(M.ia[id] || 1);
     if (M.quinientos && id !== 'propia') x = x.mul(1 + 0.01 * (E.ia.propia || 0));
     return x;
   }
-  const multGlobal = () => M.prod * M.logros * M.slop * buff('prod');
+  const multGlobal = () => D(M.prod).mul(M.logros * M.slop * M.gente * buff('prod')).mul(M.chispa);
   function cps() { let s = D(0); for (const i of F.ias) s = s.add(cpsIA(i.id)); return s.mul(multGlobal()); }
   const clic = () => D(M.clic).add(cps().mul(M.clicpct));
 
   // ---------- compras ----------
   function precioIA(id, k) { // precio de k unidades más (serie geométrica)
     const n = E.ia[id] || 0;
-    return D(IA[id].c).mul(M.precio).mul(Decimal.pow(CREC, n)).mul(Decimal.pow(CREC, k).sub(1)).div(CREC - 1).ceil();
+    return D(IA[id].c).mul(M.precio).mul(Decimal.pow(crec(), n)).mul(Decimal.pow(crec(), k).sub(1)).div(crec() - 1).ceil();
   }
   function maxIA(id) {
-    const a = D(IA[id].c).mul(M.precio).mul(Decimal.pow(CREC, E.ia[id] || 0));
+    const a = D(IA[id].c).mul(M.precio).mul(Decimal.pow(crec(), E.ia[id] || 0));
     if (E.din.lt(a.ceil())) return 0;
-    let k = Math.floor(E.din.mul(CREC - 1).div(a).add(1).log(10) / Math.log10(CREC));
+    let k = Math.floor(E.din.mul(crec() - 1).div(a).add(1).log(10) / Math.log10(crec()));
     while (k > 0 && precioIA(id, k).gt(E.din)) k--;
-    return k;
+    return Math.min(k, tope(id));
   }
+  const tope = id => E.palabra === 'sostenible' ? Math.max(0, 40 - (E.ia[id] || 0)) : 1e9;
   function visibleIA(id) { const k = F.ias.findIndex(i => i.id === id); return k === 0 || (E.ia[id] || 0) > 0 || (E.ia[F.ias[k - 1].id] || 0) > 0; }
   function comprarIA(id, k) {
-    k = k === 'max' ? maxIA(id) : k; if (!(k > 0) || !visibleIA(id)) return false;
+    k = k === 'max' ? maxIA(id) : k; k = Math.min(k, tope(id)); if (!(k > 0) || !visibleIA(id)) return false;
     const c = precioIA(id, k); if (E.din.lt(c)) return false;
     const antes = E.ia[id] || 0;
     E.din = E.din.sub(c); E.ia[id] = antes + k;
@@ -81,12 +100,16 @@ var MOTOR = (function () {
       case 'ia': return (E.ia[a] || 0) >= b; case 'total': return E.total.gte(a); case 'juegos': return E.juegos >= a; case 'fans': return E.fans >= a;
     }
   }
-  const mejVisible = m => !E.mej[m.id] && cumple(m.v);
+  const mejVisible = m => E.palabra !== 'minimalista' && !E.mej[m.id] && cumple(m.v);
   function comprarMejora(id) { const m = MEJ[id]; if (!mejVisible(m) || E.din.lt(m.c)) return false; E.din = E.din.sub(m.c); E.mej[id] = 1; recalcular(); avisar('mejora', m); return true; }
   const invDisp = n => !E.inv[n.id] && (n.req || []).every(r => E.inv[r]);
   function investigar(id) { const n = INV[id]; if (!invDisp(n) || E.id < n.c) return false; E.id -= n.c; E.inv[id] = 1; recalcular(); avisar('id', n); return true; }
   const slDisp = n => !E.sl[n.id] && (n.req || []).every(r => E.sl[r]);
   function comprarSlop(id) { const n = SL[id]; if (!slDisp(n) || E.slop < n.c) return false; E.slop -= n.c; E.sl[id] = 1; recalcular(); if (id === 's_semilla') E.din = E.din.add(M.inicio); avisar('slop', n); return true; }
+
+  const chDisp = n => !E.ch[n.id] && (n.req || []).every(r => E.ch[r]);
+  function comprarChispa(id) { const n = CHI[id]; if (!chDisp(n) || E.chis < n.c) return false; E.chis -= n.c; E.ch[id] = 1; recalcular(); if (id === 'c_memoria') despertar(); if (id === 'c_firma') { E.st.final = 1; avisar('final'); } avisar('slop', n); return true; }
+  function despertar() { for (const n of F.id) if (n.x === 0 || n.x === 3) E.inv[n.id] = 1; recalcular(); }
 
   // ---------- juegos ----------
   const generos = () => F.generos.slice(0, M.generos), temas = () => F.temas.slice(0, M.temas);
@@ -101,17 +124,21 @@ var MOTOR = (function () {
     const T = TEM[t]; let n = elige(F.nombres[g]).replace(/\{s\}/g, T.s).replace(/\{pl\}/g, T.pl) + elige(F.coletillas);
     return n;
   }
-  function crear(k, g, t, a) {
+  const romano = n => { let s = ''; for (const [v, r] of [[50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { s += r; n -= v; } return s; };
+  // sagas: un juego con 75 o más puede tener segundas partes; venden más, pero cansan
+  const multSaga = n => 1 + 0.35 * Math.min(n, 12);
+  function secuela(id) { const s = E.sagas[id], k = E.lineas.findIndex(p => !p); if (!s || k < 0 || E.lineas.some(p => p && p.saga === id)) return false; return crear(k, s.g, s.t, null, Object.assign({ id }, s)); }
+  function crear(k, g, t, a, saga) {
     if (k >= E.lineas.length || E.lineas[k]) return false;
     if (!generos().some(x => x.id === g) || !temas().some(x => x.id === t)) return false;
     a = Math.max(0, Math.min(E.amb, a == null ? E.ambSel : a));
-    E.lineas[k] = { g, t, a, nom: titular(g, t), req: reqAmb(a), hecho: D(0), bugs: 0, sal: 0, tot: Math.round((5 + 2.2 * a) * (0.7 + az() * 0.6)), listo: 0, esp: 0, sem: Math.floor(az() * 1e9) };
+    E.lineas[k] = { g, t, a, nom: saga ? saga.nom + ' ' + romano(saga.n + 1) : titular(g, t), saga: saga ? saga.id : null, req: reqAmb(a).mul(E.palabra === 'metaverso' ? 8 : 1), hecho: D(0), bugs: 0, sal: 0, tot: Math.round((5 + 2.2 * a) * (0.7 + az() * 0.6)), listo: 0, esp: 0, sem: Math.floor(az() * 1e9) };
     avisar('crear', { k, p: E.lineas[k] }); return true;
   }
   function avanzar(p, c) { // mete código en un proyecto; devuelve si acaba de terminar
     if (!p || p.listo) return false;
     p.hecho = p.hecho.add(c);
-    const f = Math.min(1, p.hecho.div(p.req).toNumber()), debe = Math.floor(f * p.tot * M.bugs);
+    const f = Math.min(1, p.hecho.div(p.req).toNumber()), debe = Math.floor(f * p.tot * M.bugs * aporta(E.lineas.indexOf(p), p).bugs);
     if (debe > p.sal) { p.bugs += debe - p.sal; p.sal = debe; }
     if (f >= 1) { p.hecho = p.req; p.listo = 1; avisar('listo', p); return true; }
   }
@@ -125,30 +152,35 @@ var MOTOR = (function () {
   function aplastar(k) { const p = E.lineas[k]; if (!p || p.bugs < 1) return false; p.bugs--; E.st.aplastados++; avisar('bug', p); return true; }
   function prevista(p) { // nota esperada, sin el azar
     const e = E.exp[p.g] || 0;
-    return 43 + PUNTOS[afin(p.g, p.t)] + M.nota + E.notaExtra + Math.min(12, 3 * Math.log2(1 + e / 3)) - Math.min(30, Math.floor(p.bugs) * 1.5) - Math.min(18, 6 * repes(p.g, p.t));
+    return 43 + PUNTOS[afin(p.g, p.t)] + M.nota + E.notaExtra + Math.min(12, 3 * Math.log2(1 + e / 3)) - Math.min(30, Math.floor(p.bugs) * 1.5) - Math.min(18, 6 * repes(p.g, p.t)) + aporta(E.lineas.indexOf(p), p).nota - (p.saga ? Math.min(20, 2 * E.sagas[p.saga].n) : 0);
   }
   const multNota = n => 0.2 + Math.pow(n / 65, 2.6);
   const multFans = () => Math.pow(1 + E.fans / 200, 0.12);
   const enModa = (g, t) => E.moda ? (E.moda.g === g ? 1 + 0.8 * M.moda : 1) * (E.moda.t === t ? 1 + 0.4 * M.moda : 1) : 1;
   const secreto = () => !E.verdad && (E.ia.propia || 0) > 0;
-  const multVenta = () => M.venta * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
+  const multVenta = () => M.venta * M.trofeo * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
   function publicar(k) {
     const p = E.lineas[k]; if (!p || !p.listo) return false;
-    const nota = Math.max(1, Math.min(100, Math.round(prevista(p) + (az() + az() - 1) * 8))), moda = enModa(p.g, p.t);
-    const R = p.req.mul(valorAmb(p.a)).mul(multNota(nota)).mul(multVenta()).mul(moda), combo = p.g + '_' + p.t;
+    const ap = aporta(k, p), nota = E.palabra === 'cuantico' ? 1 + Math.floor(az() * 100) : Math.max(1, Math.min(100, Math.round(prevista(p) + (az() + az() - 1) * 8))), moda = enModa(p.g, p.t);
+    const nS = p.saga ? E.sagas[p.saga].n : 0;
+    const R = p.req.mul(valorAmb(p.a)).mul(multNota(nota)).mul(multVenta()).mul(moda * ap.venta * multSaga(nS)).mul(E.palabra === 'blockchain' ? 0.05 + az() * 2.45 : E.palabra === 'metaverso' ? 3 / 8 * 1.5 : 1), combo = p.g + '_' + p.t;
     const copias = R.div(10 * Math.pow(1.5, p.a)).toNumber();
-    const fans = Math.ceil(0.5 * Math.pow(copias, 0.72) * Math.pow(nota / 60, 2) * M.fans);
-    const id = Math.pow(1 + p.a, 1.4) * Math.pow(nota / 50, 1.5) * M.idmul;
+    const fans = Math.ceil(0.5 * Math.pow(copias, 0.72) * Math.pow(nota / 60, 2) * M.fans * ap.fans);
+    const id = Math.pow(1 + p.a, 1.4) * Math.pow(nota / 50, 1.5) * M.idmul * ap.id;
     const nuevo = !(combo in E.combos), j = { nom: p.nom, g: p.g, t: p.t, a: p.a, nota, tot: R, resto: R, bugs: Math.floor(p.bugs), moda: moda > 1, sem: p.sem, fans, id, n: E.st.juegos + 1, nuevo };
     E.combos[combo] = Math.max(E.combos[combo] || 0, nota);
     E.fans += fans; E.id += id; E.notaExtra = 0; E.hype *= 0.8;
     E.exp[p.g] = (E.exp[p.g] || 0) + 1;
     E.ultimas.push(combo); while (E.ultimas.length > ventana()) E.ultimas.shift();
+    if (p.saga) { const s = E.sagas[p.saga]; s.n++; s.nota = nota; E.st.saga = Math.max(E.st.saga, s.n); if (nota < 45) { delete E.sagas[p.saga]; j.finSaga = 1; } }
+    else if (nota >= 75) { const id2 = 's' + E.st.juegos; E.sagas[id2] = { nom: p.nom.replace(/( 2|: .*| \(.*| HD| Online| Definitivo| Battle Royale| con DLC)$/, ''), g: p.g, t: p.t, n: 1, nota, sem: p.sem }; const v = Object.keys(E.sagas); if (v.length > 8) delete E.sagas[v[0]]; }
+    if (nota > E.ano.mejor) { E.ano.mejor = nota; E.ano.nom = p.nom; }
+    { const id = E.asig[k]; if (id && E.gente[id]) { const a = nivel(id); E.gente[id].xp += (1 + 0.25 * p.a) * (GENTE[id].xp || 1) * (M.maestros ? 3 : 1) * (nota >= 80 ? 1.5 : 1); E.gente[id].j = (E.gente[id].j || 0) + 1; if (nivel(id) > a) { recalcular(); avisar('nivel', { id, n: nivel(id) }); } } }
     E.juegos++; E.st.juegos++; if (moda > 1 && E.moda.g === p.g) E.st.modas++;
     E.st.notaMax = Math.max(E.st.notaMax, nota); E.st.notaMin = Math.min(E.st.notaMin, nota);
     if (!E.mejor || nota > E.mejor.nota) E.mejor = { nom: p.nom, g: p.g, t: p.t, nota, sem: p.sem, a: p.a };
-    const nivel = nota < 30 ? 'horror' : nota < 55 ? 'flojo' : nota < 80 ? 'bien' : 'genial', qui = F.criticos.slice().sort(() => az() - 0.5);
-    { const l = F.criticas[nivel], i = Math.floor(az() * l.length); j.crit = [[qui[0], l[i]], [qui[1], l[(i + 1 + Math.floor(az() * (l.length - 1))) % l.length]]]; }
+    const tramo = nota < 30 ? 'horror' : nota < 55 ? 'flojo' : nota < 80 ? 'bien' : 'genial', qui = F.criticos.slice().sort(() => az() - 0.5);
+    { const l = F.criticas[tramo], i = Math.floor(az() * l.length); j.crit = [[qui[0], l[i]], [qui[1], l[(i + 1 + Math.floor(az() * (l.length - 1))) % l.length]]]; }
     E.ventas.unshift(j); E.hist.unshift({ nom: j.nom, g: j.g, t: j.t, a: j.a, nota, tot: R, sem: j.sem, n: j.n }); if (E.hist.length > 60) E.hist.pop();
     if (nota >= 40) { E.ambN[p.a] = (E.ambN[p.a] || 0) + 1; if (p.a === E.amb && E.ambN[p.a] >= 5) { E.amb++; E.ambN[E.amb] = 0; avisar('ambicion', E.amb); } }
     E.lineas[k] = null;
@@ -180,7 +212,7 @@ var MOTOR = (function () {
   function campana(id) {
     const c = CAMP[id]; if ((E.rec[id] || 0) > E.t || !cumple(c.v)) return false;
     if (c.sos < 0 && !secreto()) return false;
-    E.rec[id] = E.t + c.seg;
+    E.rec[id] = E.t + c.seg; E.st.campanas++;
     if (c.hype) E.hype = Math.min(100, E.hype + c.hype);
     if (c.fans) E.fans *= 1 + c.fans;
     if (c.venta) E.buffs.push({ k: 'venta', x: c.venta, fin: E.t + c.dura, n: c.n });
@@ -203,9 +235,9 @@ var MOTOR = (function () {
   }
   function decidir(i) {
     const s = E.suceso; if (!s) return null;
-    E.suceso = null; E.st.sucesos++;
+    E.suceso = null; E.st.sucesos++; E.st.vistos[s.id] = 1;
     if (s.id === 'escandalo') {
-      const o = F.escandalo.op[i];
+      const o = F.escandalo.op[i]; E.st.escandalo++;
       if (o[1] === 'verdad') { E.verdad = 1; E.sos = 0; E.st.verdad++; E.fans *= 1.25; } else { E.negado++; E.st.negado++; E.fans *= 0.6; E.hype = 100; E.sos = 0; }
       recalcular(); avisar('escandalo', o[1]); return o[2];
     }
@@ -221,18 +253,35 @@ var MOTOR = (function () {
   }
 
   // ---------- pivotar ----------
-  const UMBRAL = 1e10;
-  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 10)));
-  const ganPara = n => Decimal.pow(10, Math.log10(n / 3) / 0.18 + 10);
-  function pivotar() {
+  const UMBRAL = 1e11;
+  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 11)) * M.slopmul);
+  const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 11);
+  function pivotar(palabra) {
     const s = slopGanado(); if (s < 1) return false;
+    reiniciar(palabra); E.slop += s; E.slopT += s; E.st.pivotes++; recalcular();
+    avisar('pivotar', s); return s;
+  }
+  function reiniciar(palabra) {
     const inv = {}; for (const n of F.id) if (E.inv[n.id] && M.guarda[n.x]) inv[n.id] = 1;
     const combos = M.memoria ? E.combos : {};
     Object.assign(E, empresa(), { inv, combos, suceso: null, t0: E.t, proxSuceso: E.t + 150, media: 0, mediaId: 0 });
-    E.slop += s; E.slopT += s; E.st.pivotes++;
-    recalcular(); E.lineas = Array(M.linea).fill(null);
+    E.palabra = PAL[palabra] && E.st.pivotes ? palabra : null; E.ano.fin = E.t + ANO; recalcular(); if (M.despierta) despertar();
+    E.lineas = Array(M.linea).fill(null); E.asig.length = Math.min(E.asig.length, M.linea);
     E.din = D(M.inicio); if (E.sl.s_fans) E.fans = 2000;
-    avisar('pivotar', s); return s;
+  }
+  // ---------- abrir la tapa ----------
+  const chispasGanadas = () => (E.ia.singular || 0) < 1 ? 0 : Math.floor(Math.pow((E.slopT + slopGanado()) / 2500, 0.5));
+  function abrirTapa() {
+    const c = chispasGanadas(); if (c < 1) return false;
+    E.slop = 0; E.slopT = 0; E.sl = {}; E.chis += c; E.chisT += c; E.st.tapas++; reiniciar(null); avisar('tapa', c); return c;
+  }
+  // ---------- palabras de moda y gala ----------
+  const metaPal = id => D(PAL[id].meta).mul(Decimal.pow(1e4, nivelPal(id)));
+  const ANO = 480;
+  const rival = () => Math.min(97, 52 + E.ano.n * 4 + Math.min(12, E.st.pivotes * 2));
+  function gala() {
+    const r = rival(), g = E.ano.mejor > r, d = { gana: g, nota: E.ano.mejor, nom: E.ano.nom, rival: r, ano: E.ano.n };
+    if (g) { E.trofeos++; E.st.galas++; E.hype = Math.min(100, E.hype + 40); } E.ano = { fin: E.t + ANO, n: E.ano.n + 1, mejor: 0, nom: '' }; recalcular(); avisar('gala', d);
   }
 
   // ---------- reloj ----------
@@ -242,22 +291,32 @@ var MOTOR = (function () {
     const v = E.moda; E.moda = Object.assign(v && v.sig ? v.sig : sig(), { fin: E.t + 150 }); E.moda.sig = sig();
     if (v) avisar('moda', E.moda);
   }
+  const sumaPal = () => F.palabras.reduce((a, p) => a + nivelPal(p.id), 0);
+  function premio([k, n]) {
+    if (k === 'dinero' || k === 'min') { const c = k === 'min' ? Decimal.max(D(E.media).mul(60 * n), 200) : D(n); ingresar(c); return { k: 'dinero', c }; }
+    if (k === 'hype') { E.hype = Math.min(100, E.hype + n); return { k, c: n }; }
+    const c = k === 'idmin' ? Math.max(10 * n, E.mediaId * 60 * n) : n; E.id += c; return { k: 'id', c };
+  }
+  const objetivo = () => F.objetivos[E.obj];
+  function cobrarObjetivo() { const o = objetivo(); if (!o || !logro(o[1])) return false; E.obj++; const p = premio(o[2]); avisar('objetivo', { o, p }); return p; }
   function logro(v) {
     const [k, a, b] = v, s = E.st;
     switch (k) {
       case 'juegos': return s.juegos >= a; case 'ia': return (s.iaMax[a] || 0) >= b; case 'ganado': return E.ganT.gte(a); case 'nota': return s.notaMax >= a; case 'mala': return s.notaMin < a;
-      case 'fans': return s.fansMax >= a; case 'hype': return s.hypeMax >= a; case 'combos': return Object.keys(E.combos).length >= a; default: return (s[k] || 0) >= a;
+      case 'fans': return s.fansMax >= a; case 'hype': return s.hypeMax >= a; case 'inv': return Object.keys(E.inv).length >= a; case 'mej': return Object.keys(E.mej).length >= a; case 'inven': return !!E.inv[a]; case 'gente': return Object.keys(E.gente).length >= a;
+      case 'slopn': return Object.keys(E.sl).length + E.st.tapas >= a; case 'nivel': return F.gente.some(g => E.gente[g.id] && nivel(g.id) >= a); case 'suceso': return !!s.vistos[a]; case 'reto': return sumaPal() >= a; case 'retos6': return F.palabras.every(p => nivelPal(p.id) > 0); case 'combos': return Object.keys(E.combos).length >= a; default: return (s[k] || 0) >= a;
     }
   }
   let reloj1 = 0, reloj2 = 0, idAntes = 0, ganAntes = null;
   function tic(dt) {
+    dt *= M.tiempo;
     E.t += dt;
     if (E.buffs.length) E.buffs = E.buffs.filter(b => b.fin > E.t);
     const c = cps().mul(dt);
     for (let k = 0; k < E.lineas.length; k++) {
       const p = E.lineas[k];
       if (!p) { if (M.auto.crear && E.aut.crear) autoCrear(k); continue; }
-      if (!p.listo) { const x = Decimal.min(c, p.req.mul(dt / 2.5)); E.total = E.total.add(x); avanzar(p, x); }
+      if (!p.listo) { const x = Decimal.min(c.mul(aporta(k, p).vel), p.req.mul(dt / 2.5)); E.total = E.total.add(x); avanzar(p, x); }
       if (p.bugs > 0 && M.qa) p.bugs = Math.max(0, p.bugs - M.qa * dt * (p.listo ? 2 : 1));
       if (p.listo) { p.esp += dt; if (M.auto.publicar && E.aut.publicar && (p.bugs < 1 || p.esp > 12)) publicar(k); }
     }
@@ -279,13 +338,18 @@ var MOTOR = (function () {
       E.st.fansMax = Math.max(E.st.fansMax, E.fans); E.st.hypeMax = Math.max(E.st.hypeMax, E.hype);
       F.logros.forEach((l, i) => { if (!E.logros[i] && logro(l[2])) { E.logros[i] = 1; recalcular(); avisar('logro', l); } });
       reloj1 = 0;
+      for (const g of F.gente) if (!E.gente[g.id] && logro(g.v)) { E.gente[g.id] = { xp: 0 }; recalcular(); avisar('persona', g); }
+      if (E.aut.asignar) asignarSolo();
+      if (E.palabra && nivelPal(E.palabra) < F.NIVELMAX && E.gan.gte(metaPal(E.palabra))) { E.pal[E.palabra] = nivelPal(E.palabra) + 1; recalcular(); avisar('palabra', PAL[E.palabra]); }
+      if (!E.ano.fin) E.ano.fin = E.t + ANO; else if (E.t > E.ano.fin && E.juegos > 4) gala();
+      if (M.auto.pivotar && E.aut.pivotar && slopGanado() >= Math.max(10, E.slopT) && E.t - E.t0 > 60) pivotar(null);
       if (M.auto.comprar && E.aut.comprar) autoComprar();
       if (M.auto.marketing && E.aut.marketing) for (const c of F.campanas) if (!secreto() || E.sos + c.sos < 90) campana(c.id);
     }
   }
   function mejorCompra() { // la IA que antes se amortiza
     let mejor = null, mv = Infinity;
-    for (const i of F.ias) if (visibleIA(i.id)) {
+    for (const i of F.ias) if (visibleIA(i.id) && tope(i.id) && (E.palabra !== 'artesanal' || i.id === 'propia')) {
       const n = E.ia[i.id] || 0, c = precioIA(i.id, 1), s = proxSalto(n);
       let v = c.div(cpsIA(i.id, n + 1).sub(cpsIA(i.id, n))).toNumber();
       if (s && s - n <= 10) v = Math.min(v, precioIA(i.id, s - n).div(cpsIA(i.id, s).sub(cpsIA(i.id, n))).toNumber());
@@ -293,7 +357,7 @@ var MOTOR = (function () {
     }
     return mejor;
   }
-  function autoComprar() { for (let k = 0; k < 25; k++) { const id = mejorCompra(); if (!id || precioIA(id, 1).gt(E.din.mul(0.5)) || !comprarIA(id, 1)) break; } }
+  function autoComprar() { for (let k = 0; k < 25; k++) { const id = mejorCompra(); if (!id || !tope(id) || precioIA(id, 1).gt(E.din.mul(0.5)) || !comprarIA(id, 1)) break; } }
 
   function ausencia(seg) { // progreso con el juego cerrado
     const tope = M.noche ? 86400 : 28800, f = M.noche ? 1 : 0.5, s = Math.min(seg, tope);
@@ -309,7 +373,7 @@ var MOTOR = (function () {
   function cargar(txt) {
     const o = JSON.parse(txt), b = nueva();
     if (!o || typeof o !== 'object' || !o.st) throw new Error('partida no válida');
-    const e = Object.assign(b, o); e.st = Object.assign(nueva().st, o.st); e.aut = Object.assign(nueva().aut, o.aut);
+    const e = Object.assign(b, o); if (!o.asig) e.asig = []; e.st = Object.assign(nueva().st, o.st); e.aut = Object.assign(nueva().aut, o.aut);
     for (const k of DEC) e[k] = D(e[k]);
     for (const p of e.lineas) if (p) { p.req = D(p.req); p.hecho = D(p.hecho); }
     for (const v of e.ventas) { v.tot = D(v.tot); v.resto = D(v.resto); }
@@ -322,6 +386,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();

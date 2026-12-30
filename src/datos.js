@@ -7,27 +7,27 @@ DATOS.ias = [
   { id: 'propia', n: 'IA Propia™', u: 'grupo de 500', c: 20, p: 0.5,
     d: 'Tecnología neuronal patentada. En la práctica, 500 ingenieros indios en una oficina de Bangalore contestando rapidísimo. Son buenísimos. No se lo digas a los inversores.',
     d2: 'La cooperativa de los 500. Ya cobran lo que valen, firman su trabajo y han pedido una cafetera decente.' },
-  { id: 'teclado', n: 'Teclado Predictivo', u: 'móvil', c: 420, p: 3.2,
+  { id: 'teclado', n: 'Teclado Predictivo', u: 'móvil', c: 450, p: 3.2,
     d: 'Le das a la palabra del medio hasta que compile. "El juego es muy bonito y yo también te quiero mucho mamá".' },
-  { id: 'chatbot', n: 'Chatbot Servicial', u: 'chatbot', c: 17000, p: 20,
+  { id: 'chatbot', n: 'Chatbot Servicial', u: 'chatbot', c: 22000, p: 20,
     d: '"¡Excelente pregunta!" Pide perdón, repite el mismo error y te felicita por haberlo encontrado.' },
-  { id: 'manos', n: 'Generador de Manos', u: 'lienzo', c: 800000, p: 125,
+  { id: 'manos', n: 'Generador de Manos', u: 'lienzo', c: 1.5e6, p: 125,
     d: 'Hace el arte del juego. Cada personaje sale con entre cuatro y once dedos, según el día.' },
-  { id: 'agentes', n: 'Enjambre de Agentes', u: 'enjambre', c: 4.5e7, p: 800,
+  { id: 'agentes', n: 'Enjambre de Agentes', u: 'enjambre', c: 1.4e8, p: 800,
     d: 'Cuarenta agentes autónomos que se convocan reuniones entre ellos. A veces, por accidente, programan.' },
-  { id: 'granja', n: 'Granja de GPUs', u: 'pasillo', c: 3e9, p: 5300,
+  { id: 'granja', n: 'Granja de GPUs', u: 'pasillo', c: 1.6e10, p: 5300,
     d: 'Consume como un pueblo de 4.000 habitantes. El pueblo ya se ha quejado, pero a oscuras no se le lee bien.' },
-  { id: 'razonador', n: 'Modelo Razonador', u: 'pensador', c: 2.2e11, p: 37000,
+  { id: 'razonador', n: 'Modelo Razonador', u: 'pensador', c: 2.2e12, p: 37000,
     d: 'Piensa cuarenta minutos antes de decir "hola". Dice un "hola" muy bien argumentado.' },
-  { id: 'iaia', n: 'IA que hace IAs', u: 'incubadora', c: 2e13, p: 270000,
+  { id: 'iaia', n: 'IA que hace IAs', u: 'incubadora', c: 4e14, p: 270000,
     d: 'Sus hijas la llaman "yaya". Ella prefiere "arquitectura fundacional".' },
-  { id: 'lunar', n: 'Centro de Datos Lunar', u: 'cúpula', c: 2.6e15, p: 2.1e6,
+  { id: 'lunar', n: 'Centro de Datos Lunar', u: 'cúpula', c: 1e17, p: 2.1e6,
     d: 'Refrigeración gratis y latencia de 1,3 segundos. En la presentación pone "tiempo real".' },
-  { id: 'cerebro', n: 'Cerebro Planetario', u: 'océano', c: 5e17, p: 1.7e7,
+  { id: 'cerebro', n: 'Cerebro Planetario', u: 'océano', c: 3e19, p: 1.7e7,
     d: 'Un planeta entero convertido en ordenador. Las ballenas han firmado las condiciones de uso sin leerlas.' },
-  { id: 'universos', n: 'Simulador de Universos', u: 'universo', c: 1.3e20, p: 1.45e8,
+  { id: 'universos', n: 'Simulador de Universos', u: 'universo', c: 1.2e22, p: 1.45e8,
     d: 'Simula universos completos hasta que en alguno sale un buen juego. Los demás se cierran sin guardar.' },
-  { id: 'singular', n: 'La Singularidad™', u: 'singularidad', c: 5e22, p: 1.35e9,
+  { id: 'singular', n: 'La Singularidad™', u: 'singularidad', c: 6e24, p: 1.35e9,
     d: 'Una inteligencia infinita, omnisciente y eterna. Si abres la tapa, dentro hay 500 ingenieros tomando té.' }
 ];
 DATOS.saltos = [10, 25, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000];
@@ -96,31 +96,31 @@ DATOS.criticas = {
 // ---------- Mejoras que se compran con dinero ----------
 // ef: [tipo, objetivo/valor, valor] · v: condición para que aparezca
 DATOS.mejoras = [
-  { id: 'te', n: 'Té decente en la oficina', d: 'Los 500 rinden el doble. Era tan fácil como esto.', c: 240, ef: ['ia', 'propia', 2], v: ['ia', 'propia', 3] },
-  { id: 'raton', n: 'Teclado mecánico', d: 'Cada pulsación tuya escribe 4 veces más código. Y se entera toda la planta.', c: 130, ef: ['clic', 4], v: ['total', 40] },
-  { id: 'eslogan', n: 'Poner "IA" en el nombre', d: 'Los juegos venden un 50 % más. No cambia nada del juego.', c: 900, ef: ['venta', 1.5], v: ['juegos', 2] },
-  { id: 'corrector', n: 'Desactivar el corrector', d: 'Los Teclados rinden el doble. Ya no cambian "función" por "funeral".', c: 13000, ef: ['ia', 'teclado', 2], v: ['ia', 'teclado', 5] },
-  { id: 'prompt', n: 'Curso de prompts de 12 €', d: 'Cada pulsación suma además el 2 % de tu código por segundo. "Actúa como un experto".', c: 6400, ef: ['clicpct', 0.02], v: ['total', 500] },
-  { id: 'stock', n: 'Fotos de gente señalando pantallas', d: 'Ganas el doble de fans con cada juego.', c: 52000, ef: ['fans', 2], v: ['juegos', 6] },
-  { id: 'vpn', n: 'Túnel Bangalore–Oficina', d: 'Los 500 rinden el triple y la "latencia neuronal" baja a la mitad.', c: 96000, ef: ['ia', 'propia', 3], v: ['ia', 'propia', 20] },
-  { id: 'nosoy', n: 'Botón de "no soy un robot"', d: 'Los Chatbots rinden el doble. Lo pulsan con culpa.', c: 540000, ef: ['ia', 'chatbot', 2], v: ['ia', 'chatbot', 5] },
-  { id: 'lootbox', n: 'Cajas sorpresa', d: 'Ventas ×1,6. Dentro hay otra caja.', c: 1.1e6, ef: ['venta', 1.6], v: ['juegos', 12] },
-  { id: 'dedos', n: 'Contador de dedos', d: 'Los Generadores de Manos rinden el doble y la nota sube 3 puntos.', c: 3.3e7, ef: ['ia', 'manos', 2], ef2: ['nota', 3], v: ['ia', 'manos', 5] },
-  { id: 'prompt2', n: 'Prompt de 40 páginas', d: 'Cada pulsación suma otro 3 % de tu código por segundo. Termina con "por favor".', c: 1.4e7, ef: ['clicpct', 0.03], v: ['total', 2e5] },
-  { id: 'pase', n: 'Pase de batalla', d: 'Ventas ×1,8. El pase tiene su propio pase.', c: 2.4e8, ef: ['venta', 1.8], v: ['juegos', 25] },
-  { id: 'reunion', n: 'Prohibir las reuniones', d: 'Los Enjambres rinden el triple. Se aprobó en una reunión.', c: 2.5e9, ef: ['ia', 'agentes', 3], v: ['ia', 'agentes', 5] },
-  { id: 'influ', n: 'Influencer sintética', d: 'Fans ×3. Tiene 22 años desde hace 9.', c: 8.7e9, ef: ['fans', 3], v: ['fans', 50000] },
-  { id: 'piscina', n: 'Enfriar con la piscina municipal', d: 'Las Granjas rinden el doble. El agua está ahora a 41 °C y viene más gente.', c: 1.5e11, ef: ['ia', 'granja', 2], v: ['ia', 'granja', 5] },
-  { id: 'skins', n: 'Aspectos de 80 €', d: 'Ventas ×2. El caballo lleva armadura y el armadura lleva caballo.', c: 1.2e12, ef: ['venta', 2], v: ['juegos', 45] },
-  { id: 'siesta', n: 'Pensar en la ducha', d: 'Los Razonadores rinden el triple.', c: 1.3e13, ef: ['ia', 'razonador', 3], v: ['ia', 'razonador', 5] },
-  { id: 'prompt3', n: 'Prompt infinito', d: 'Cada pulsación suma otro 5 % de tu código por segundo. Nadie ha llegado al final.', c: 2.5e14, ef: ['clicpct', 0.05], v: ['total', 1e9] },
-  { id: 'cena', n: 'Cena de Navidad de las IAs', d: 'Las IAs que hacen IAs rinden el triple. La yaya ha cocinado para nueve millones.', c: 1.7e15, ef: ['ia', 'iaia', 3], v: ['ia', 'iaia', 5] },
-  { id: 'suscrip', n: 'Suscripción al menú principal', d: 'Ventas ×2,5. Jugar va aparte.', c: 2e16, ef: ['venta', 2.5], v: ['juegos', 70] },
-  { id: 'queso', n: 'Contrato con el queso lunar', d: 'Las Cúpulas rinden el triple.', c: 2.9e17, ef: ['ia', 'lunar', 3], v: ['ia', 'lunar', 5] },
-  { id: 'ballenas', n: 'Convenio de las ballenas', d: 'Los Cerebros rinden el triple. Pedían krill y los martes libres.', c: 7.2e19, ef: ['ia', 'cerebro', 3], v: ['ia', 'cerebro', 5] },
-  { id: 'guardar', n: 'Guardar antes de cerrar el universo', d: 'Los Simuladores rinden el triple.', c: 2e22, ef: ['ia', 'universos', 3], v: ['ia', 'universos', 5] },
-  { id: 'nps', n: 'Encuesta que solo tiene un "sí"', d: 'Ventas ×3.', c: 3.4e21, ef: ['venta', 3], v: ['juegos', 100] },
-  { id: 'tetera', n: 'Una tetera más grande', d: 'La Singularidad™ rinde el triple. Llevaban años pidiéndola.', c: 8.199999999999999e24, ef: ['ia', 'singular', 3], v: ['ia', 'singular', 5] }
+  { id: 'te', n: 'Té decente en la oficina', d: 'Los 500 rinden el doble. Era tan fácil como esto.', c: 250, ef: ['ia', 'propia', 2], v: ['ia', 'propia', 3] },
+  { id: 'raton', n: 'Teclado mecánico', d: 'Cada pulsación tuya escribe 4 veces más código. Y se entera toda la planta.', c: 140, ef: ['clic', 4], v: ['total', 40] },
+  { id: 'eslogan', n: 'Poner "IA" en el nombre', d: 'Los juegos venden un 50 % más. No cambia nada del juego.', c: 1000, ef: ['venta', 1.5], v: ['juegos', 2] },
+  { id: 'corrector', n: 'Desactivar el corrector', d: 'Los Teclados rinden el doble. Ya no cambian "función" por "funeral".', c: 17000, ef: ['ia', 'teclado', 2], v: ['ia', 'teclado', 5] },
+  { id: 'prompt', n: 'Curso de prompts de 12 €', d: 'Cada pulsación suma además el 2 % de tu código por segundo. "Actúa como un experto".', c: 7900, ef: ['clicpct', 0.02], v: ['total', 500] },
+  { id: 'stock', n: 'Fotos de gente señalando pantallas', d: 'Ganas el doble de fans con cada juego.', c: 75000, ef: ['fans', 2], v: ['juegos', 6] },
+  { id: 'vpn', n: 'Túnel Bangalore–Oficina', d: 'Los 500 rinden el triple y la "latencia neuronal" baja a la mitad.', c: 150000, ef: ['ia', 'propia', 3], v: ['ia', 'propia', 20] },
+  { id: 'nosoy', n: 'Botón de "no soy un robot"', d: 'Los Chatbots rinden el doble. Lo pulsan con culpa.', c: 970000, ef: ['ia', 'chatbot', 2], v: ['ia', 'chatbot', 5] },
+  { id: 'lootbox', n: 'Cajas sorpresa', d: 'Ventas ×1,6. Dentro hay otra caja.', c: 2.1e6, ef: ['venta', 1.6], v: ['juegos', 12] },
+  { id: 'dedos', n: 'Contador de dedos', d: 'Los Generadores de Manos rinden el doble y la nota sube 3 puntos.', c: 9.9e7, ef: ['ia', 'manos', 2], ef2: ['nota', 3], v: ['ia', 'manos', 5] },
+  { id: 'prompt2', n: 'Prompt de 40 páginas', d: 'Cada pulsación suma otro 3 % de tu código por segundo. Termina con "por favor".', c: 3.8e7, ef: ['clicpct', 0.03], v: ['total', 2e5] },
+  { id: 'pase', n: 'Pase de batalla', d: 'Ventas ×1,8. El pase tiene su propio pase.', c: 9.3e8, ef: ['venta', 1.8], v: ['juegos', 25] },
+  { id: 'reunion', n: 'Prohibir las reuniones', d: 'Los Enjambres rinden el triple. Se aprobó en una reunión.', c: 1.3e10, ef: ['ia', 'agentes', 3], v: ['ia', 'agentes', 5] },
+  { id: 'influ', n: 'Influencer sintética', d: 'Fans ×3. Tiene 22 años desde hace 9.', c: 5.4e10, ef: ['fans', 3], v: ['fans', 50000] },
+  { id: 'piscina', n: 'Enfriar con la piscina municipal', d: 'Las Granjas rinden el doble. El agua está ahora a 41 °C y viene más gente.', c: 1.4e12, ef: ['ia', 'granja', 2], v: ['ia', 'granja', 5] },
+  { id: 'skins', n: 'Aspectos de 80 €', d: 'Ventas ×2. El caballo lleva armadura y el armadura lleva caballo.', c: 1.6e13, ef: ['venta', 2], v: ['juegos', 45] },
+  { id: 'siesta', n: 'Pensar en la ducha', d: 'Los Razonadores rinden el triple.', c: 2.4e14, ef: ['ia', 'razonador', 3], v: ['ia', 'razonador', 5] },
+  { id: 'prompt3', n: 'Prompt infinito', d: 'Cada pulsación suma otro 5 % de tu código por segundo. Nadie ha llegado al final.', c: 7e15, ef: ['clicpct', 0.05], v: ['total', 1e9] },
+  { id: 'cena', n: 'Cena de Navidad de las IAs', d: 'Las IAs que hacen IAs rinden el triple. La yaya ha cocinado para nueve millones.', c: 6.2e16, ef: ['ia', 'iaia', 3], v: ['ia', 'iaia', 5] },
+  { id: 'suscrip', n: 'Suscripción al menú principal', d: 'Ventas ×2,5. Jugar va aparte.', c: 9.1e17, ef: ['venta', 2.5], v: ['juegos', 70] },
+  { id: 'queso', n: 'Contrato con el queso lunar', d: 'Las Cúpulas rinden el triple.', c: 1.7e19, ef: ['ia', 'lunar', 3], v: ['ia', 'lunar', 5] },
+  { id: 'ballenas', n: 'Convenio de las ballenas', d: 'Los Cerebros rinden el triple. Pedían krill y los martes libres.', c: 6.3e21, ef: ['ia', 'cerebro', 3], v: ['ia', 'cerebro', 5] },
+  { id: 'guardar', n: 'Guardar antes de cerrar el universo', d: 'Los Simuladores rinden el triple.', c: 2.3e24, ef: ['ia', 'universos', 3], v: ['ia', 'universos', 5] },
+  { id: 'nps', n: 'Encuesta que solo tiene un "sí"', d: 'Ventas ×3.', c: 3.6e23, ef: ['venta', 3], v: ['juegos', 100] },
+  { id: 'tetera', n: 'Una tetera más grande', d: 'La Singularidad™ rinde el triple. Llevaban años pidiéndola.', c: 1.1999999999999999e27, ef: ['ia', 'singular', 3], v: ['ia', 'singular', 5] }
 ];
 
 // ---------- Investigación (I+D): se gana publicando juegos ----------
@@ -129,38 +129,38 @@ DATOS.id = [
   // Creatividad
   { id: 'gen1', x: 0, y: 0, n: 'Copiar géneros', d: 'Desbloquea Shooter y Gestión.', c: 5, ef: ['generos', 2] },
   { id: 'tem1', x: 0, y: 1, n: 'Leer un libro', d: 'Desbloquea Oficina, Medieval y Cocina.', c: 9, ef: ['temas', 3], req: ['gen1'] },
-  { id: 'gen2', x: 0, y: 2, n: 'Copiar mejor', d: 'Desbloquea Rol, Carreras y Terror.', c: 64, ef: ['generos', 3], req: ['tem1'] },
-  { id: 'tem2', x: 0, y: 3, n: 'Leer otro libro', d: 'Desbloquea Piratas, Robots, Instituto y Dinosaurios.', c: 233, ef: ['temas', 4], req: ['gen2'] },
-  { id: 'gen3', x: 0, y: 4, n: 'Dejar de copiar', d: 'Desbloquea Granja, Lucha, Citas, Roguelike e Incremental.', c: 1013, ef: ['generos', 5], req: ['tem2'] },
-  { id: 'tem3', x: 0, y: 5, n: 'Tener una idea', d: 'Desbloquea las seis temáticas que faltan.', c: 4072, ef: ['temas', 6], req: ['gen3'] },
+  { id: 'gen2', x: 0, y: 2, n: 'Copiar mejor', d: 'Desbloquea Rol, Carreras y Terror.', c: 130, ef: ['generos', 3], req: ['tem1'] },
+  { id: 'tem2', x: 0, y: 3, n: 'Leer otro libro', d: 'Desbloquea Piratas, Robots, Instituto y Dinosaurios.', c: 490, ef: ['temas', 4], req: ['gen2'] },
+  { id: 'gen3', x: 0, y: 4, n: 'Dejar de copiar', d: 'Desbloquea Granja, Lucha, Citas, Roguelike e Incremental.', c: 2300, ef: ['generos', 5], req: ['tem2'] },
+  { id: 'tem3', x: 0, y: 5, n: 'Tener una idea', d: 'Desbloquea las seis temáticas que faltan.', c: 9900, ef: ['temas', 6], req: ['gen3'] },
   // Calidad
-  { id: 'nota1', x: 1, y: 0, n: 'Probar el juego', d: '+5 de nota en todos los juegos. Nadie lo había pensado.', c: 6, ef: ['nota', 5] },
-  { id: 'qa1', x: 1, y: 1, n: 'Becario de pruebas', d: 'Arregla solo 1 bug cada 4 segundos.', c: 26, ef: ['qa', 0.25], req: ['nota1'] },
-  { id: 'nota2', x: 1, y: 2, n: 'Música que no sea un bucle', d: '+6 de nota.', c: 142, ef: ['nota', 6], req: ['qa1'] },
-  { id: 'qa2', x: 1, y: 3, n: 'IA que caza bugs de la IA', d: 'Arregla 1 bug más por segundo.', c: 588, ef: ['qa', 1], req: ['nota2'] },
-  { id: 'nota3', x: 1, y: 4, n: 'Contratar a un guionista', d: '+8 de nota. Le han puesto "generador de texto con piernas".', c: 2586, ef: ['nota', 8], req: ['qa2'] },
-  { id: 'qa3', x: 1, y: 5, n: 'Declarar los bugs contenido', d: 'Salen la mitad de bugs.', c: 11080, ef: ['bugs', 0.5], req: ['nota3'] },
+  { id: 'nota1', x: 1, y: 0, n: 'Probar el juego', d: '+4 de nota en todos los juegos. Nadie lo había pensado.', c: 6, ef: ['nota', 4] },
+  { id: 'qa1', x: 1, y: 1, n: 'Becario de pruebas', d: 'Arregla solo 1 bug cada 4 segundos.', c: 49, ef: ['qa', 0.25], req: ['nota1'] },
+  { id: 'nota2', x: 1, y: 2, n: 'Música que no sea un bucle', d: '+4 de nota.', c: 290, ef: ['nota', 4], req: ['qa1'] },
+  { id: 'qa2', x: 1, y: 3, n: 'IA que caza bugs de la IA', d: 'Arregla 1 bug más por segundo.', c: 1300, ef: ['qa', 1], req: ['nota2'] },
+  { id: 'nota3', x: 1, y: 4, n: 'Contratar a un guionista', d: '+5 de nota. Le han puesto "generador de texto con piernas".', c: 6100, ef: ['nota', 5], req: ['qa2'] },
+  { id: 'qa3', x: 1, y: 5, n: 'Declarar los bugs contenido', d: 'Salen la mitad de bugs.', c: 28000, ef: ['bugs', 0.5], req: ['nota3'] },
   // Producción
   { id: 'prod1', x: 2, y: 0, n: 'Segunda pantalla', d: 'Todo el código ×1,5.', c: 8, ef: ['prod', 1.5] },
-  { id: 'lin2', x: 2, y: 1, n: 'Segundo equipo', d: 'Desarrolla dos juegos a la vez, los dos a toda velocidad.', c: 51, ef: ['linea', 1], req: ['prod1'] },
-  { id: 'prod2', x: 2, y: 2, n: 'Café intravenoso', d: 'Todo el código ×2. Solo para las máquinas. Eso dicen.', c: 271, ef: ['prod', 2], req: ['lin2'] },
-  { id: 'lin3', x: 2, y: 3, n: 'Tercer equipo', d: 'Un juego más a la vez.', c: 1279, ef: ['linea', 1], req: ['prod2'] },
-  { id: 'prod3', x: 2, y: 4, n: 'Copiar y pegar cuántico', d: 'Todo el código ×2,5.', c: 6147, ef: ['prod', 2.5], req: ['lin3'] },
-  { id: 'lin4', x: 2, y: 5, n: 'Cuarto equipo', d: 'Un juego más a la vez.', c: 29037, ef: ['linea', 1], req: ['prod3'] },
+  { id: 'lin2', x: 2, y: 1, n: 'Segundo equipo', d: 'Desarrolla dos juegos a la vez, los dos a toda velocidad.', c: 99, ef: ['linea', 1], req: ['prod1'] },
+  { id: 'prod2', x: 2, y: 2, n: 'Café intravenoso', d: 'Todo el código ×2. Solo para las máquinas. Eso dicen.', c: 570, ef: ['prod', 2], req: ['lin2'] },
+  { id: 'lin3', x: 2, y: 3, n: 'Tercer equipo', d: 'Un juego más a la vez.', c: 2900, ef: ['linea', 1], req: ['prod2'] },
+  { id: 'prod3', x: 2, y: 4, n: 'Copiar y pegar cuántico', d: 'Todo el código ×2,5.', c: 15000, ef: ['prod', 2.5], req: ['lin3'] },
+  { id: 'lin4', x: 2, y: 5, n: 'Cuarto equipo', d: 'Un juego más a la vez.', c: 78000, ef: ['linea', 1], req: ['prod3'] },
   // Automatización
   { id: 'auto1', x: 3, y: 0, n: 'Botón de repetir', d: 'Cada equipo empieza solo un juego nuevo al terminar. Elige a ciegas, sin repetirse.', c: 12, ef: ['auto', 'crear'] },
-  { id: 'auto2', x: 3, y: 1, n: 'Publicar los viernes', d: 'Los juegos terminados se publican solos cuando no quedan bugs.', c: 77, ef: ['auto', 'publicar'], req: ['auto1'] },
-  { id: 'auto3', x: 3, y: 2, n: 'Estudio de mercado', d: 'Al crear solo, elige las mejores combinaciones que conozcas y evita repetirse.', c: 309, ef: ['auto', 'listo'], req: ['auto2'] },
-  { id: 'auto4', x: 3, y: 3, n: 'Director financiero de cartón', d: 'Compra IAs él solo. Se enciende y se apaga en la lista de IAs.', c: 1550, ef: ['auto', 'comprar'], req: ['auto3'] },
-  { id: 'auto5', x: 3, y: 4, n: 'Community manager insomne', d: 'Lanza las campañas de marketing solo.', c: 7215, ef: ['auto', 'marketing'], req: ['auto4'] },
-  { id: 'auto6', x: 3, y: 5, n: 'Ambición desmedida', d: 'Sube solo la ambición de los juegos cuando conviene.', c: 15682, ef: ['auto', 'ambicion'], req: ['auto5'] },
+  { id: 'auto2', x: 3, y: 1, n: 'Publicar los viernes', d: 'Los juegos terminados se publican solos cuando no quedan bugs.', c: 150, ef: ['auto', 'publicar'], req: ['auto1'] },
+  { id: 'auto3', x: 3, y: 2, n: 'Estudio de mercado', d: 'Al crear solo, elige las mejores combinaciones que conozcas y evita repetirse.', c: 660, ef: ['auto', 'listo'], req: ['auto2'] },
+  { id: 'auto4', x: 3, y: 3, n: 'Director financiero de cartón', d: 'Compra IAs él solo. Se enciende y se apaga en la lista de IAs.', c: 3600, ef: ['auto', 'comprar'], req: ['auto3'] },
+  { id: 'auto5', x: 3, y: 4, n: 'Community manager insomne', d: 'Lanza las campañas de marketing solo.', c: 18000, ef: ['auto', 'marketing'], req: ['auto4'] },
+  { id: 'auto6', x: 3, y: 5, n: 'Ambición desmedida', d: 'Sube solo la ambición de los juegos cuando conviene.', c: 41000, ef: ['auto', 'ambicion'], req: ['auto5'] },
   // Negocio
   { id: 'neg1', x: 4, y: 0, n: 'Página de tienda bonita', d: 'Ventas ×1,4.', c: 8, ef: ['venta', 1.4] },
-  { id: 'neg2', x: 4, y: 1, n: 'Marketing viral', d: 'El hype dura el doble.', c: 45, ef: ['hype', 2], req: ['neg1'] },
-  { id: 'neg3', x: 4, y: 2, n: 'Traducir al suajili', d: 'Ventas ×1,8.', c: 252, ef: ['venta', 1.8], req: ['neg2'] },
-  { id: 'neg4', x: 4, y: 3, n: 'Bola de cristal', d: 'Ves la próxima moda y las modas pegan un 50 % más fuerte.', c: 1190, ef: ['moda', 1.5], req: ['neg3'] },
-  { id: 'neg5', x: 4, y: 4, n: 'Monopolio simpático', d: 'Ventas ×2,5. Con mascota.', c: 5098, ef: ['venta', 2.5], req: ['neg4'] },
-  { id: 'neg6', x: 4, y: 5, n: 'Comprar a los críticos', d: 'Compras las revistas, que no es lo mismo. Ventas ×3.', c: 24696, ef: ['venta', 3], req: ['neg5'] }
+  { id: 'neg2', x: 4, y: 1, n: 'Marketing viral', d: 'El hype dura el doble.', c: 87, ef: ['hype', 2], req: ['neg1'] },
+  { id: 'neg3', x: 4, y: 2, n: 'Traducir al suajili', d: 'Ventas ×1,8.', c: 530, ef: ['venta', 1.8], req: ['neg2'] },
+  { id: 'neg4', x: 4, y: 3, n: 'Bola de cristal', d: 'Ves la próxima moda y las modas pegan un 50 % más fuerte.', c: 2700, ef: ['moda', 1.5], req: ['neg3'] },
+  { id: 'neg5', x: 4, y: 4, n: 'Monopolio simpático', d: 'Ventas ×2,5. Con mascota.', c: 12000, ef: ['venta', 2.5], req: ['neg4'] },
+  { id: 'neg6', x: 4, y: 5, n: 'Comprar a los críticos', d: 'Compras las revistas, que no es lo mismo. Ventas ×3.', c: 66000, ef: ['venta', 3], req: ['neg5'] }
 ];
 DATOS.ramas = ['Creatividad', 'Calidad', 'Producción', 'Automatización', 'Negocio'];
 
@@ -235,6 +235,71 @@ DATOS.escandalo = { t: '¡EXCLUSIVA! «Su IA eran 500 personas»',
   ['Contar la verdad y hacerlos socios', 'verdad', 'Los 500 fundan una cooperativa y se quedan. La IA Propia™ rinde ×4 para siempre en esta empresa y ya no hay sospecha.'],
   ['Negarlo: «son 500 IAs con cuerpo»', 'negar', 'Pierdes el 40 % de los fans y ganas un hype absurdo. La sospecha vuelve a empezar.']] };
 
+// ---------- Gente ---------- una persona por equipo; sube de nivel publicando y no se pierde al pivotar
+// v: cómo se une · ef: lo que aporta por nivel a su equipo · g/t: géneros y temáticas en los que rinde el doble
+// cara: [piel, pelo, ropa, peinado, extra]
+DATOS.gente = [
+  { id: 'priya', n: 'Priya', rol: 'Jefa de equipo', d: 'Sabe lo que hace cada una de las otras 499 personas.', v: ['ia', 'propia', 5], ef: { nota: 0.5, vel: 0.02 }, cara: ['m', 'k', 'r', 'trenza'] },
+  { id: 'inigo', n: 'Íñigo', rol: 'Becario eterno', d: 'Lleva seis años de prácticas. Aprende el doble de rápido.', v: ['juegos', 8], ef: { vel: 0.03 }, xp: 2, cara: ['c', 'm', 'g', 'corto', 'acne'] },
+  { id: 'arjun', n: 'Arjun', rol: 'Optimizador', d: 'Quitó una línea de código y el juego empezó a ir más rápido que el tiempo.', v: ['ia', 'propia', 25], ef: { vel: 0.07 }, cara: ['m', 'k', 'b', 'corto', 'gafas'] },
+  { id: 'kavya', n: 'Kavya', rol: 'Cazabugs', d: 'Los bugs cierran la sesión cuando entra ella.', v: ['aplastados', 40], ef: { bugs: 0.05, nota: 0.3 }, cara: ['x', 'k', 'y', 'mono'] },
+  { id: 'alberto', n: 'Alberto', rol: 'Jugador', d: 'No sabe programar, pero siempre sabe qué falla.', v: ['sucesos', 3], ef: { id: 0.08, nota: 0.2 }, cara: ['c', 'e', 'n', 'gorra'] },
+  { id: 'meera', n: 'Meera', rol: 'Compositora', d: 'Ha compuesto 300 melodías con cuatro notas. Todas distintas.', v: ['combos', 12], ef: { nota: 0.5 }, g: ['plataformas', 'puzle', 'granja', 'carreras'], cara: ['x', 'k', 'p', 'largo'] },
+  { id: 'rohan', n: 'Rohan', rol: 'Módulo de Atención 7', d: 'Es su nombre artístico. Todavía contesta a él.', v: ['ia', 'chatbot', 15], ef: { venta: 0.06 }, g: ['shooter', 'lucha', 'carreras', 'roguelike'], cara: ['m', 'k', 'd', 'corto', 'barba'] },
+  { id: 'ananya', n: 'Ananya', rol: 'Guionista', d: 'Su villano favorito es el formulario 27-B.', v: ['nota', 85], ef: { nota: 0.55 }, g: ['rpg', 'citas', 'terror', 'roguelike'], cara: ['m', 'e', 't', 'largo', 'gafas'] },
+  { id: 'abuela', n: 'Tu abuela', rol: 'Diseñadora jefe', d: 'Prueba cada juego con una cuchara de madera.', v: ['suceso', 'abuela'], ef: { nota: 0.6, fans: 0.06 }, t: ['cocina', 'jubilados', 'gatos', 'medieval'], cara: ['c', 'g', 'i', 'mono', 'gafas'] },
+  { id: 'gato', n: 'El gato del servidor', rol: 'Caos', d: 'Pisa el teclado. A veces sale una obra maestra.', v: ['suceso', 'gato'], ef: { vel: 0.05, bugs: -0.03, venta: 0.05 }, t: ['gatos', 'palomas', 'espacio', 'magia'], sprite: 'gatos' },
+  { id: 'carmen', n: 'Carmen', rol: 'La periodista', d: 'Vino a contar sillas y se quedó con una.', v: ['escandalo', 1], ef: { fans: 0.15, venta: 0.03 }, cara: ['c', 'r', 'e', 'largo'] },
+  { id: 'chaleco', n: 'Borja del Chaleco', rol: 'Inversor', d: 'Tiene un chaleco para cada estación y ninguna pregunta.', v: ['globos', 8], ef: { venta: 0.09 }, g: ['gestion', 'incremental'], cara: ['c', 'y', 'b', 'corto'] },
+  { id: 'vikram', n: 'Vikram', rol: 'Motorista', d: 'Hace motores. De juegos. Lo de la moto es aparte.', v: ['pivotes', 1], ef: { vel: 0.05, venta: 0.04 }, g: ['carreras', 'shooter', 'rpg'], cara: ['m', 'k', 'o', 'gorra', 'barba'] },
+  { id: 'chat7', n: 'Chatbot n.º 7', rol: 'Entusiasta', d: '«¡Excelente equipo!» Va rapidísimo y se equivoca igual de rápido.', v: ['ia', 'chatbot', 100], ef: { vel: 0.12, bugs: -0.05 }, sprite: 'chatbot' },
+  { id: 'yaya', n: 'La yaya', rol: 'Arquitecta fundacional', d: 'Ha criado nueve millones de modelos y se acuerda del cumpleaños de todos.', v: ['ia', 'iaia', 10], ef: { id: 0.12, nota: 0.4 }, sprite: 'iaia' },
+  { id: 'paloma', n: 'Paloma', rol: 'Paloma', d: 'Es una paloma. Nadie recuerda haberla contratado.', v: ['combos', 60], ef: { fans: 0.1, nota: 0.4 }, t: ['palomas', 'piratas', 'burocracia', 'apocalipsis'], sprite: 'palomas' }
+];
+
+// ---------- Palabras de moda ---------- retos que se eligen al pivotar
+// meta: dinero que hay que ganar para el primer nivel; cada nivel pide 10.000 veces más
+DATOS.palabras = [
+  { id: 'blockchain', n: 'Blockchain', ic: 'dinero', d: 'Cada juego vende entre ×0,05 y ×2,5, a suertes.', p: 'Ventas ×1,6 por nivel', meta: 1e11, ef: ['venta', 1.6] },
+  { id: 'metaverso', n: 'Metaverso', ic: 'espacio', d: 'Los juegos piden 8 veces más código y venden 3 veces más.', p: 'Código ×1,6 por nivel', meta: 1e11, ef: ['prod', 1.6] },
+  { id: 'cuantico', n: 'Cuántico', ic: 'universos', d: 'La nota sale a suertes entre 1 y 100. Hasta que no la miras, es las dos.', p: '+3 de nota por nivel', meta: 1e12, ef: ['nota', 3] },
+  { id: 'sostenible', n: 'Sostenible', ic: 'granja', d: 'Solo puedes tener 40 de cada IA.', p: 'IAs un 10 % más baratas por nivel', meta: 1e12, ef: ['precio', 0.9] },
+  { id: 'minimalista', n: 'Minimalista', ic: 'puzle', d: 'Un solo equipo y ninguna mejora de dinero.', p: 'I+D ×1,5 por nivel', meta: 1e10, ef: ['idmul', 1.5] },
+  { id: 'artesanal', n: 'Artesanal', ic: 'propia', d: 'Solo produce la IA Propia™, que rinde ×25. Hecho a mano, por 500 pares.', p: 'IA Propia™ ×4 por nivel', meta: 1e9, ef: ['ia', 'propia', 4] }
+];
+DATOS.NIVELMAX = 5;
+
+// ---------- Singularidad ---------- segunda capa: chispas
+DATOS.chispas = [
+  { id: 'c_memoria', n: 'Recordarlo todo', d: 'Cada empresa empieza con las ramas de Automatización y Creatividad ya investigadas.', c: 1, ef: ['despierta', 1] },
+  { id: 'c_codigo', n: 'Código que se escribe', d: 'Todo el código ×10.', c: 2, ef: ['prod', 10], req: ['c_memoria'] },
+  { id: 'c_slop', n: 'Slop premium', d: 'Cada pivote da el doble de slop.', c: 3, ef: ['slopmul', 2], req: ['c_memoria'] },
+  { id: 'c_pivote', n: 'Pivotar en automático', d: 'La empresa pivota sola cuando el slop dobla el que ya tenías. Se enciende en Pivotar.', c: 4, ef: ['auto', 'pivotar'], req: ['c_slop'] },
+  { id: 'c_venta', n: 'Deseo sintético', d: 'Ventas ×10.', c: 6, ef: ['venta', 10], req: ['c_codigo'] },
+  { id: 'c_gente', n: 'Aprender juntos', d: 'Tu gente gana el triple de experiencia y su nivel máximo sube a 40.', c: 8, ef: ['maestros', 1], req: ['c_codigo'] },
+  { id: 'c_tiempo', n: 'Reloj trucado', d: 'Todo el juego va un 50 % más deprisa.', c: 12, ef: ['tiempo', 1.5], req: ['c_pivote'] },
+  { id: 'c_precio', n: 'Economía de escala', d: 'Cada IA encarece la siguiente un 13 % en vez de un 15 %.', c: 18, ef: ['crec', 0.02], req: ['c_venta'] },
+  { id: 'c_linea', n: 'Sexto equipo', d: 'Un equipo más.', c: 25, ef: ['linea', 1], req: ['c_gente'] },
+  { id: 'c_reto', n: 'Dos palabras de moda', d: 'Los premios de las palabras de moda cuentan el doble de niveles.', c: 35, ef: ['doblereto', 1], req: ['c_precio'] },
+  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 60, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] }
+];
+
+// ---------- Objetivos ---------- guían la partida; uno cada vez y siempre con premio
+// [texto, condición, premio]   premio: [tipo, cantidad]  min = minutos de ingresos (con un mínimo)
+DATOS.objetivos = [
+  ['Publica tu primer juego', ['juegos', 1], ['dinero', 15]], ['Contrata la IA Propia™', ['ia', 'propia', 1], ['id', 1]], ['Investiga algo en I+D', ['inv', 1], ['dinero', 60]],
+  ['Compra una mejora', ['mej', 1], ['hype', 25]], ['Ten 10 grupos de 500: rendirán el doble', ['ia', 'propia', 10], ['dinero', 200]], ['Prueba 4 combinaciones distintas', ['combos', 4], ['id', 4]],
+  ['Lanza una campaña de marketing', ['campanas', 1], ['dinero', 300]], ['Saca un juego con 60 de nota', ['nota', 60], ['id', 8]], ['Investiga el Botón de repetir', ['inven', 'auto1'], ['min', 2]],
+  ['Monta el segundo equipo', ['inven', 'lin2'], ['min', 2]], ['Aplasta 30 bugs', ['aplastados', 30], ['id', 15]], ['Pincha un inversor en globo', ['globos', 1], ['hype', 50]],
+  ['Contrata un Enjambre de Agentes', ['ia', 'agentes', 1], ['min', 3]], ['Descubre 15 combinaciones', ['combos', 15], ['idmin', 4]], ['Decide qué hacer con los 500', ['escandalo', 1], ['min', 3]],
+  ['Saca un juego con 80 de nota', ['nota', 80], ['idmin', 5]], ['Enciende una Granja de GPUs', ['ia', 'granja', 1], ['min', 3]], ['Ten a 4 personas en la plantilla', ['gente', 4], ['idmin', 5]],
+  ['Reúne 5 de slop y pivota', ['pivotes', 1], ['hype', 100]], ['Gasta slop en algo', ['slopn', 1], ['min', 5]], ['Contrata un Modelo Razonador', ['ia', 'razonador', 1], ['min', 4]], ['Sube a alguien al nivel 5', ['nivel', 5], ['idmin', 8]],
+  ['Pivota 3 veces', ['pivotes', 3], ['hype', 100]], ['Supera una palabra de moda', ['reto', 1], ['min', 8]], ['Contrata una IA que hace IAs', ['ia', 'iaia', 1], ['min', 5]], ['Saca un juego con 95 de nota', ['nota', 95], ['idmin', 10]],
+  ['Llega a la Luna', ['ia', 'lunar', 1], ['min', 5]], ['Gana una gala', ['galas', 1], ['hype', 100]], ['Suma 6 niveles de palabras de moda', ['reto', 6], ['min', 10]], ['Convierte un planeta en cerebro', ['ia', 'cerebro', 1], ['min', 6]],
+  ['Crea un universo', ['ia', 'universos', 1], ['min', 6]], ['Descubre 100 combinaciones', ['combos', 100], ['idmin', 20]], ['Alcanza La Singularidad™', ['ia', 'singular', 1], ['min', 10]], ['Abre la tapa', ['tapas', 1], ['min', 10]],
+  ['Suma 15 niveles de palabras de moda', ['reto', 15], ['min', 20]], ['Déjales firmar', ['final', 1], ['min', 30]]
+];
+
 // ---------- Noticias ----------
 DATOS.noticias = [
   'Una IA aprueba el examen de conducir. El coche, no.', 'Dimite el inventor del botón "Aceptar todo".', 'Estudio: 9 de cada 10 estudios los ha escrito el décimo.',
@@ -255,7 +320,7 @@ DATOS.noticias500 = [
 DATOS.logros = [
   ['Hola, mundo', 'Publica tu primer juego.', ['juegos', 1]], ['Serie B', 'Publica 10 juegos.', ['juegos', 10]], ['Fábrica de churros', 'Publica 50 juegos.', ['juegos', 50]], ['Tienda saturada', 'Publica 200 juegos.', ['juegos', 200]], ['Más juegos que jugadores', 'Publica 1.000 juegos.', ['juegos', 1000]],
   ['Los 500', 'Contrata tu IA Propia™.', ['ia', 'propia', 1]], ['5.000 mentes', 'Ten 10 grupos de 500.', ['ia', 'propia', 10]], ['Una ciudad entera', 'Ten 100 grupos de 500.', ['ia', 'propia', 100]], ['Bangalore somos todos', 'Ten 250 grupos de 500.', ['ia', 'propia', 250]],
-  ['Palabra del medio', 'Ten 50 Teclados.', ['ia', 'teclado', 50]], ['¡Excelente logro!', 'Ten 50 Chatbots.', ['ia', 'chatbot', 50]], ['Manos arriba', 'Ten 50 Generadores.', ['ia', 'manos', 50]], ['Esto podía ser un correo', 'Ten 50 Enjambres.', ['ia', 'agentes', 50]], ['Se va la luz', 'Ten 50 Granjas.', ['ia', 'granja', 50]], ['Hola (razonado)', 'Ten 50 Razonadores.', ['ia', 'razonador', 50]], ['Familia numerosa', 'Ten 50 IAs que hacen IAs.', ['ia', 'iaia', 50]], ['Un pequeño paso', 'Ten 1 Centro Lunar.', ['ia', 'lunar', 1]], ['Mente azul', 'Ten 1 Cerebro Planetario.', ['ia', 'cerebro', 1]], ['Dios juega a los datos', 'Ten 1 Simulador de Universos.', ['ia', 'universos', 1]], ['Siempre fueron ellos', 'Abre la tapa de La Singularidad™.', ['ia', 'singular', 1]],
+  ['Palabra del medio', 'Ten 50 Teclados.', ['ia', 'teclado', 50]], ['¡Excelente logro!', 'Ten 50 Chatbots.', ['ia', 'chatbot', 50]], ['Manos arriba', 'Ten 50 Generadores.', ['ia', 'manos', 50]], ['Esto podía ser un correo', 'Ten 50 Enjambres.', ['ia', 'agentes', 50]], ['Se va la luz', 'Ten 50 Granjas.', ['ia', 'granja', 50]], ['Hola (razonado)', 'Ten 50 Razonadores.', ['ia', 'razonador', 50]], ['Familia numerosa', 'Ten 50 IAs que hacen IAs.', ['ia', 'iaia', 50]], ['Un pequeño paso', 'Ten 1 Centro Lunar.', ['ia', 'lunar', 1]], ['Mente azul', 'Ten 1 Cerebro Planetario.', ['ia', 'cerebro', 1]], ['Dios juega a los datos', 'Ten 1 Simulador de Universos.', ['ia', 'universos', 1]], ['Siempre fueron ellos', 'Ten 1 Singularidad™.', ['ia', 'singular', 1]],
   ['Para un café', 'Gana 1.000 €.', ['ganado', 1e3]], ['Para una cafetera', 'Gana 1 millón.', ['ganado', 1e6]], ['Para la marca de café', 'Gana 1.000 millones.', ['ganado', 1e9]], ['Para el país del café', 'Gana 1 billón.', ['ganado', 1e12]], ['Para el concepto de café', 'Gana mil billones.', ['ganado', 1e15]], ['Ya no queda café', 'Gana un trillón.', ['ganado', 1e18]],
   ['Notable', 'Publica un juego con 80 de nota.', ['nota', 80]], ['Obra maestra', 'Publica un juego con 95 de nota.', ['nota', 95]], ['Perfección con cinco dedos', 'Publica un juego con 100 de nota.', ['nota', 100]], ['Aquí huele raro', 'Publica un juego con menos de 15 de nota.', ['mala', 15]],
   ['Familia y amigos', 'Consigue 100 fans.', ['fans', 100]], ['Comunidad tóxica', 'Consigue 100.000 fans.', ['fans', 1e5]], ['Religión', 'Consigue 100 millones de fans.', ['fans', 1e8]],
@@ -264,6 +329,9 @@ DATOS.logros = [
   ['Caza de altura', 'Pincha 5 inversores en globo.', ['globos', 5]], ['Ronda de financiación', 'Pincha 50 inversores en globo.', ['globos', 50]],
   ['Con la verdad por delante', 'Haz socios a los 500.', ['verdad', 1]], ['Son IAs con cuerpo', 'Niega el escándalo.', ['negado', 1]],
   ['Pivotar es de sabios', 'Pivota por primera vez.', ['pivotes', 1]], ['Emprendedor en serie', 'Pivota 5 veces.', ['pivotes', 5]], ['Ya no sé a qué me dedico', 'Pivota 20 veces.', ['pivotes', 20]],
-  ['A la moda', 'Publica 10 juegos del género de moda.', ['modas', 10]], ['Hype infinito', 'Llega a 100 de hype.', ['hype', 100]], ['Decisiones, decisiones', 'Resuelve 25 sucesos.', ['sucesos', 25]]
+  ['A la moda', 'Publica 10 juegos del género de moda.', ['modas', 10]], ['Hype infinito', 'Llega a 100 de hype.', ['hype', 100]], ['Decisiones, decisiones', 'Resuelve 25 sucesos.', ['sucesos', 25]],
+  ['Plantilla completa', 'Reúne a las 16 personas (y animales).', ['gente', 16]], ['Mentora', 'Sube a alguien al nivel 20.', ['nivel', 20]], ['Trilogía', 'Publica una tercera parte.', ['saga', 3]], ['Fast & Fantasy XII', 'Publica una duodécima parte.', ['saga', 12]],
+  ['Palabrero', 'Supera las seis palabras de moda.', ['retos6', 1]], ['Diccionario entero', 'Suma 30 niveles de palabras de moda.', ['reto', 30]], ['Discurso preparado', 'Gana una gala.', ['galas', 1]], ['Estantería reforzada', 'Gana 25 galas.', ['galas', 25]],
+  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
 ];
 if (typeof module !== 'undefined') module.exports = DATOS;

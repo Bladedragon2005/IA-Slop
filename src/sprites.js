@@ -61,10 +61,27 @@ var SPR = (function () {
     ajustes: '............/.....gg...../..gg.gg.gg../..gggggggg../...gg..gg.../.ggg....ggg./.ggg....ggg./...gg..gg.../..gggggggg../..gg.gg.gg../.....gg...../............',
     reloj: '............/...wwwwww.../..wggkgggw../.wgggkggggw./.wgggkggggw./.wgggkkkggw./.wggggggggw./.wggggggggw./..wggggggw../...wwwwww.../............/............',
     estrella: '............/.....yy...../.....yy...../....yyyy..../.yyyyyyyyyy./..yyyyyyyy../...yyyyyy.../...yyyyyy.../..yyy..yyy../..yy....yy../............/............',
+    gente: '............/...kk..mm.../..kkkkmmmm../..kcckmccm../..cccccccc../...cc..cc.../..bbbbrrrr../.bbbbbbrrrr./.bbbbbbrrrr./.bbbbbbrrrr./.bb.bbrr.rr./............',
+    chispa: '............/.....yy...../.....yy...../..y..yy..y../...y.yy.y.../....wwww..../.yyywwwwyyy./.yyywwwwyyy./....wwww..../...y.yy.y.../..y..yy..y../.....yy.....',
+    diana: '............/...rrrrrr.../..rwwwwwwr../.rwwrrrrwwr./.rwrwwwwrwr./.rwrwrrwrwr./.rwrwrrwrwr./.rwrwwwwrwr./.rwwrrrrwwr./..rwwwwwwr../...rrrrrr.../............',
     candado: '............/....gggg..../...g....g.../...g....g.../..oooooooo../..oooooooo../..oookkooo../..oookkooo../..oooooooo../..oooooooo../............/............',
     globo: '....rrrr..../..rrrwrrrr../..rrwrrrrr../..yyyyyyyy../..rrrrrrrr../..rrrrrrrr../...rrrrrr.../...d.rr.d.../....d..d..../....mmmm..../....mmmm..../............'
   };
   
+  // caras de 12×12 a partir de piel, pelo, ropa, peinado y extra
+  function cara([piel, pelo, ropa, peinado, extra]) {
+    const g = Array.from({ length: 12 }, () => Array(12).fill('.')), r = (c, x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (g[j]) g[j][i] = c; };
+    const som = { c: 'x', x: 'm', m: 'e' }[piel] || 'e';
+    if (peinado === 'largo') r(pelo, 2, 2, 8, 8); if (peinado === 'trenza') { r(pelo, 2, 2, 8, 5); r(pelo, 9, 6, 2, 5); }
+    r(piel, 3, 2, 6, 7); r(som, 3, 8, 6, 1); r(piel, 4, 8, 4, 1); r(som, 5, 9, 2, 1); r(ropa, 2, 10, 8, 2); r(piel, 5, 10, 2, 1);
+    r(pelo, 3, 1, 6, 2); r(pelo, 2, 2, 1, 3); r(pelo, 9, 2, 1, 3); r(pelo, 3, 3, peinado === 'corto' ? 3 : 2, 1);
+    if (peinado === 'mono') { r(pelo, 4, 0, 4, 2); } if (peinado === 'largo') { r(pelo, 2, 2, 1, 8); r(pelo, 9, 2, 1, 8); } if (peinado === 'gorra') { r(ropa, 2, 1, 8, 2); r(ropa, 1, 3, 6, 1); r('w', 5, 1, 2, 1); }
+    r('k', 4, 5, 1, 2); r('k', 7, 5, 1, 2); r(som, 5, 7, 2, 1);
+    if (extra === 'gafas') { r('w', 3, 5, 2, 2); r('w', 7, 5, 2, 2); r('k', 4, 5, 1, 1); r('k', 7, 5, 1, 1); r('k', 5, 5, 2, 1); } if (extra === 'barba') { r(pelo, 3, 7, 6, 2); r('w', 5, 7, 2, 1); } if (extra === 'acne') { r('r', 3, 7, 1, 1); r('r', 8, 6, 1, 1); }
+    return g.map(l => l.join('')).join('/');
+  }
+  for (const p of DATOS.gente) if (p.cara) T['cara_' + p.id] = cara(p.cara);
+  const persona = p => p.sprite || 'cara_' + p.id;
   const cache = {};
   // lienzo de 14×14: el dibujo más un borde oscuro automático
   function lienzo(id, borde) {
@@ -80,7 +97,7 @@ var SPR = (function () {
   const img = (id, t, cl) => `<i class="px ${cl || ''}" style="width:${t || 28}px;height:${t || 28}px;background-image:url(${url(id)})"></i>`;
   // Los géneros 'granja' y la IA 'granja' comparten id: la IA usa granja_ia
   const ia = id => id === 'granja' ? 'granja_ia' : id;
-  return { T, lienzo, url, img, ia };
+  return { T, lienzo, url, img, ia, persona };
 })();
 
 // Letra diminuta de 3×5 para los carteles del edificio
