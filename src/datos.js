@@ -289,7 +289,7 @@ DATOS.chispas = [
 DATOS.objetivos = [
   ['Publica tu primer juego', ['juegos', 1], ['dinero', 15]], ['Contrata la IA Propia™', ['ia', 'propia', 1], ['id', 1]], ['Investiga algo en I+D', ['inv', 1], ['dinero', 60]],
   ['Compra una mejora', ['mej', 1], ['hype', 25]], ['Ten 10 grupos de 500: rendirán el doble', ['ia', 'propia', 10], ['dinero', 200]], ['Prueba 4 combinaciones distintas', ['combos', 4], ['id', 4]],
-  ['Lanza una campaña de marketing', ['campanas', 1], ['dinero', 300]], ['Saca un juego con 60 de nota', ['nota', 60], ['id', 8]], ['Investiga el Botón de repetir', ['inven', 'auto1'], ['min', 2]],
+  ['Lanza una campaña de marketing', ['campanas', 1], ['dinero', 300]], ['Saca un juego con 60 de nota', ['nota', 60], ['id', 8]], ['Atiende a alguien de los 500 que levante la mano', ['ayudas', 1], ['id', 6]], ['Investiga el Botón de repetir', ['inven', 'auto1'], ['min', 2]],
   ['Monta el segundo equipo', ['inven', 'lin2'], ['min', 2]], ['Aplasta 30 bugs', ['aplastados', 30], ['id', 15]], ['Pincha un inversor en globo', ['globos', 1], ['hype', 50]],
   ['Contrata un Enjambre de Agentes', ['ia', 'agentes', 1], ['min', 3]], ['Descubre 15 combinaciones', ['combos', 15], ['idmin', 4]], ['Decide qué hacer con los 500', ['escandalo', 1], ['min', 3]],
   ['Cumple un encargo', ['encargos', 1], ['min', 2]], ['Saca un juego con 80 de nota', ['nota', 80], ['idmin', 5]], ['Haz una reforma en una planta', ['reformas', 1], ['min', 2]], ['Enciende una Granja de GPUs', ['ia', 'granja', 1], ['min', 3]], ['Ten a 4 personas en la plantilla', ['gente', 4], ['idmin', 5]],
@@ -300,6 +300,12 @@ DATOS.objetivos = [
   ['Suma 15 niveles de palabras de moda', ['reto', 15], ['min', 20]], ['Déjales firmar', ['final', 1], ['min', 30]]
 ];
 
+// ---------- Manos levantadas ---------- lo que dice cada persona de los 500 cuando le haces caso
+DATOS.manos = {
+  bugs: ['«Ese bug lo conozco. Es de la familia». Fuera todos los bugs.', '«Era una coma. Siempre es una coma». Cero bugs.', '«Lo he apagado y encendido, pero con cariño». Cero bugs.'],
+  codigo: ['«Llevaba tres días hecho, pero nadie preguntaba». Un tercio del juego de golpe.', '«He juntado las dos funciones que hacían lo mismo». El proyecto avanza un buen trozo.', '«Tenía esto de otro trabajo. Es mío, tranquilo». El proyecto avanza un buen trozo.'],
+  nota: ['«¿Y si el botón de saltar saltara?» El próximo juego saldrá mejor: +4 de nota.', '«A mi hija le aburre el nivel 2». Lo cambiáis: +4 de nota.', '«He quitado el tutorial. Se entiende igual». +4 de nota.']
+};
 // ---------- Reformas ---------- al tener 50 de una IA se elige una de dos. Duran lo que dure la empresa.
 DATOS.REFORMA = 50;
 DATOS.reformas = {
@@ -363,6 +369,6 @@ DATOS.logros = [
   ['A la moda', 'Publica 10 juegos del género de moda.', ['modas', 10]], ['Hype infinito', 'Llega a 100 de hype.', ['hype', 100]], ['Decisiones, decisiones', 'Resuelve 25 sucesos.', ['sucesos', 25]],
   ['Plantilla completa', 'Reúne a las 16 personas (y animales).', ['gente', 16]], ['Mentora', 'Sube a alguien al nivel 20.', ['nivel', 20]], ['Trilogía', 'Publica una tercera parte.', ['saga', 3]], ['Fast & Fantasy XII', 'Publica una duodécima parte.', ['saga', 12]],
   ['Palabrero', 'Supera las seis palabras de moda.', ['retos6', 1]], ['Diccionario entero', 'Suma 30 niveles de palabras de moda.', ['reto', 30]], ['Discurso preparado', 'Gana una gala.', ['galas', 1]], ['Estantería reforzada', 'Gana 25 galas.', ['galas', 25]],
-  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['El cliente siempre tiene la razón', 'Cumple 10 encargos.', ['encargos', 10]], ['El cliente nunca tiene la razón', 'Cumple 100 encargos.', ['encargos', 100]], ['Hágalo usted mismo', 'Haz 12 reformas en total.', ['reformas', 12]], ['Vendedor de humo', 'Vende un valor por el doble de lo que costó.', ['dobles', 1]], ['El lobo de Bangalore', 'Vende con ganancia 50 veces.', ['pelotazos', 50]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
+  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['El cliente siempre tiene la razón', 'Cumple 10 encargos.', ['encargos', 10]], ['El cliente nunca tiene la razón', 'Cumple 100 encargos.', ['encargos', 100]], ['Hágalo usted mismo', 'Haz 12 reformas en total.', ['reformas', 12]], ['Vendedor de humo', 'Vende un valor por el doble de lo que costó.', ['dobles', 1]], ['El lobo de Bangalore', 'Vende con ganancia 50 veces.', ['pelotazos', 50]], ['Se llama escuchar', 'Atiende 25 manos levantadas entre los 500.', ['ayudas', 25]], ['Puerta abierta', 'Atiende 200 manos levantadas.', ['ayudas', 200]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
 ];
 if (typeof module !== 'undefined') module.exports = DATOS;

@@ -102,7 +102,7 @@ var ESCENA = (function () {
   function globoTexto(X, Y, s, c) { const w = anc(s) + 6; R('#1b1526', X - 1, Y - 1, w + 2, 11); R('#fff8ec', X, Y, w, 9); R('#fff8ec', X + 4, Y + 9, 3, 2); txt(s, X + 3, Y + 2, c || '#1b1526'); }
 
   // ---------- los 500 ----------
-  let multitud = null, mulW = 0;
+  let mano = null, proxMano = 330, multitud = null, mulW = 0;
   const celda = w => Math.floor((w - 14) / 25);
   function persona500(g, i, cx, cy, cw) { // de frente, tras su portátil
     const q = (k, X, Y, w, h) => { g.fillStyle = k; g.fillRect(X, Y, w, h); }, o = (cw - 10) >> 1, X = cx + o, pi = PIEL[Math.floor(az(i + 77) * 5)], pe = PELO[Math.floor(az(i) * 5)], ro = ROPA[Math.floor(az(i + 33) * 9)], f = az(i + 9);
@@ -121,6 +121,7 @@ var ESCENA = (function () {
       for (let k = 0; k < 130; k++) { const i = Math.floor(az(k * 31 + Math.floor((f + k) / 7)) * 500), fi = Math.floor(i / 25), cx = p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1) + ((p.cw - 10) >> 1), cy = p.Y + 1 + fi * 8; if (fi > 18 || k % 3) { R((f + k) & 1 ? '#d8fff2' : '#8ff0ff', cx + 2 + (k % 5), cy + 7, 3, 1); } else { R(PIEL[Math.floor(az(i + 77) * 5)], cx + 3, cy + 3, 4, 1); } }
       for (let i = 0; i < 25; i++) { const px = p.X + i * p.cw; R('#5a6f92', px, p.Y + 165, p.cw - 1, 2); }
     }
+    if (n && mano) { const i = mano.i, fi = Math.floor(i / 25), cx = p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1) + ((p.cw - 10) >> 1), cy = p.Y + 1 + fi * 8 - 3, b = Math.floor(t * 5) & 1; halo(cx + 5, cy + 2, 26, '#ffe27a', 0.5); persona500(x, i, p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1), cy, p.cw); R('#1b1526', cx + 9, cy - 5 - b, 4, 13); R(PIEL[Math.floor(az(i + 77) * 5)], cx + 10, cy - 4 - b, 2, 11); caja(cx - 1, cy - 14 - b, 9, 11, '#ffe27a'); R('#1b1526', cx + 3, cy - 12 - b, 1, 4); R('#1b1526', cx + 3, cy - 7 - b, 1, 1); }
     for (let i = 0; i < 4; i++) lampara(X + w * (i + 0.5) / 4, Y, v ? '#fff0c0' : '#bfe6ff', 0.09, 46);
     const cart = v ? 'COOPERATIVA DE LOS 500' : 'RED NEURONAL. NO ABRIR', a = anc(cart), cx = X + (w - a >> 1); caja(cx - 7, Y + 3, a + 14, 13, v ? '#2f7d4a' : '#d8434d'); txt(cart, cx, Y + 7, '#fff8ec');
     if (raton && raton.p500 != null && n) { const i = raton.p500, fi = Math.floor(i / 25), cx = p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1) + ((p.cw - 10) >> 1), cy = p.Y + 1 + fi * 8; persona500(x, i, p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1), cy - 3, p.cw); x.strokeStyle = '#ffe27a'; x.lineWidth = 1; x.strokeRect(cx - 0.5, cy - 4.5, 11, 13); }
@@ -129,7 +130,7 @@ var ESCENA = (function () {
   // ---------- las demás plantas ----------
   const SALAS = {
     teclado(X, Y, w, h, n) {
-      const f = Y + h - 6; pared(X, Y, w, h, '#6fb3a2', () => { for (let i = 0; i < w; i += 16) R('#67aa99', X + i, Y, 8, h); }); suelo(X, Y, w, h, '#3f7568'); cuadro(X + w - 74, Y + 10, 62, 16, '#fff0c8'); txt('Y YO A TI MAMA', X + w - 71, Y + 15, '#b8434f');
+      const f = Y + h - 6; pared(X, Y, w, h, '#6fb3a2', () => { for (let i = 0; i < w; i += 16) R('#67aa99', X + i, Y, 8, h); }); suelo(X, Y, w, h, '#3f7568'); cuadro(X + w - 98, Y + 10, 62, 16, '#fff0c8'); txt('Y YO A TI MAMA', X + w - 95, Y + 15, '#b8434f');
       R('#3a5f63', X, f - 4, w, 2); const k = muestra(n, Math.floor((w - 90) / 27)); for (let i = 0; i < k; i++) {
         const px = X + 10 + i * 27, sal = Math.sin(t * 3 + i * 1.7) > 0.8 ? 1 : 0, py = Y + 20 - sal, fr = Math.floor(t * 1.3 + i * 0.7); sombra(px + 10, f, 12); R('#1b1526', px + 9, Y, 1, 20 - sal); caja(px, py, 21, 50, '#2b2540'); R('#bff3ff', px + 2, py + 5, 17, 32); R('#dffaff', px + 2, py + 5, 17, 3); R('#1b1526', px + 7, py + 2, 7, 1);
         for (let j = 0; j < 5; j++) { const l = 5 + Math.floor(az(fr + j * 7 + i * 13) * 7), der = (fr + j) & 1; R(der ? '#56c46a' : '#ffffff', px + (der ? 18 - l : 3), py + 9 + j * 5, l, 4); R(der ? '#9be8a8' : '#c8d8e0', px + (der ? 19 - l : 4), py + 10 + j * 5, l - 2, 1); }
@@ -275,18 +276,18 @@ var ESCENA = (function () {
   function dibujar(dt) {
     t += quieto ? dt * 0.15 : dt; hora = (0.47 + t / DURDIA) % 1; for (const k in golpe) golpe[k] = Math.max(0, golpe[k] - dt * 1.6);
     if (sig != null) { cam += (sig - cam) * Math.min(1, dt * 5); if (Math.abs(sig - cam) < 0.5) { cam = sig; sig = null; } }
-    cam = limite(cam); const c = cam; cam = Math.round(cam); fondo(); nubes(true); torre(dt); llueve(dt); dibGlobo(dt); dibPart(dt); cam = c;
+    cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } fondo(); nubes(true); torre(dt); llueve(dt); dibGlobo(dt); dibPart(dt); cam = c;
   }
   function plantaEn(X, Y) { const Xt = (W - BW) >> 1; if (X < Xt - 7 || X > Xt + BW + 7) return -1; const h = H - BASE + cam - Y; if (h < 0) return -1; for (let i = 0; i < plantas(); i++) if (h < baseP(i) + altoP(i)) return i; return -1; }
   function mover(e) {
     const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / esc, Y = (e.clientY - r.top) / esc; raton = { X, Y, i: plantaEn(X, Y) };
-    if (raton.i === 0 && m.E.ia.propia) { const p = pos500(((W - BW) >> 1) + ASC, H - BASE + cam - H0 + LOSA, BW - ASC), a = Math.floor((X - p.X) / p.cw), b = Math.floor((Y - p.Y - 1) / 8); if (a >= 0 && a < 25 && b >= 0 && b < 20) raton.p500 = b * 25 + a; }
+    if (raton.i === 0 && m.E.ia.propia) { const p = pos500(((W - BW) >> 1) + ASC, H - BASE + cam - H0 + LOSA, BW - ASC), a = Math.floor((X - p.X) / p.cw), b = Math.floor((Y - p.Y - 1) / 8); if (a >= 0 && a < 25 && b >= 0 && b < 20) raton.p500 = b * 25 + a; if (mano) { const q = p.X + (mano.i % 25 + 0.5) * p.cw, z = p.Y + Math.floor(mano.i / 25) * 8; raton.mano = Math.abs(X - q) < 12 && Y > z - 20 && Y < z + 14; } }
     raton.globo = !!globoS && X > globoS.x - 10 && X < globoS.x + 40 && Y > globoS.y - 18 && Y < globoS.y + 52; return raton;
   }
   return {
     iniciar(c) { cv = c; x = cv.getContext('2d'); medir(); new ResizeObserver(medir).observe(cv.parentElement); },
     dibujar, mover, salir() { raton = null; }, desplazar(d) { sig = null; cam = limite(cam + d); },
     irA(id) { const i = F.ias.findIndex(a => a.id === id); if (i >= 0) sig = limite(baseP(i) - (H - BASE - altoP(i)) / 2); },
-    golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
+    golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
   };
 })();

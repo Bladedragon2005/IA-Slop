@@ -13,6 +13,8 @@ Abre `index.html` en el navegador. No hace falta instalar nada ni tener internet
 5. Vigila la sospecha: alguien puede contar las sillas de Bangalore.
 6. Pivota: cierras la empresa y te llevas el slop, que mejora todas las siguientes.
 
+Más adelante: gente que sube de nivel, encargos con condiciones, reformas de planta, sagas, galas contra la competencia, la Bolsa de Humo, palabras de moda que complican la empresa y lo que hay bajo la tapa de La Singularidad™. Si alguien de los 500 levanta la mano, escúchale.
+
 La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar en otro sitio.
 
 ## Código

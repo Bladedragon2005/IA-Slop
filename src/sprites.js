@@ -93,12 +93,30 @@ var SPR = (function () {
     for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) { const ch = p(i, j); if (ch) { x.fillStyle = PAL[ch]; x.fillRect(i + 1, j + 1, 1, 1); } }
     return cache[k] = c;
   }
+  // versión fina de 28×28: dobla el dibujo suavizando diagonales (Scale2x) y le pone luz arriba a la izquierda y sombra abajo a la derecha
+  const finos = {}, tono = (h, f) => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), o = f > 0 ? [255, 250, 225] : [24, 14, 52]; return '#' + v.map((q, i) => Math.round(q + (o[i] - q) * Math.abs(f)).toString(16).padStart(2, '0')).join(''); };
+  function fino(id) {
+    if (finos[id]) return finos[id]; const f = (T[id] || T.bug).split('/'), N = 14, a = (i, j) => { const ch = f[j - 1] && f[j - 1][i - 1]; return ch && ch !== '.' ? ch : null; };
+    const p = (i, j) => a(i, j) || (a(i - 1, j) || a(i + 1, j) || a(i, j - 1) || a(i, j + 1) ? '#' : null), g = Array.from({ length: 28 }, () => Array(28).fill(null));
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const e = p(i, j), A = p(i, j - 1), B = p(i + 1, j), C = p(i - 1, j), D = p(i, j + 1), q = [e, e, e, e];
+      if (C === A && C !== D && A !== B) q[0] = A; if (A === B && A !== C && B !== D) q[1] = B; if (D === C && D !== B && C !== A) q[2] = C; if (B === D && B !== A && D !== C) q[3] = D;
+      g[j * 2][i * 2] = q[0]; g[j * 2][i * 2 + 1] = q[1]; g[j * 2 + 1][i * 2] = q[2]; g[j * 2 + 1][i * 2 + 1] = q[3];
+    }
+    const c = document.createElement('canvas'); c.width = c.height = 28; const x = c.getContext('2d'), G = (i, j) => g[j] ? g[j][i] || null : null;
+    for (let j = 0; j < 28; j++) for (let i = 0; i < 28; i++) {
+      const ch = G(i, j); if (!ch) continue; let k = ch === '#' ? PAL.k : PAL[ch];
+      if (ch !== '#' && ch !== 'k') { const ig = (a, b) => G(i + a, j + b) === ch, fin = ig(1, 0) + ig(-1, 0) + ig(0, 1) + ig(0, -1); if (fin > 1) { if (!ig(0, -1) && ig(0, 1)) k = tono(k, 0.38); else if (!ig(-1, 0) && ig(1, 0)) k = tono(k, 0.2); else if (!ig(0, 1) && ig(0, -1)) k = tono(k, -0.3); else if (!ig(1, 0) && ig(-1, 0)) k = tono(k, -0.18); else if (!ig(1, 1) && ig(-1, -1)) k = tono(k, -0.1); } }
+      x.fillStyle = k; x.fillRect(i, j, 1, 1);
+    }
+    return finos[id] = c;
+  }
   const urls = {};
-  const url = id => urls[id] || (urls[id] = lienzo(id).toDataURL());
+  const url = id => urls[id] || (urls[id] = fino(id).toDataURL());
   const img = (id, t, cl) => `<i class="px ${cl || ''}" style="width:${t || 28}px;height:${t || 28}px;background-image:url(${url(id)})"></i>`;
   // Los géneros 'granja' y la IA 'granja' comparten id: la IA usa granja_ia
   const ia = id => id === 'granja' ? 'granja_ia' : id;
-  return { T, lienzo, url, img, ia, persona };
+  return { T, lienzo, fino, url, img, ia, persona };
 })();
 
 // Letra diminuta de 3×5 para los carteles del edificio
@@ -117,23 +135,31 @@ var PORTADA = (function () {
   const FON = { gatos: ['#ffd9a0', '#f28f79'], zombis: ['#39513f', '#16271f'], espacio: ['#2a2158', '#0f0d2b'], oficina: ['#cfd8c9', '#8fa79a'], medieval: ['#9fd3ee', '#6fa55e'], cocina: ['#fff0b8', '#f7b955'], piratas: ['#7ad6e0', '#1d7f9c'], robots: ['#ffcf70', '#c4573a'], instituto: ['#bfe3a3', '#5f9c6a'], dinosaurios: ['#ffb36b', '#b8433f'], magia: ['#5b2f7a', '#27123f'], jubilados: ['#c9ecff', '#87c5a0'], setas: ['#d6f59a', '#47a05b'], burocracia: ['#d8d2c4', '#9a8f7f'], palomas: ['#bfe9f5', '#8ea9b8'], apocalipsis: ['#ff8e4f', '#5d1f2e'] };
   const cache = {};
   const az = s => () => { s = (s * 16807) % 2147483647; return (s & 0xfffffff) / 0x10000000; };
-  function lienzo(j) {
-    const k = j.g + j.t + j.sem; if (cache[k]) return cache[k];
-    const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d', { alpha: true }), r = az((j.sem % 2147483646) + 1), [a, b] = FON[j.t];
-    x.imageSmoothingEnabled = false; x.fillStyle = a; x.fillRect(0, 0, 40, 40); x.fillStyle = b;
-    const est = Math.floor(r() * 4);
-    for (let y = 0; y < 40; y++) for (let i = 0; i < 40; i++) {
-      let v; if (est === 0) v = y / 40; else if (est === 1) v = (Math.floor(Math.atan2(y - 20, i - 20) / 0.3927) & 1) ? 0.9 : 0.1; else if (est === 2) v = Math.hypot(i - 20, y - 20) / 26; else v = ((i + y) >> 3) & 1 ? 0.85 : 0.15;
-      if (v > (((i & 1) * 2 + (y & 1) * 3) % 4 + 0.5) / 4) x.fillRect(i, y, 1, 1);
+  const mez = (a, b, f) => { const q = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = q(a), B = q(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * f)).join() + ')'; };
+  const L = 88;
+  function lienzo(j) { // 88×88: fondo tramado, escena, protagonista con sombra, el título de verdad y el sello de la nota
+    const k = [j.g, j.t, j.sem, j.nom].join(); if (cache[k]) return cache[k];
+    const c = document.createElement('canvas'); c.width = c.height = L; const x = c.getContext('2d'), r = az((j.sem % 2147483646) + 1), [a, b] = FON[j.t], R = (q, X, Y, w, h) => { x.fillStyle = q; x.fillRect(X | 0, Y | 0, w | 0, h | 0); };
+    x.imageSmoothingEnabled = false; const est = Math.floor(r() * 6), cx = 30 + r() * 28, cy = 26 + r() * 14, BA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], tonos = [0, 0.25, 0.5, 0.75, 1].map(f => mez(a, b, f));
+    for (let y = 0; y < 66; y++) for (let i = 0; i < L; i++) {
+      let v; if (est === 0) v = y / 66; else if (est === 1) v = (Math.floor(Math.atan2(y - cy, i - cx) / 0.2618) & 1 ? 0.7 : 0.15) + Math.hypot(i - cx, y - cy) / 260; else if (est === 2) v = Math.hypot(i - cx, y - cy) / 58; else if (est === 3) v = (((i + y) >> 4) & 1 ? 0.7 : 0.2) + y / 300; else if (est === 4) v = Math.floor(Math.hypot(i - 44, y - 62) / 9) % 2 * 0.45 + 0.2; else v = 0.15 + (Math.sin(i * 0.16 + Math.sin(y * 0.14) * 2) + 1) * 0.25 + y / 170;
+      x.fillStyle = tonos[Math.max(0, Math.min(4, Math.floor(v * 4 + BA[(y & 3) * 4 + (i & 3)] / 16)))]; x.fillRect(i, y, 1, 1);
     }
-    const esp = r() < 0.5; x.save(); if (esp) { x.translate(40, 0); x.scale(-1, 1); }
-    x.drawImage(SPR.lienzo(j.t), 6, 2, 28, 28); x.restore();
-    x.fillStyle = PAL.k; x.fillRect(0, 31, 40, 9); x.fillStyle = ['#ffdf6b', '#ff9cc7', '#a5e8ff', '#fff8ec', '#56c46a'][Math.floor(r() * 5)];
-    const L = 3 + Math.floor(r() * 3); let X = 3; for (let i = 0; i < L && X < 24; i++) { const w = 2 + Math.floor(r() * 5); x.fillRect(X, 34, w, 3); X += w + 1; }
-    x.drawImage(SPR.lienzo(j.g), 25, 25);
-    const ks = Object.keys(cache); if (ks.length > 150) delete cache[ks[0]];
+    // horizonte según el género: montañas, bloques, cielo con destellos o suelo en perspectiva
+    const osc = mez(b, '#150e28', 0.45), osc2 = mez(b, '#150e28', 0.62), hz = Math.floor(r() * 4);
+    if (hz === 0) for (let i = 0; i < L; i++) { const h = 12 + Math.abs(((i + cx) % 34) - 17) * 0.8; R(osc, i, 66 - h, 1, h); const h2 = 5 + Math.abs(((i + cy) % 22) - 11) * 0.7; R(osc2, i, 66 - h2, 1, h2); }
+    else if (hz === 1) for (let i = 0; i < L; i += 9) { const h = 8 + Math.floor(r() * 22); R(osc, i, 66 - h, 8, h); for (let q = 3; q < h - 2; q += 5) R(a, i + 2 + (q % 2) * 3, 66 - h + q, 2, 2); }
+    else if (hz === 2) { for (let y = 52; y < 66; y += 1) R((y - 52) % 4 < 2 ? osc : osc2, 0, y, L, 1); for (let i = -4; i < 9; i++) for (let y = 52; y < 66; y++) R(a, 44 + (i - 2) * (4 + (y - 52) * 1.3), y, 1, 1); }
+    else for (let i = 0; i < 16; i++) { const X = r() * L, Y = r() * 60, t = r() < 0.3; R('#fff8ec', X, Y, 1, 1); if (t) { R('#fff8ec', X - 2, Y, 5, 1); R('#fff8ec', X, Y - 2, 1, 5); } }
+    const gira = r() < 0.5, S = 56, ox = 8 + r() * 14, oy = 4, he = SPR.fino(j.t), som = document.createElement('canvas'); som.width = som.height = 28; const sx = som.getContext('2d'); sx.drawImage(he, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = 'rgba(16,8,34,.45)'; sx.fillRect(0, 0, 28, 28);
+    x.save(); if (gira) { x.translate(L, 0); x.scale(-1, 1); } x.drawImage(som, ox + 4, oy + 5, S, S); x.drawImage(he, ox, oy, S, S); x.restore(); x.drawImage(som, gira ? 4 : L - 30, 40, 28, 28); x.drawImage(SPR.fino(j.g), gira ? 2 : L - 32, 37, 28, 28);
+    // título
+    const col = ['#ffdf6b', '#ff9cc7', '#a5e8ff', '#fff8ec', '#8df0a0'][Math.floor(r() * 5)]; R(PAL.k, 0, 65, L, 23); R(col, 0, 65, L, 1); const pal = String(j.nom || '').replace(/[«»()¿?¡!:]/g, '').split(' ').filter(Boolean), lin = ['']; for (const p of pal) { const q = lin[lin.length - 1]; if ((q + ' ' + p).trim().length <= 20) lin[lin.length - 1] = (q + ' ' + p).trim(); else if (lin.length < 2) lin.push(p); }
+    const una = lin.length === 1, e = una && lin[0].length <= 10 ? 2 : 1; lin.forEach((l, i) => { l = l.slice(0, 21); const w = LETRA.ancho(l) * e; x.save(); x.translate((L - w) >> 1, una ? (e === 2 ? 71 : 74) : 69 + i * 9); x.scale(e, e); LETRA.poner(x, l, 0, 0, i ? '#fff8ec' : col); x.restore(); });
+    R('rgba(255,255,255,.22)', 0, 0, 1, L); R('rgba(255,255,255,.22)', 0, 0, L, 1); R('rgba(16,8,34,.4)', L - 2, 0, 2, L);
+    const ks = Object.keys(cache); if (ks.length > 120) delete cache[ks[0]];
     return cache[k] = c;
   }
   const url = j => { const c = lienzo(j); return c._u || (c._u = c.toDataURL()); };
-  return { lienzo, url, img: (j, t) => `<i class="px portada" style="width:${t}px;height:${t}px;background-image:url(${url(j)})"></i>` };
+  return { lienzo, url, img: (j, t) => `<i class="px portada" style="width:${t}px;height:${t}px;background:url(${url(j)}) ${t < 88 ? '-' + ((88 - t) >> 1) + 'px -2px' : '0 0'}/88px 88px"></i>` };
 })();

@@ -15,7 +15,7 @@ var MOTOR = (function () {
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
       aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, encN: 0, media: 0, mediaId: 0, ganT: D(0), mejor: null,
-      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, tapas: 0, final: 0 }, guardado: Date.now() });
+      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, ayudas: 0, tapas: 0, final: 0 }, guardado: Date.now() });
   }
 
   // ---------- multiplicadores ----------
@@ -263,6 +263,14 @@ var MOTOR = (function () {
     const c = Math.max(3, Math.pow(1 + E.amb, 1.4) * 4) * g * M.idmul; E.id += c; return { tipo: 'id', c };
   }
 
+  // ---------- alguien de los 500 levanta la mano ----------
+  function ayudar() {
+    E.st.ayudas++; const p = E.lineas.find(p => p && !p.listo), q = E.lineas.find(p => p && p.bugs >= 3), r = az();
+    if (q && r < 0.4) { q.bugs = 0; return 'bugs'; }
+    if (p && r < 0.8) { avanzar(p, Decimal.max(p.req.mul(0.35), clic().mul(5))); return 'codigo'; }
+    E.notaExtra = Math.min(12, E.notaExtra + 4); return 'nota';
+  }
+
   // ---------- pivotar ----------
   const UMBRAL = 1e12;
   const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 12)) * M.slopmul);
@@ -432,6 +440,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();
