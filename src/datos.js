@@ -275,6 +275,21 @@ DATOS.gente = [
 
 // ---------- Palabras de moda ---------- retos que se eligen al pivotar
 // meta: dinero que hay que ganar para el primer nivel; cada nivel pide 10.000 veces más
+// ---------- Inversores ---------- en cada pivote se ofrecen tres. Duran una empresa: una ventaja y una condición
+DATOS.socios = [
+  { id: 'cunado', n: 'Tu cuñado', ic: 'cocina', d: 'Él esto lo hacía en una tarde.', mas: 'Código ×2', men: '6 menos de nota', ef: ['prod', 2], pega: ['nota', -6] },
+  { id: 'fondo', n: 'Fondo Humo Capital', ic: 'dinero', d: 'No sabe a qué te dedicas y prefiere que siga así.', mas: 'Ventas ×2,2', men: 'Las IAs cuestan un 40 % más', ef: ['venta', 2.2], pega: ['precio', 1.4] },
+  { id: 'gatos', n: 'Señora de los gatos', ic: 'gatos', d: 'Pone dinero con la condición de que salga Misifú.', mas: 'Fans ×3', men: 'Código un 15 % más lento', ef: ['fans', 3], pega: ['prod', 0.85] },
+  { id: 'uni', n: 'Una universidad', ic: 'instituto', d: 'Pide que alguien, al menos una vez, lea el paper.', mas: 'I+D ×2,5', men: 'Ventas un 20 % menores', ef: ['idmul', 2.5], pega: ['venta', 0.8] },
+  { id: 'monje', n: 'Un monje artesano', ic: 'setas', d: 'Lleva once años con el mismo píxel. Le está quedando muy bien.', mas: '+9 de nota', men: 'Código un 25 % más lento', ef: ['nota', 9], pega: ['prod', 0.75] },
+  { id: 'pirata', n: 'Almacén de Barba Verde', ic: 'piratas', d: 'Vende gráficas sin caja, sin factura y sin preguntas.', mas: 'Las IAs cuestan un 40 % menos', men: 'El doble de bugs', ef: ['precio', 0.6], pega: ['bugs', 2] },
+  { id: 'feria', n: 'Feria de Muestras', ic: 'estrella', d: 'Te presta un stand, una moqueta y un señor con micrófono.', mas: 'El hype dura el triple', men: 'Fans un 30 % menos', ef: ['hype', 3], pega: ['fans', 0.7] },
+  { id: 'tendencia', n: 'Cazatendencias', ic: 'magia', d: 'Se enteró de esta moda antes de que fuera moda y ya le aburre.', mas: 'Las modas valen 2,5 veces más', men: '3 menos de nota', ef: ['moda', 2.5], pega: ['nota', -3] },
+  { id: 'jubilado', n: 'Peña de jubilados', ic: 'jubilados', d: 'Miran la obra de la torre todas las mañanas y señalan.', mas: 'Los bugs bajan un 60 %', men: 'I+D un 20 % menor', ef: ['bugs', 0.4], pega: ['idmul', 0.8] },
+  { id: 'ministerio', n: 'El Ministerio', ic: 'burocracia', d: 'La subvención llega. El formulario también.', mas: 'Ventas ×1,8', men: 'El hype dura la mitad', ef: ['venta', 1.8], pega: ['hype', 0.5] },
+  { id: 'opositor', n: 'Campeona de mecanografía', ic: 'teclado', d: 'Novecientas pulsaciones por minuto y ninguna opinión.', mas: 'Cada pulsación vale ×20', men: 'Las IAs cuestan un 10 % más', ef: ['clic', 20], pega: ['precio', 1.1] },
+  { id: 'palomas', n: 'Las palomas', ic: 'palomas', d: 'Nadie sabe de dónde han sacado el dinero. Nadie se atreve a preguntar.', mas: 'Código ×1,5', men: 'Pasan la mitad de globos', ef: ['prod', 1.5], pega: ['globo', 0.5] }
+];
 DATOS.palabras = [
   { id: 'blockchain', n: 'Blockchain', ic: 'dinero', d: 'Cada juego vende entre ×0,05 y ×2,5, a suertes.', p: 'Ventas ×1,6 por nivel', meta: 1e11, ef: ['venta', 1.6] },
   { id: 'metaverso', n: 'Metaverso', ic: 'espacio', d: 'Los juegos piden 8 veces más código y venden 3 veces más.', p: 'Código ×1,6 por nivel', meta: 1e11, ef: ['prod', 1.6] },

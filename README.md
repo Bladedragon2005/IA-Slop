@@ -13,7 +13,7 @@ Abre `index.html` en el navegador. No hace falta instalar nada ni tener internet
 5. Vigila la sospecha: alguien puede contar las sillas de Bangalore.
 6. Pivota: cierras la empresa y te llevas el slop, que mejora todas las siguientes.
 
-Más adelante: gente que sube de nivel, encargos con condiciones, reformas de planta, sagas, galas contra la competencia, la Bolsa de Humo, palabras de moda que complican la empresa y lo que hay bajo la tapa de La Singularidad™. Si alguien de los 500 levanta la mano, escúchale.
+Más adelante: gente que sube de nivel, encargos con condiciones, reformas de planta, sagas, galas contra la competencia, la Bolsa de Humo, inversores que cambian cada empresa, palabras de moda que la complican y lo que hay bajo la tapa de La Singularidad™. Si alguien de los 500 levanta la mano, escúchale.
 
 En el sótano hay una vitrina con 16 objetos raros por encontrar, y cada cierto rato se abre una game jam de escribir a contrarreloj.
 

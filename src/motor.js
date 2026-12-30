@@ -10,7 +10,7 @@ var MOTOR = (function () {
 
   function empresa() { // lo que se pierde al pivotar
     return { din: D(0), gan: D(0), fans: 0, hype: 0, sos: 0, verdad: 0, negado: 0, ia: {}, mej: {}, inv: {}, id: 0, amb: 0, ambSel: 0, ambN: [0],
-      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' }, ref: {}, enc: [], proxEnc: 0, bolsa: null, valor: 0, cola: [] };
+      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, socio: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' }, ref: {}, enc: [], proxEnc: 0, bolsa: null, valor: 0, cola: [] };
   }
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
@@ -20,6 +20,11 @@ var MOTOR = (function () {
 
   // ---------- multiplicadores ----------
   let M = {};
+  const socio = () => F.socios.find(s => s.id === E.socio) || null;
+  function ofertaSocios() { // tres, siempre los mismos hasta que se pivota
+    let n = (E.st.pivotes + 1) * 7919 + E.st.tapas * 104729; const l = F.socios.filter(s => s.id !== E.socio), r = [];
+    while (r.length < 3) { n = (n * 48271 + 11) % 2147483647; r.push(l.splice(n % l.length, 1)[0]); } return r;
+  }
   function recalcular() {
     M = { clic: 1, clicpct: 0, venta: 1, fans: 1, nota: 0, prod: 1, qa: 0, bugs: 1, hype: 1, moda: 1, linea: 1, precio: 1, idmul: 1, globo: 1, ia: {}, auto: {}, quinientos: 0, noche: 0, memoria: 0, generos: 2, temas: 3, guarda: {}, inicio: 0, slopmul: 1, tiempo: 1, crec: 0, maestros: 0, doblereto: 0, final: 0, despierta: 0 };
     const ap = ef => {
@@ -32,6 +37,7 @@ var MOTOR = (function () {
     };
     for (const n of F.chispas) for (let i = 0, l = n.inf ? E.ch[n.id] || 0 : E.ch[n.id] ? 1 : 0; i < l; i++) ap(n.ef);
     for (const p of F.palabras) for (let i = 0, l = nivelPal(p.id) * (M.doblereto ? 2 : 1); i < l; i++) ap(p.ef);
+    { const s = socio(); if (s) { ap(s.ef); ap(s.pega); } }
     if (E.palabra === 'artesanal') M.ia.propia = (M.ia.propia || 1) * 25;
     for (const m of F.mejoras) if (E.mej[m.id]) { ap(m.ef); ap(m.ef2); }
     for (const n of F.id) if (E.inv[n.id]) ap(n.ef);
@@ -291,9 +297,9 @@ var MOTOR = (function () {
   const UMBRAL = 1e13;
   const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 13)) * M.slopmul);
   const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 13);
-  function pivotar(palabra) {
+  function pivotar(palabra, soc) {
     const s = slopGanado(); if (s < 1) return false;
-    reiniciar(palabra); E.slop += s; E.slopT += s; E.st.pivotes++; recalcular();
+    const of = ofertaSocios().find(q => q.id === soc); reiniciar(palabra); E.socio = of ? of.id : null; E.slop += s; E.slopT += s; E.st.pivotes++; recalcular();
     avisar('pivotar', s); return s;
   }
   function reiniciar(palabra) {
@@ -459,6 +465,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();
