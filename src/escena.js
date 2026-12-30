@@ -276,6 +276,16 @@ var ESCENA = (function () {
   function dibPart(dt) { for (const p of partic) { p.t -= dt; p.vy += 220 * dt; p.x += p.vx * dt; p.y += p.vy * dt; R(p.c, p.x, p.y, p.s, p.s); } partic = partic.filter(p => p.t > 0); }
   let lluvia = 0; function llueve(dt) { const obj = az(Math.floor(t / 95) + 7) > 0.72 && !quieto ? 1 : 0; lluvia += (obj - lluvia) * Math.min(1, dt * 0.4); if (lluvia < 0.05) return; const X = (W - BW) >> 1; x.globalAlpha = lluvia * 0.55; for (let i = 0; i < 130; i++) { const a = (az(i) * (W + 60) - t * 40 * (1 + (i & 1) * 0.4)) % (W + 60), px = (a + W + 60) % (W + 60) - 10, py = (az(i + 200) * (H + 40) + t * 330) % (H + 40) - 20, alt = cam + H - py - BASE; if (alt > 760 || (px > X - 8 && px < X + BW + 8 && alt < baseP(plantas()))) continue; R('#bfe6ff', px, py, 1, 6); } x.globalAlpha = 1; }
 
+  // ---------- la ola de slop que se lleva la empresa (o el fogonazo al abrir la tapa) ----------
+  let olaS = null;
+  function dibOla(dt) {
+    const o = olaS; if (!o) return; o.t += dt; if (o.t > 0.95 && o.f) { const f = o.f; o.f = null; f(); sig = null; cam = 0; } if (o.t > 2.4) { olaS = null; return; }
+    const q = o.t < 0.95 ? Math.pow(o.t / 0.95, 1.6) : 1 - Math.pow(Math.min(1, Math.max(0, o.t - 1.15) / 1.2), 1.5);
+    if (o.luz) { x.globalAlpha = Math.min(1, q); R('#fffbe6', 0, 0, W, H); x.globalAlpha = 1; for (let i = 0; i < 26; i++) { const a = i * 0.2417 + t * 0.4, r = q * W; for (let k = 20; k < r; k += 9) R(i & 1 ? '#ffdf6b' : '#ffb35a', W / 2 + Math.cos(a) * k, H / 2 + Math.sin(a) * k, 4, 4); } return; }
+    const al = q * (H + 40); for (let a = 0; a < W; a++) { const h = al + Math.sin(a * 0.045 + t * 5) * 9 + Math.sin(a * 0.12 - t * 7) * 4; if (h < 0) continue; const Y = H - h; R('#5a2f92', a, Y, 1, h); R('#7a45b8', a, Y, 1, Math.min(h, 60)); R('#a96be0', a, Y, 1, Math.min(h, 16)); R('#e2c6ff', a, Y, 1, 3); }
+    for (let i = 0; i < 40; i++) { const Y = H - al * az(i + 4) + Math.sin(t * 3 + i) * 5; disco(az(i) * W, Y, 2 + az(i + 9) * 6 | 0, '#8f57cc'); } for (let i = 0; i < 12; i++) { const X = az(i + 60) * W, Y = H - al * (0.25 + az(i + 90) * 0.7); if (Y > H) continue; R('#fff', X, Y, 7, 7); R('#fff', X + 11, Y, 7, 7); R('#1b1526', X + 2, Y + 2, 3, 4); R('#1b1526', X + 13, Y + 2, 3, 4); } for (let i = 0; i < 9; i++) { const X = az(i + 30) * W, Y = H - al - 4 + Math.sin(t * 4 + i) * 6; x.drawImage(SPR.lienzo(['teclado', 'chatbot', 'manos', 'granja_ia', 'reloj', 'trofeo', 'bug', 'megafono', 'gatos'][i]), X | 0, Y | 0); }
+  }
+
   // ---------- bucle ----------
   function medir() {
     const r = cv.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; const dpr = window.devicePixelRatio || 1; let px = Math.max(1, Math.floor(r.width * dpr / 372)); if (r.width * dpr / px > 620) px++; esc = px / dpr;
@@ -284,7 +294,7 @@ var ESCENA = (function () {
   function dibujar(dt) {
     t += quieto ? dt * 0.15 : dt; hora = (0.47 + t / DURDIA) % 1; for (const k in golpe) golpe[k] = Math.max(0, golpe[k] - dt * 1.6);
     if (sig != null) { cam += (sig - cam) * Math.min(1, dt * 5); if (Math.abs(sig - cam) < 0.5) { cam = sig; sig = null; } }
-    cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } fondo(); nubes(true); torre(dt); llueve(dt); dibGlobo(dt); dibPart(dt); cam = c;
+    cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } fondo(); nubes(true); torre(dt); llueve(dt); dibGlobo(dt); dibPart(dt); dibOla(dt); if (!olaS || olaS.f || olaS.t < 0.9) cam = c;
   }
   function plantaEn(X, Y) { const Xt = (W - BW) >> 1; if (X < Xt - 7 || X > Xt + BW + 7) return -1; const h = H - BASE + cam - Y; if (h < 0) return -1; for (let i = 0; i < plantas(); i++) if (h < baseP(i) + altoP(i)) return i; return -1; }
   function mover(e) {
@@ -296,6 +306,6 @@ var ESCENA = (function () {
     iniciar(c) { cv = c; x = cv.getContext('2d'); medir(); new ResizeObserver(medir).observe(cv.parentElement); },
     dibujar, mover, salir() { raton = null; }, desplazar(d) { sig = null; cam = limite(cam + d); },
     irA(id) { const i = F.ias.findIndex(a => a.id === id); if (i >= 0) sig = limite(baseP(i) - (H - BASE - altoP(i)) / 2); },
-    golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
+    golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, ola(luz, f) { if (olaS) return; olaS = { t: quieto ? 0.9 : 0, luz, f }; if (document.hidden) { olaS = null; f(); } }, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
   };
 })();

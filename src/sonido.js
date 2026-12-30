@@ -42,6 +42,7 @@ var SONIDO = (function () {
       case 'salto': N('square', [60, 67, 72, 79, 84], 0.18, 0.1, 0.07); N('triangle', [48, 55], 0.4, 0.2, 0.1); break;
       case 'bug': nota(gE, 'sawtooth', 62, t, 0.08, 0.1, 45); ruido(gE, t, 0.05, 0.2, 900); break;
       case 'publicar': N('square', a >= 80 ? [72, 76, 79, 84, 88] : a >= 50 ? [67, 72, 76] : a >= 30 ? [64, 62] : [55, 53, 48], 0.2, 0.09, 0.09); break;
+      case 'ola': ruido(gE, t, 0.4, 0.5, 260); for (let i = 0; i < 12; i++) nota(gE, 'sawtooth', 30 + i, t + i * 0.07, 0.2, 0.09, 40 + i * 2); break;
       case 'mano': N('triangle', [76, 81, 85], 0.22, 0.18, 0.07); break;
       case 'moneda': N('square', [83, 88], 0.16, 0.08, 0.07); break;
       case 'logro': N('triangle', [72, 76, 79, 84, 79, 84], 0.2, 0.2, 0.08); break;
