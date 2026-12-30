@@ -102,19 +102,7 @@ var UI = (function () {
     const p = m.E.pres, s = dur((p.fin - m.E.t) / m.M.tiempo); return p.debe ? `<div class="caja pres" data-k="pres"><small>Le debes a tu yo del futuro. Quedan ${s}</small><b>${eur(p.debe)}</b><button class="boton prim" data-a="pagar" ${m.E.din.gte(p.debe) ? '' : 'disabled'}>Devolvérselo</button></div>`
       : `<div class="caja pres" data-k="pres"><small>Carta de tu yo de dentro de un rato (${s})</small><b>«Toma ${eur(m.E.media * 600)}. En 7 minutos me devuelves la mitad más. Sé dónde vives»</b><div class="fila"><button class="boton prim" data-a="pedir">Aceptar</button><button class="boton" data-a="pasar">No me fío de mí</button></div></div>`;
   }
-  const carta = (k, ic, t, d, c) => `<div class="caja raro" data-k="${k}"><div class="fila rcab">${ic}<div><b>${t}</b><small>${d}</small></div></div>${c}</div>`;
-  function raroH() {
-    const E = m.E; let h = '';
-    if (RARO.haySlop()) { const tot = E.tent.reduce((a, v) => a.add(v.c), new Decimal(0)); h += carta('slop', S.img('slop', 54), 'El slop: ' + RARO.FASES[E.fase].toLowerCase(), E.fase ? `Tu código va ×${num(1 + 0.3 * E.fase, 1)}. Sus tentáculos se comen el ${Math.round(RARO.comen() * 100)} % de las ventas.` : 'Se mueve cuando no miras. Cuanto más slop juntas, antes se despierta.',
-      `${E.fase < 4 ? barra(Math.max(0, E.hambre) / 100, 'slopb') : ''}${E.tent.length ? `<small>Reviéntalos con tres toques, aquí o en la torre. Devuelven lo comido ×${num(RARO.VUELVE, 1)}. Llevan ${eur(tot)}.</small><div class="tents">${E.tent.map((v, i) => `<button class="tent v${v.v}" data-k="${v.s}" data-a="reventar" data-v="${i}">${S.img('tentaculo', 36)}<small>${num(v.c)}</small></button>`).join('')}</div>` : ''}
-      <div class="fila"><button class="boton" data-a="cebar" ${E.fase < 4 && E.id >= 20 ? '' : 'disabled'} data-tip="Le das un 10 % de tu I+D y se despierta antes.">Darle de comer</button><button class="boton" data-a="calmar" ${E.fase && E.slop >= 1 ? '' : 'disabled'} data-tip="Se duerme un buen rato y suelta todo lo comido.">Calmarlo (${num(RARO.costeCalma())} de slop)</button></div>`); }
-    if (RARO.hayBoton()) { const b = E.bot, esp = Math.ceil(b.prox - E.t), r = RARO.riesgo(); h += carta('boton', '', 'El botón', b.n ? `Pulsado ${b.n} ${b.n === 1 ? 'vez' : 'veces'}. Tu código va ×${num(RARO.multBoton(b.n), 2)}.` : 'Alguien lo dejó aquí con una nota.',
-      `<button class="granboton" data-a="granboton" ${esp > 0 ? 'disabled' : ''}>${b.n >= 11 ? 'Venga, púlsame' : 'NO PULSAR'}</button><small>${esp > 0 ? `Se está enfriando: ${dur(esp)}` : `Cada vez da un 15 % más de código y estropea algo hasta que pivotes.`}</small><small class="pega">${r ? `Probabilidad de que explote: ${Math.round(r * 100)} %. Perderías lo ganado con él y el 60 % del dinero.` : 'De momento no va a explotar.'}</small>`); }
-    if (E.st.juegos >= 120) h += carta('para', S.img('reloj', 54), 'Préstamos del futuro', `Paradojas: ${E.para}. Código ×${num(RARO.multPara(), 2)} para siempre.`, E.pres ? '<small class="efec">Tienes una carta en el panel del estudio.</small>' : `<small>Tu yo del futuro te escribirá pronto. Si no le pagas, provocas una paradoja: 100 segundos fatales y un premio permanente.</small>`);
-    if (E.den) h += `<button class="caja lugar den" data-k="den" data-a="dentro" data-tip="Uno de tus juegos tiene una puerta (tecla D). Lo que ganéis dentro multiplica tu código.">${PORTADA.img(E.mejor || { g: 'puzle', t: 'gatos', nota: 80, nom: E.den.nom, sem: 1 }, 48)}<div><small>${E.den.niv.filter(q => q.ab).length > 1 ? `Estudios uno dentro de otro: ${E.den.niv.filter(q => q.ab).length}` : 'Este juego tiene una puerta'}</small><b>Entrar</b><small class="efec">Código ×${num(m.multD(), 2)}</small></div></button>`;
-    if (E.st.patas) h += lugarH();
-    return h || '<p class="texto">Aquí todavía no pasa nada raro.</p>';
-  }
+  const U = UIRARO({ num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
   // ---------- mudanzas ----------
   const rango = (l, n) => l.rangos ? l.rangos[n] : n ? '■'.repeat(n) + '□'.repeat(F.NIVELPOS - n) : '';
   function lugarH() {
@@ -149,19 +137,19 @@ var UI = (function () {
       case 'ias': return F.ias.filter(a => m.reformable(a.id)).length;
       case 'marketing': return m.M.auto.marketing && E.aut.marketing ? 0 : F.campanas.filter(c => m.cumple(c.v) && (E.rec[c.id] || 0) <= E.t).length;
       case 'pivotar': return (m.slopGanado() > 0 && m.slopGanado() >= E.slopT * 0.5 ? 1 : 0) + F.slop.filter(n => m.slDisp(n) && E.slop >= n.c).length + F.chispas.filter(n => m.chDisp(n) && E.chis >= m.costeChi(n)).length;
-      case 'raro': return (E.pres && !E.pres.debe ? 1 : 0) + (rarezas() - (visto.raro || 0) > 0 ? rarezas() - (visto.raro || 0) : 0);
+      case 'raro': return U.avisos() + (rarezas() - (visto.raro || 0) > 0 ? rarezas() - (visto.raro || 0) : 0);
       case 'gente': return Object.keys(E.gente).length - (visto.gente || 0);
       case 'logros': return Object.keys(E.logros).length - (visto.logros || 0);
     } return 0;
   }
-  const rarezas = () => [m.E.st.patas, m.E.den, RARO.hayBoton(), RARO.haySlop(), m.E.st.juegos >= 120].filter(Boolean).length;
+  const rarezas = () => U.abiertas().length;
   const visibleTab = t => t === 'raro' ? rarezas() > 0 : t === 'pivotar' ? m.E.st.pivotes || m.E.gan.gte(1e8) : t === 'gente' ? Object.keys(m.E.gente).length : t === 'mejoras' || t === 'ias' ? true : m.E.st.juegos > 0;
   const pestanas = () => TABS.map(([id, n, ic], i) => { const v = visibleTab(id), a = v ? avisoTab(id) : 0; return `<button class="pest ${tab === id ? 'si' : ''}" data-a="tab" data-v="${id}" ${v ? '' : 'disabled'} data-tip="${v ? n + ' (tecla ' + (i + 1) + ')' : 'Todavía no'}">${S.img(v ? ic : 'candado', 30)}<span>${v ? n : '???'}</span>${a > 0 ? `<em>${a > 99 ? '99' : a}</em>` : ''}</button>`; }).join('');
   const inter = (k, n) => m.M.auto[k] ? `<button class="inter ${m.E.aut[k] ? 'si' : ''}" data-a="auto" data-v="${k}" aria-pressed="${!!m.E.aut[k]}"><i></i>${n}</button>` : '';
   const cuantos = id => { const n = m.E.ia[id] || 0; return lote === 'max' ? Math.max(1, m.maxIA(id)) : lote === 'salto' ? (m.proxSalto(n) || n + 100) - n : lote; };
   const premioT = ([k, n]) => k === 'min' ? num(n, 1) + ' min de ingresos' : k === 'idmin' ? 'I+D de ' + num(n, 1) + ' min' : k === 'dinero' ? eur(n) : k === 'hype' ? '+' + n + ' de hype' : n + ' I+D';
   const P = {
-    raro: raroH,
+    raro: U.panel,
     ias() {
       const E = m.E, tot = m.cps(), g = m.multGlobal(); let h = `<div class="lote"><span>Comprar</span>${[[1, '×1'], [10, '×10'], ['salto', 'Salto'], ['max', 'Máx']].map(([v, n]) => `<button class="boton mini ${lote === v ? 'si' : ''}" data-a="lote" data-v="${v}" ${v === 'salto' ? 'data-tip="Hasta el próximo salto, que duplica esa IA"' : ''}>${n}</button>`).join('')}${inter('comprar', 'Comprar solo')}</div>`;
       let enigma = 0;
@@ -311,6 +299,7 @@ var UI = (function () {
   // ---------- acciones ----------
   const no = () => SONIDO.fx('no');
   const A = {
+    ...U.acciones,
     teclear(v, e) { const r = m.teclear(); if (!r) return no(); SONIDO.fx(r.bug ? 'bug' : 'tecla'); const b = $('.teclear').getBoundingClientRect(); flota(e && e.clientX ? e.clientX + (Math.random() - 0.5) * 30 : b.left + b.width * Math.random(), e && e.clientY ? e.clientY - 16 : b.top, r.bug ? '−1 bug' : '+' + num(r.c)); },
     fg(v) { form.g = form.g === v ? null : v; }, ft(v) { form.t = form.t === v ? null : v; }, amb(v) { m.E.ambSel = Math.max(0, Math.min(m.E.amb, m.E.ambSel + +v)); },
     crear(v) { if (m.crear(+v, form.g, form.t)) { SONIDO.fx('compra'); form.g = form.t = null; } else no(); },
@@ -330,10 +319,6 @@ var UI = (function () {
     tapa() { const c = m.chispasGanadas(); ventana(`<h2>¿Abrir la tapa?</h2><div class="intro">${S.img('singular', 96)}<div><p>Dentro se oye una tetera. Te llevas <b>${num(c)} ${c === 1 ? 'chispa' : 'chispas'}</b> y pierdes la empresa y <b>todo el slop</b>, incluido lo comprado con él.</p></div></div><div class="fila"><button class="boton prim" data-a="tapaya">Abrirla</button><button class="boton" data-a="cerrar">Todavía no</button></div>`); },
     tapaya() { cerrar(); SONIDO.fx('ola'); ESCENA.ola(true, () => { A.tapada(); pintar(); }); },
     tapada() { const c = m.abrirTapa(); if (c) { SONIDO.fx('pivotar'); ESCENA.irA('propia'); ventana(`<h2>Eran ellos</h2><div class="intro">${S.img('propia', 96)}<div><p>Quinientas personas tomando té te miran en silencio. Priya baja la taza.</p><p>«Hemos dejado la inteligencia infinita haciendo la compra. ¿Empezamos otra vez, pero bien?»</p><p>+${num(c)} ${c === 1 ? 'chispa' : 'chispas'}. Gástalas en Pivotar.</p></div></div><button class="boton prim ancho" data-a="cerrar">Empezar, pero bien</button>`); guardar(); } },
-    reventar(v, e) { const r = RARO.reventar(+v); if (!r) return; SONIDO.fx(r.c ? 'moneda' : 'bug'); if (e) flota(e.clientX, e.clientY - 14, r.c ? '+' + eur(r.c) : '¡chof!', r.c ? '' : 'rojo'); },
-    cebar() { if (RARO.cebar()) SONIDO.fx('compra'); else no(); }, calmar() { if (!RARO.calmar()) no(); },
-    granboton() { const r = RARO.pulsar(); if (!r) return no(); if (r.pum != null) return; SONIDO.fx('mal'); brindis(r.mal, 'bug', 'largo'); estropear(); },
-    pedir() { RARO.pedir(); }, pagar() { if (!RARO.pagar()) no(); }, pasar() { RARO.pasar(); },
     cerebro() { arbolA = !arbolA; SONIDO.fx(arbolA ? 'baja' : 'sube'); if (arbolA) { pintar(); centraArbol(habSel); } },
     hab(v) { if (habSel === v && m.habDisp(m.HAB[v])) return A.aprender(); habSel = v; SONIDO.fx('tecla'); },
     aprender() { if (!m.aprender(habSel)) no(); }, olvidar() { if (m.olvidar()) { habSel = 'centro'; SONIDO.fx('ola'); centraArbol(); } },
@@ -357,7 +342,7 @@ var UI = (function () {
 
   // ---------- eventos del motor ----------
   m.oir((t, d) => {
-    switch (t) {
+    U.evento(t, d); switch (t) {
       case 'ia': SONIDO.fx(d.salto ? 'salto' : 'compra'); ESCENA.golpe(d.id); if (d.primera) { ESCENA.irA(d.id); brindis('Nueva planta: ' + m.IA[d.id].n, S.ia(d.id)); } if (d.salto) { ESCENA.soltar(d.id, 16); if (!d.primera && m.E.st.pivotes < 1) brindis(m.IA[d.id].n + ': ' + d.n + '. ¡Rinde el doble!', S.ia(d.id)); } break;
       case 'mejora': case 'id': case 'slop': SONIDO.fx('mejora'); break;
       case 'publicar': { SONIDO.fx('publicar', d.nota); ESCENA.lanzarJuego(d); const ya = performance.now(); const J = m.E.st.juegos; if (J <= 12 ? ya > resenaT - 2500 || d.nuevo : (d.nuevo && J < 80 || d.nota >= 95) && ya > resenaT + 9000) { resena = d; resenaT = ya + 6500; } break; }
@@ -367,12 +352,6 @@ var UI = (function () {
       case 'palabra': SONIDO.fx('logro'); brindis(d.n + ' superada: ' + d.p.toLowerCase(), d.ic, 'largo'); break; case 'gala': SONIDO.fx(d.gana ? 'logro' : 'mal'); brindis(d.gana ? 'Gala del año ' + d.ano + ': gana «' + d.nom + '» con un ' + d.nota + '. +3 % de ventas' : 'Gala del año ' + d.ano + ': gana la competencia con un ' + d.rival + '. Tú, ' + (d.nota || 'nada'), 'trofeo', 'largo'); break;
       case 'final': creditos(); break; case 'hallazgo': SONIDO.fx('logro'); ESCENA.soltar(null, 20); brindis((d.n > 1 ? 'Nivel ' + d.n + ': ' : 'Para la vitrina: ') + d.v.n, 'v_' + d.v.id, 'largo'); break; case 'rival': brindis('Humo.ai anuncia «' + d.nom + '»', 'ojo'); break; case 'pisado': SONIDO.fx('logro'); ESCENA.soltar(null, 24); brindis('¡Estreno pisado! Humo.ai retrasa «' + d.nom + '». +30 de hype', 'hype', 'largo'); break; case 'reforma': SONIDO.fx('salto'); ESCENA.irA(d.id); ESCENA.golpe(d.id); ESCENA.soltar(d.id, 30); brindis('Reforma hecha: ' + d.r[0], S.ia(d.id)); break;
       case 'encargo': SONIDO.fx('logro'); brindis(F.clientes[d.e.c][0] + ' paga: ' + (d.p.k === 'dinero' ? '+' + eur(d.p.c) : d.p.k === 'hype' ? '+' + d.p.c + ' de hype' : '+' + num(d.p.c) + ' I+D'), 'carta', 'largo'); break; case 'bolsa': if (d.n) SONIDO.fx('compra'); break;
-      case 'despierta': SONIDO.fx('ola'); brindis('El slop: ' + RARO.FASES[d].toLowerCase(), 'slop', 'largo'); break;
-      case 'bocado': SONIDO.fx('mal'); brindis('El slop se ha comido «' + d + '» a medio hacer', 'slop', 'largo'); break;
-      case 'calma': SONIDO.fx('logro'); brindis('El slop se duerme y suelta ' + eur(d), 'slop', 'largo'); break;
-      case 'explota': SONIDO.fx('ola'); estropear(); ESCENA.ola(true, () => { }); brindis('El botón ha explotado. Ponía que no.', 'bug', 'largo'); break;
-      case 'oferta': SONIDO.fx('aviso'); break; case 'presta': SONIDO.fx('moneda'); break; case 'pagado': SONIDO.fx('logro'); brindis('Deuda pagada. Tu yo del futuro sonríe raro.', 'reloj'); break;
-      case 'paradoja': SONIDO.fx('pivotar'); brindis('No le has pagado, así que nunca te lo prestó. Paradoja número ' + d + '.', 'reloj', 'largo'); break;
       case 'habilidad': SONIDO.fx(d.t === 'peq' ? 'mejora' : 'logro'); break;
       case 'punto': if (m.habNivel() < 4 || m.habNivel() % 5 === 0) brindis('Tienes una idea nueva para el cerebro', 'cerebro_i'); break;
       case 'dentro': SONIDO.fx('ola'); mostrarPuerta(); break;

@@ -18,6 +18,8 @@ while (m.E.t < horas * 3600) {
   if (E.den && (E.t | 0) % 4 === 0) for (let i = 0; i < F.dentro.length; i++) if (E.den.niv[i].ab) { m.tocarD(i); for (const j of [2, 1, 0]) while (m.comprarD(i, j)); const r = i + 1 < F.dentro.length && E.den.niv[i + 1].ab ? 0 : m.bajarD(i); if (r) hito(E.t, '  >> dentro ' + r + ' ' + i + ' x' + m.multD().toFixed(1)); }
   if (m.habPuntos() > 0) { const l = F.habilidades.filter(m.habDisp).filter(n => !['uno', 'ciego'].includes(n.k)); if (l.length) m.aprender(l[Math.floor(Math.random() * l.length)].id); }
   if (Math.random() < 0.1) while (E.tent.length) RARO.reventar(0); if (RARO.riesgo() < 0.05) RARO.pulsar(); if (E.pres && !E.pres.debe) RARO.pedir(); else if (E.pres && Math.random() < 0.05) RARO.pagar();
+  if (RARO.hayHuerto() && (E.t | 0) % 20 === 0) E.huerto.c.forEach((c, i) => { if (RARO.madura(c) && Math.random() < 0.3) RARO.cosechar(i); else if (!c && Math.random() < 0.3) RARO.plantar(i, Object.keys(E.huerto.sem)[Math.floor(Math.random() * Object.keys(E.huerto.sem).length)]); });
+  if (RARO.hayDioses() && E.altar.s.includes(null)) { RARO.sentar('algo', 0); RARO.sentar('wifi', 1); RARO.sentar('pestana', 2); } if (RARO.hayPaloma() && !E.paloma.on) RARO.ascender();
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
