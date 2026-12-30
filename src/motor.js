@@ -382,6 +382,14 @@ var MOTOR = (function () {
       case 'slopn': return Object.keys(E.sl).length + E.st.tapas >= a; case 'nivel': return F.gente.some(g => E.gente[g.id] && nivel(g.id) >= a); case 'suceso': return !!s.vistos[a]; case 'vitrina': return Object.keys(E.vit).length >= a; case 'reto': return sumaPal() >= a; case 'retos6': return F.palabras.every(p => nivelPal(p.id) > 0); case 'combos': return Object.keys(E.combos).length >= a; default: return (s[k] || 0) >= a;
     }
   }
+  // cuánto llevas de un logro o un objetivo: [llevas, meta], o null si es de sí o no
+  function avance(v) {
+    const [k, a, b] = v, s = E.st;
+    const r = { juegos: s.juegos, nota: s.notaMax, fans: s.fansMax, hype: s.hypeMax, combos: Object.keys(E.combos).length, gente: Object.keys(E.gente).length, vitrina: Object.keys(E.vit).length, reto: sumaPal(), inv: Object.keys(E.inv).length, mej: Object.keys(E.mej).length }[k];
+    if (k === 'ia') return b > 1 ? [Math.min(b, s.iaMax[a] || 0), b] : null;
+    if (k === 'ganado') return [E.ganT.gte(a) ? D(a) : E.ganT, D(a)];
+    const n = r != null ? r : typeof s[k] === 'number' && k !== 'final' ? s[k] : null; return n == null || a <= 1 ? null : [Math.min(a, Math.floor(n)), a];
+  }
   let pasoB = 0, reloj1 = 0, reloj2 = 0, idAntes = 0, ganAntes = null;
   function tic(dt) {
     dt *= M.tiempo;
@@ -465,6 +473,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, avance, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();

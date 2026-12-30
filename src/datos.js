@@ -111,7 +111,7 @@ DATOS.mejoras = [
   { id: 'reunion', n: 'Prohibir las reuniones', d: 'Los Enjambres rinden el triple. Se aprobó en una reunión.', c: 1.3e10, ef: ['ia', 'agentes', 3], v: ['ia', 'agentes', 5] },
   { id: 'influ', n: 'Influencer sintética', d: 'Fans ×3. Tiene 22 años desde hace 9.', c: 5.4e10, ef: ['fans', 3], v: ['fans', 50000] },
   { id: 'piscina', n: 'Enfriar con la piscina municipal', d: 'Las Granjas rinden el doble. El agua está ahora a 41 °C y viene más gente.', c: 1.4e12, ef: ['ia', 'granja', 2], v: ['ia', 'granja', 5] },
-  { id: 'skins', n: 'Aspectos de 80 €', d: 'Ventas ×2. El caballo lleva armadura y el armadura lleva caballo.', c: 1.6e13, ef: ['venta', 2], v: ['juegos', 45] },
+  { id: 'skins', n: 'Aspectos de 80 €', d: 'Ventas ×2. El caballo lleva armadura y la armadura lleva caballo.', c: 1.6e13, ef: ['venta', 2], v: ['juegos', 45] },
   { id: 'siesta', n: 'Pensar en la ducha', d: 'Los Razonadores rinden el triple.', c: 2.4e14, ef: ['ia', 'razonador', 3], v: ['ia', 'razonador', 5] },
   { id: 'prompt3', n: 'Prompt infinito', d: 'Cada pulsación suma otro 5 % de tu código por segundo. Nadie ha llegado al final.', c: 7e15, ef: ['clicpct', 0.05], v: ['total', 1e9] },
   { id: 'cena', n: 'Cena de Navidad de las IAs', d: 'Las IAs que hacen IAs rinden el triple. La yaya ha cocinado para nueve millones.', c: 6.2e16, ef: ['ia', 'iaia', 3], v: ['ia', 'iaia', 5] },
