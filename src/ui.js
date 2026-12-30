@@ -14,7 +14,7 @@ var UI = (function () {
     if (v.lt(100000)) return Math.floor(v.toNumber()).toLocaleString('es-ES', { useGrouping: true });
     const n = v.m * Math.pow(10, v.e % 3); return (Math.floor(n * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: n < 100 ? 1 : 0, maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 }) + SUF[e];
   }
-  const pct = f => f > 0 && f < 0.01 ? 'menos del 1 %' : Math.round(f * 100) + ' %';
+  const pct = f => f > 0 && f < 0.01 ? '&lt;1 %' : Math.round(f * 100) + ' %';
   const eur = v => num(v) + ' €';
   function dur(s) { s = Math.max(0, Math.ceil(s)); if (!isFinite(s) || s > 8.64e6) return 'una eternidad'; if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min ' + (s % 60 ? s % 60 + ' s' : ''); return Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; }
   const tarda = c => { const f = m.E.din.gte(c) ? 0 : new Decimal(c).sub(m.E.din).div(Math.max(1e-9, m.E.media)).toNumber(); return f ? 'Lo tendrás en ' + dur(f) : ''; };
@@ -193,7 +193,7 @@ var UI = (function () {
     return `<div class="caja resena" data-k="${j.n}">${PORTADA.img(j, 88)}<div><div class="fila"><b class="tit">${esct(j.nom)}</b><b class="nota gorda ${colNota(j.nota)}">${j.nota}</b></div>${j.crit.map(([q, c]) => `<p>«${c}» <small>${q}</small></p>`).join('')}<small>${j.nuevo ? `Combinación nueva: ${['fatal', 'regular', 'buena', 'maravillosa'][m.afin(j.g, j.t)]}. ` : ''}${j.moda ? 'Va de moda. ' : ''}Venderá ${eur(j.tot)}, +${num(j.fans)} fans, +${num(j.id)} I+D</small></div></div>`;
   }
   function brindis(txt, ic, cl) {
-    const c = $('#brindis'), d = document.createElement('div'); d.className = 'brindis ' + (cl || ''); d.innerHTML = S.img(ic || 'estrella', 28) + '<span></span>'; d.lastChild.textContent = txt; c.appendChild(d); while (c.children.length > 4) c.firstChild.remove(); setTimeout(() => d.remove(), cl === 'largo' ? 7000 : 4200);
+    const c = $('#brindis'), d = document.createElement('div'); d.className = 'brindis ' + (cl || ''); d.innerHTML = S.img(ic || 'estrella', 28) + '<span></span>'; d.lastChild.textContent = txt; c.appendChild(d); while (c.children.length > 3) c.firstChild.remove(); setTimeout(() => d.remove(), cl === 'largo' ? 7000 : 4200);
   }
   let tick = null, tFin = 0; const ultN = [];
   function noticia() {
