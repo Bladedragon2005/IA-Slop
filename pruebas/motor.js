@@ -29,6 +29,12 @@ m.E.lineas.forEach((p, k) => { if (!p) m.crear(k, 'puzle', 'gatos'); }); m.E.pro
 m.E.ano = { fin: m.E.t + 300, n: 3, mejor: 0, nom: '', riv: { g: 'puzle', t: 'gatos', nom: 'x', nota: 0 } }; { const r0 = m.rival(); m.E.lineas[0] = null; m.crear(0, 'puzle', 'gatos'); m.E.lineas[0].listo = 1; m.publicar(0); assert(m.E.ano.riv.ya && m.rival() === r0 - 8); }
 // avance: nunca pasa de la meta, y llegar a ella equivale a conseguirlo
 for (const v of F.logros.map(l => l[2]).concat(F.objetivos.map(o => o[1]))) { const a = m.avance(v); if (a) assert.equal(+a[0] >= +a[1], m.logro(v), v.join()); }
+// mudanzas: patas con 10 generadores, viaje, regla de cada sitio, postal permanente
+{ m.empezar(); const D = m.E.din.constructor; assert(!m.mudar('vaca')); m.E.ia.propia = 5; m.E.ia.manos = 10; m.tic(0.25); assert(m.E.st.patas); assert(!m.mudar('palomo')); assert(m.mudar('vaca')); assert(!m.mudar('reves')); m.cargar(m.serializar()); paso(13); assert.equal(m.E.lugar, 'vaca'); assert(m.E.panza.eq(0));
+  m.E.ventas = [{ nom: 'x', nota: 50, tot: new D(1e6), resto: new D(1e6), n: 1 }]; const d0 = m.E.din; paso(10); assert(m.E.din.eq(d0) && m.E.panza.gt(0)); paso(32); assert(m.E.din.gt(d0)); assert.equal(m.postal('vaca').p, 1);
+  m.E.postal.vaca = { n: 0, p: 5 }; const v0 = m.M.venta; m.E.proxMuu = 0; m.tic(0.25); assert.equal(m.postales(), 1); assert(m.M.venta > v0);
+  m.E.lugar = 'reves'; assert.equal(m.notaVenta(1), 100); m.E.lugar = 'excel'; assert.equal(m.notaVenta(97), 80); m.E.lugar = 'grieta'; m.recalcular(); assert(m.rematar(1).c.gt(0) && m.rematar(0).mal); m.E.lugar = 'lunes'; m.E.reu = 38; m.recalcular(); paso(1); assert(m.enReunion());
+  m.E.gan = new D(1e15); m.pivotar(); assert.equal(m.postales(), 1); assert.equal(m.E.lugar, 'lunes'); m.E.lugar = null; m.recalcular(); }
 // vitrina y jam
 assert.equal(new Set(F.vitrina.map(v => v.id)).size, 16); m.E.vitT = 0; m.E.st.juegos = 50; { const n = Object.values(m.E.vit).reduce((a, b) => a + b, 0); assert(m.hallar(1)); assert.equal(m.hallar(1), null); assert.equal(Object.values(m.E.vit).reduce((a, b) => a + b, 0), n + 1); m.E.proxJam = 0; assert(m.hayJam()); assert(m.terminarJam(9).id > 0); assert(!m.hayJam()); }
 // la ronda de té se repite y cada vez cuesta más

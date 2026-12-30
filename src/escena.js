@@ -69,9 +69,19 @@ var ESCENA = (function () {
     }
     x = gx; CIUDAD[capa] = { k, c }; return c;
   }
-  function fondo() {
-    cielo(); astros(); nubes(false);
-    for (let c = 0; c < 3; c++) { const y = H - BASE - 190 + 6 + cam * [0.45, 0.62, 0.82][c]; if (y < H) { x.drawImage(ciudad(c), 0, y | 0); } }
+  // ---------- de mudanza ----------
+  let andado = 0, alza = 0, lug = null, sacude = 0, muu = 0;
+  const enCasa = l => !l || l === 'reves', PAL_REVES = ['#e8ffd8', '#b8f07a', '#e2c84a', '#e07a3a', '#8a2a5a', '#2a0a3a'].map(hex);
+  function con(l, f) { if (enCasa(l)) return f(null); LUGARES.prepara({ x, W, H, cam, t, az, txt, anc, noche, quieto }); f(LUGARES.L[l]); }
+  function corte() { // de viaje, el sitio nuevo entra por la derecha: devuelve [sitio, x0, x1] por trozos
+    const v = m.E.viaje; if (!v) return [[lug, 0, W]]; const f = 1 - (v.fin - m.E.t) / (m.VIAJE * m.M.tiempo), X = Math.round(W * (1 - Math.min(1, Math.max(0, (f - 0.38) / 0.24)))); return X <= 0 ? [[v.a, 0, W]] : X >= W ? [[lug, 0, W]] : [[lug, 0, X], [v.a, X, W]];
+  }
+  const porTrozos = f => { const c = corte(); for (const [l, a, b] of c) { x.save(); x.beginPath(); x.rect(a, 0, b - a, H); x.clip(); f(l); x.restore(); if (a) { R('#fff8ec', a - 1, 0, 2, H); } } };
+  function fondo(l) {
+    if (!enCasa(l)) return con(l, q => q.fondo(andado));
+    if (l === 'reves') { const c = CIELOS.dia; for (const k in CIELOS) CIELOS['_' + k] = CIELOS['_' + k] || CIELOS[k]; HORAS.forEach(h => CIELOS[h[0]] = PAL_REVES); cieloK = ''; cielo(); cieloK = ''; ['alba', 'dia', 'tarde', 'noche'].forEach(k => CIELOS[k] = CIELOS['_' + k]); } else cielo();
+    astros(); nubes(false);
+    for (let c = 0; c < 3; c++) { const y = H - BASE - 190 + 6 + cam * [0.45, 0.62, 0.82][c]; if (y < H) { const o = Math.round(andado * [0.3, 0.5, 0.75][c]) % W; x.drawImage(ciudad(c), -o, y | 0); if (o) x.drawImage(ciudad(c), W - o, y | 0); } }
     if (cam < 320) { const y = H - BASE - 40 + cam * 0.82, g = x.createLinearGradient(0, y - 60, 0, y + 44), k = cHoriz.map(v => v | 0).join(','); g.addColorStop(0, `rgba(${k},0)`); g.addColorStop(1, `rgba(${k},.5)`); x.fillStyle = g; x.fillRect(0, y - 60, W, 104); }
   }
 
@@ -205,7 +215,7 @@ var ESCENA = (function () {
 
   // la sede de Humo.ai, enfrente: crece cada año y echa humo de verdad
   function humoAi() {
-    const X = (W + BW >> 1) + 9, w = W - X - 2, y = H - BASE + cam * 0.94 + 2; if (w < 26 || !m.E.ano.riv && !m.E.st.galas && m.E.ano.n < 2) return; const h = Math.min(330, 120 + m.E.ano.n * 14), Y = y - h; if (y - h > H || y < -40) return;
+    if (andado > 200 || lug) return; const X = -andado + (W + BW >> 1) + 9, w = W - X - 2, y = H - BASE + cam * 0.94 + 2; if (w < 26 || !m.E.ano.riv && !m.E.st.galas && m.E.ano.n < 2) return; const h = Math.min(330, 120 + m.E.ano.n * 14), Y = y - h; if (y - h > H || y < -40) return;
     const c = css(mez([92, 104, 122], [36, 42, 74], noche)), c2 = css(mez([70, 80, 98], [26, 30, 58], noche)); R('#1b1526', X - 1, Y - 1, w + 2, h + 1); R(c, X, Y, w, h); R(c2, X + w - 7, Y, 7, h); R(cla('#8a96a8', 0.2), X, Y, w, 2);
     for (let j = 46; j < h - 16; j += 9) for (let i = 3; i < w - 9; i += 8) R(az(i * 7 + j + Math.floor(t / 11 + i)) < 0.25 + noche * 0.4 ? '#ffd98a' : '#3b4a63', X + i, Y + j, 5, 5);
     R('#1b1526', X + 3, y - 14, 10, 14); R('#a5e8ff', X + 4, y - 13, 8, 13); caja(X + (w >> 1) - 6, Y + 4, 11, 36, '#241a35'); 'HUMO'.split('').forEach((l, i) => txt(l, X + (w >> 1) - 2, Y + 8 + i * 8, m.E.ano.riv && m.E.ano.riv.ya ? '#7a6a8a' : Math.sin(t * 11 + i) > -0.97 ? '#8ff0ff' : '#3d6f86'));
@@ -279,9 +289,22 @@ var ESCENA = (function () {
   let ascY = 0, ascD = 0, ascE = 0;
   function ascensor(X, sue, dt) { const N = Math.max(1, plantasLlenas() + 1); if (ascE > 0) ascE -= dt; else { const y1 = baseP(ascD), d = y1 - ascY; if (Math.abs(d) < 2) { ascY = y1; ascE = 1.5 + Math.random() * 2; ascD = Math.floor(Math.random() * N); } else ascY += Math.sign(d) * Math.min(Math.abs(d), dt * 85); } const y = sue - ascY; if (y > 0 && y - 40 < H) { const te = sue - baseP(plantas()); if (y - 37 > te) R('#0f0a18', X + 8, te, 1, y - 37 - te); caja(X + 1, y - 37, ASC - 4, 36, '#8a7a9c'); R('#ffe9b0', X + 3, y - 34, ASC - 8, 30); figura(X + 8, y - 3, alguien(Math.floor(ascD * 7 + 3)), 0, t, 1); } }
   function torre(dt) {
-    const X = (W - BW) >> 1, N = plantas(), sue = H - BASE + cam; humoAi(); calle(sue);
-    for (let i = 0; i < N; i++) { const y = sue - baseP(i) - altoP(i); if (y < H + 5 && y + altoP(i) > -8) planta(i, X, y); } ascensor(X, sue, dt); sotano(sue); delante(sue); azotea(X, sue - baseP(N));
+    const X = (W - BW) >> 1, N = plantas(), sue = H - BASE + cam; humoAi(); porTrozos(l => calle(sue, l)); if (alza < 1) sotano(sue);
+    const al = Math.round(alza * 46), an = m.E.viaje ? Math.sin(t * 5) : 0, tem = alza * an * 2; x.save(); x.translate(Math.round(tem), 0);
+    if (al) { patas(X, sue, al, an); x.translate(0, -al + Math.round(Math.abs(Math.sin(t * 5)) * -4 * alza)); }
+    for (let i = 0; i < N; i++) { const y = sue - baseP(i) - altoP(i); if (y < H + 5 && y + altoP(i) > -8) planta(i, X, y); } ascensor(X, sue, dt); azotea(X, sue - baseP(N)); x.restore(); porTrozos(l => delante(sue, l)); grieta(dt, sue);
   }
+  // patas de gallina, cortesía del Generador de Manos
+  function patas(X, y, al, an) {
+    R('#2e2138', X - 7, y - al - 4, BW + 14, 9); R('#6d4d63', X - 7, y - al - 4, BW + 14, 2); R('rgba(18,12,34,.3)', X, y + 4, BW, 5);
+    for (const [f, s] of [[0.2, 1], [0.42, -1], [0.62, 1], [0.84, -1]]) {
+      const cx = X + BW * f, paso = an * s, sube = Math.max(0, Math.cos(t * 5) * s) * 13 * (m.E.viaje ? 1 : 0), px = cx + paso * 17, py = y + 7 - sube, rx = cx + 9 + paso * 6, ry = y - al * 0.45 - sube * 0.5;
+      bola2(cx, y - al + 4, 12, 9, '#1b1526'); bola2(cx, y - al + 4, 11, 8, '#fff3dc'); bola2(cx - 3, y - al + 2, 5, 3, '#ffffff');
+      for (const [a, b, c, d] of [[cx, y - al + 8, rx, ry], [rx, ry, px, py]]) for (let k = 0; k <= 20; k++) { const u = k / 20; R('#1b1526', a + (c - a) * u - 3, b + (d - b) * u - 1, 8, 4); } for (const [a, b, c, d] of [[cx, y - al + 8, rx, ry], [rx, ry, px, py]]) for (let k = 0; k <= 20; k++) { const u = k / 20; R(k % 4 ? '#ffb03d' : '#e08a1e', a + (c - a) * u - 2, b + (d - b) * u, 6, 3); }
+      for (const [a, w] of [[-13, 13], [0, 17]]) { R('#1b1526', px + a - 1, py - 1, w + 2, 6); R('#ffb03d', px + a, py, w, 4); R('#e08a1e', px + a, py + 3, w, 1); } R('#fff3dc', px + 15, py + 1, 3, 3); R('#fff3dc', px + 5, py + 3, 3, 2); R('#fff3dc', px - 14, py + 1, 2, 3);
+    }
+  }
+  const bola2 = (a, b, c, d, k) => elipse(a | 0, b | 0, c, d, k);
   function azotea(X, y) {
     if (y < -140 || y > H + 10) return; R('#2e2138', X - 11, y - 5, BW + 22, 6); R('#a27c90', X - 11, y - 5, BW + 22, 2); R('#6d4d63', X - 11, y - 3, BW + 22, 2); y -= 5;
     for (let i = 0; i < BW; i += 14) { R('#5b4058', X + i, y - 9, 1, 9); } R('#7a566c', X - 6, y - 10, BW + 12, 1);
@@ -295,11 +318,11 @@ var ESCENA = (function () {
     const g = X + BW - 44; for (let j = 0; j < 96; j += 8) { R('#ffb03d', g, y - 8 - j, 1, 8); R('#c97a1e', g + 7, y - 8 - j, 1, 8); for (let q = 0; q < 8; q++) R('#e0922c', g + ((j / 8) & 1 ? q : 7 - q), y - 8 - j + q, 1, 1); } R('#ffb03d', g - 104, y - 98, 146, 1); R('#c97a1e', g - 104, y - 92, 146, 1); for (let i = 0; i < 24; i++) for (let q = 0; q < 6; q++) R('#e0922c', g - 104 + i * 6 + q, y - 98 + (i & 1 ? q : 5 - q), 1, 1); caja(g + 28, y - 92, 13, 12, '#6b7a8c'); caja(g - 3, y - 92, 14, 14, '#ffc83d'); R('#a5e8ff', g - 1, y - 89, 6, 6); const c = g - 90 + Math.round((Math.sin(t * 0.35) + 1) * 34), l = 30 + Math.round(Math.sin(t * 0.5) * 12); R('#1b1526', c, y - 92, 1, l); caja(c - 8, y - 92 + l, 17, 10, '#d8745a');
   }
   // ---------- la calle ----------
-  function calle(y) {
-    if (y > H + 5) return; R('#5b4a66', 0, y, W, BASE + 220); R('#8f7d98', 0, y, W, 1); R('#76647f', 0, y + 1, W, 9); for (let i = -((0) % 20); i < W; i += 20) R('#665570', i, y + 1, 1, 9); R('#3a2d46', 0, y + 10, W, 2); R('#443650', 0, y + 12, W, 200); for (let i = 0; i < 70; i++) R('#4d3e5a', az(i) * W, y + 13 + az(i + 80) * 26, 3, 1); for (let i = 0; i < W; i += 26) R('#ffdf6b', i, y + 25, 13, 2); if (noche > 0.05) { x.globalAlpha = noche * 0.45; R('#14122e', 0, y, W, BASE + 220); x.globalAlpha = 1; }
+  function calle(y, l) {
+    if (y > H + 5) return; if (!enCasa(l)) return con(l, q => q.suelo(y, andado)); const o26 = andado % 26, o20 = andado % 20; R('#5b4a66', 0, y, W, BASE + 220); R('#8f7d98', 0, y, W, 1); R('#76647f', 0, y + 1, W, 9); for (let i = -o20; i < W; i += 20) R('#665570', i, y + 1, 1, 9); R('#3a2d46', 0, y + 10, W, 2); R('#443650', 0, y + 12, W, 200); for (let i = 0; i < 70; i++) R('#4d3e5a', (az(i) * W + W * 99 - andado) % W, y + 13 + az(i + 80) * 26, 3, 1); for (let i = -o26; i < W; i += 26) R('#ffdf6b', i, y + 25, 13, 2); if (noche > 0.05) { x.globalAlpha = noche * 0.45; R('#14122e', 0, y, W, BASE + 220); x.globalAlpha = 1; }
   }
-  function delante(y) {
-    if (y > H + 40) return; { const q = (W - BW) >> 1; cuaja(0, y + 1, q - 7, 3); cuaja(q + BW + 7, y + 1, q - 6, 5); } slopSuelo(y); const X = (W - BW) >> 1;
+  function delante(y, l) {
+    if (y > H + 40) return; if (!enCasa(l)) { con(l, q => q.delante(y, andado)); return slopSuelo(y); } { const q = (W - BW) >> 1; cuaja(0, y + 1, q - 7, 3); cuaja(q + BW + 7, y + 1, q - 6, 5); } slopSuelo(y); const X = (W - BW) >> 1;
     for (const a of [X - 16, X + BW + 14]) if (a > 0 && a < W) { R('#2b2140', a, y - 46, 3, 48); R('#2b2140', a - 5, y - 48, 13, 3); R('#ffe9b0', a - 4, y - 45, 4, 2); if (noche > 0.1) halo(a, y - 40, 40, '#ffdf9a', 0.5 * noche); }
     for (let i = 0; i < 4; i++) paseo(400 + i * 9, -30, W + 60, y + 8 - (i & 1) * 2, 14 + i * 5);
     const COL = ['#f2545b', '#22a39f', '#ffdf6b', '#e8edf0', '#8656d1']; for (let i = 0; i < 5; i++) { const v = 26 + i * 9, d = i & 1 ? 1 : -1, L = W + 120, cx = d > 0 ? (t * v + i * 131) % L - 60 : W + 60 - (t * v + i * 131) % L, Y = y + (d > 0 ? 37 : 23), bus = i === 4, w = bus ? 46 : 30, c = COL[i], b = Math.floor(t * 8 + i) & 1; sombra(cx + w / 2, Y + 1, w / 2 + 2); const z = (k, a, yy, ww, hh) => R(k, d > 0 ? cx + a : cx + w - a - ww, Y + yy, ww, hh);
@@ -323,6 +346,7 @@ var ESCENA = (function () {
   // estaciones: el año de la gala dura cuatro; en otoño caen hojas, en invierno nieva y cuaja, en primavera vuelan pétalos
   let nieve = 0; const estacion = () => { if (forzada != null) return forzada; const f = m.E.ano.fin ? 1 - (m.E.ano.fin - m.E.t) / m.ANO : 0.4; return Math.max(0, Math.min(3, Math.floor(f * 4))); }; let forzada = null; // 0 primavera, 1 verano, 2 otoño, 3 invierno
   function tiempo(dt) {
+    if (lug || m.E.viaje) { nieve = Math.max(0, nieve - dt); return; }
     const e = estacion(), X0 = (W - BW) >> 1, techo = baseP(plantas()); nieve += ((e === 3 ? 1 : 0) - nieve) * Math.min(1, dt * 0.12); if (quieto) return; const N = e === 3 ? 110 : e === 2 ? 26 : e === 0 ? 20 : 0;
     for (let i = 0; i < N; i++) { const v = e === 3 ? 22 + az(i) * 18 : 16 + az(i) * 14, px = ((az(i + 40) * (W + 40) + Math.sin(t * 1.2 + i) * 14 + t * (e === 3 ? 6 : 14)) % (W + 40)) - 20, py = (az(i + 500) * (H + 30) + t * v + cam) % (H + 30) - 15, alt = cam + H - py - BASE; if (alt > 800 || alt < 0 || (px > X0 - 8 && px < X0 + BW + 8 && alt < techo)) continue;
       if (e === 3) R('#ffffff', px, py, 1 + (i % 3 === 0), 1 + (i % 3 === 0)); else { const g = Math.sin(t * 5 + i) > 0; R(e === 2 ? ['#d8743a', '#e0a03a', '#a8483a'][i % 3] : ['#ffc4de', '#ff9cc7'][i & 1], px, py, g ? 3 : 2, g ? 1 : 2); } }
@@ -331,7 +355,7 @@ var ESCENA = (function () {
   // cada juego publicado sale volando en un dron con su portada
   let drones = []; function lanzarJuego(j) { if (quieto || document.hidden || drones.length > 2) return; const izq = Math.random() < 0.5; drones.push({ j, t: 0, izq, y: Math.max(40, Math.min(H * 0.55, H - BASE + cam - baseP(plantas()) - 26)) }); }
   function dibDrones(dt) { for (const d of drones) { d.t += dt; const s = d.izq ? -1 : 1, X = W / 2 + s * (BW * 0.2 + Math.pow(d.t, 1.8) * 13) | 0, Y = d.y - d.t * 9 + Math.sin(d.t * 5) * 3 | 0, k = Math.floor(t * 20) & 1; R('#1b1526', X - 15, Y - 3, 31, 3); R('#a9b4bd', X - 14, Y - 3, 29, 1); caja(X - 6, Y - 6, 13, 7, '#4d5866'); R(k ? '#ff5a5f' : '#56e07a', X - 1, Y - 4, 3, 2); for (const q of [-15, 15]) { R('#1b1526', X + q, Y - 7, 1, 4); R('rgba(230,240,255,.75)', X + q - (k ? 8 : 4), Y - 8, k ? 17 : 9, 1); } R('#1b1526', X - 9, Y, 1, 5); R('#1b1526', X + 9, Y, 1, 5); R('#1b1526', X - 15, Y + 4, 31, 31); x.drawImage(PORTADA.lienzo(d.j), 0, 0, 88, 88, X - 14, Y + 5, 29, 29); if (d.j.nota >= 80) for (let i = 0; i < 6; i++) R(['#ffdf6b', '#fff', '#ff9cc7'][i % 3], X - s * (12 + i * 5) + Math.sin(d.t * 9 + i * 2) * 5, Y + 12 + Math.sin(i * 5 + d.t * 6) * 12, 2, 2); } drones = drones.filter(d => d.t < 6); }
-  let lluvia = 0; function llueve(dt) { const obj = estacion() !== 3 && az(Math.floor(t / 95) + 7) > 0.72 && !quieto ? 1 : 0; lluvia += (obj - lluvia) * Math.min(1, dt * 0.4); if (lluvia < 0.05) return; const X = (W - BW) >> 1; x.globalAlpha = lluvia * 0.55; for (let i = 0; i < 130; i++) { const a = (az(i) * (W + 60) - t * 40 * (1 + (i & 1) * 0.4)) % (W + 60), px = (a + W + 60) % (W + 60) - 10, py = (az(i + 200) * (H + 40) + t * 330) % (H + 40) - 20, alt = cam + H - py - BASE; if (alt > 760 || (px > X - 8 && px < X + BW + 8 && alt < baseP(plantas()))) continue; R('#bfe6ff', px, py, 1, 6); } x.globalAlpha = 1; }
+  let lluvia = 0; function llueve(dt) { const obj = !lug && !m.E.viaje && estacion() !== 3 && az(Math.floor(t / 95) + 7) > 0.72 && !quieto ? 1 : 0; lluvia += (obj - lluvia) * Math.min(1, dt * 0.4); if (lluvia < 0.05) return; const X = (W - BW) >> 1; x.globalAlpha = lluvia * 0.55; for (let i = 0; i < 130; i++) { const a = (az(i) * (W + 60) - t * 40 * (1 + (i & 1) * 0.4)) % (W + 60), px = (a + W + 60) % (W + 60) - 10, py = (az(i + 200) * (H + 40) + t * 330) % (H + 40) - 20, alt = cam + H - py - BASE; if (alt > 760 || (px > X - 8 && px < X + BW + 8 && alt < baseP(plantas()))) continue; R('#bfe6ff', px, py, 1, 6); } x.globalAlpha = 1; }
 
   // ---------- la ola de slop que se lleva la empresa (o el fogonazo al abrir la tapa) ----------
   let olaS = null;
@@ -344,25 +368,49 @@ var ESCENA = (function () {
   }
 
   // ---------- bucle ----------
+  const ancho = () => Math.max(236, Math.min(384, W < 330 ? W - 22 : W * (lug || m.E.viaje ? 0.7 : 0.8))) & ~1; // fuera de casa, algo más estrecha para que se vea el sitio
   function medir() {
     const r = cv.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; const dpr = window.devicePixelRatio || 1; let px = Math.max(1, Math.floor(r.width * dpr / 372)); if (r.width * dpr / px > 620) px++; esc = px / dpr;
-    W = Math.max(250, Math.ceil(r.width / esc)); H = Math.max(120, Math.ceil(r.height / esc)); BW = Math.max(236, Math.min(384, W < 330 ? W - 22 : W * 0.8)) & ~1; cv.width = W; cv.height = H; cv.style.width = W * esc + 'px'; cv.style.height = H * esc + 'px'; x.imageSmoothingEnabled = false; cieloK = ''; }
+    W = Math.max(250, Math.ceil(r.width / esc)); H = Math.max(120, Math.ceil(r.height / esc)); BW = ancho(); cv.width = W; cv.height = H; cv.style.width = W * esc + 'px'; cv.style.height = H * esc + 'px'; x.imageSmoothingEnabled = false; cieloK = ''; }
+  // súbditos de la Grieta: dos oleadas que chocan delante de la torre. Se rematan pinchando con la vida en rojo
+  let subs = [], proxOla = 0, voto = 0; const FRASES = ['DIFERENCIA DE JUNGLA', 'GG', '¿?', 'MIA', 'REPORTAD AL DE ARRIBA', 'YO GANO MI LINEA', 'LAG', 'ES EL MANDO DE MI PRIMO', '15 FF', 'FREE'];
+  function grieta(dt, y) {
+    if (lug !== 'grieta' || m.E.viaje) { subs = []; return; } if (t > proxOla) { proxOla = t + 15; for (const d of [1, -1]) for (let k = 0; k < 5; k++) subs.push({ d, X: d > 0 ? -16 - k * 17 : W + 16 + k * 17, v: 1, k, y: 18 + (k % 3) * 5, r: 0.05 + Math.random() * 0.06 }); if (subs.length > 30) subs = subs.slice(-30); if (Math.random() < 0.3) voto = t + 6; }
+    const cen = W / 2; for (const s of subs) { const tope = cen - s.d * (12 + s.k * 15), pega = s.d > 0 ? s.X >= tope : s.X <= tope; if (!pega) s.X += s.d * dt * 26; else s.v -= s.r * dt; s.pega = pega; if (s.X < -140 || s.X > W + 140) s.v = 0; }
+    subs = subs.filter(s => s.v > 0).sort((a, b) => a.y - b.y);
+    for (const s of subs) { const X = s.X | 0, Y = y + s.y + 6, b = Math.floor(t * 7 + s.k) & 1, c = s.d > 0 ? '#4a8aff' : '#e8434d', g = s.pega ? Math.floor(t * 4 + s.k) & 1 : 0; sombra(X, Y, 7); const z = (k, a, yy, w, h) => R(k, s.d > 0 ? X + a : X - a - w, Y + yy, w, h); z('#1b1526', -5, -14 - b, 11, 12); z(c, -4, -13 - b, 9, 10); z(cla(c, 0.4), -4, -13 - b, 9, 2); z('#1b1526', -4, -3, 3, 3); z('#1b1526', 2, -3, 3, 3); z('#ffe9b0', 0, -11 - b, 5, 4); z('#1b1526', 1, -10 - b, 1, 2); z('#1b1526', 3, -10 - b, 1, 2); if (s.k % 2) { z('#8a5a34', 6, -16 - b + g * 3, 2, 14); z(cla(c, 0.6), 5, -18 - b + g * 3, 4, 4); } else z('#e4e8f0', 6 + g * 2, -10 - b, 7, 2);
+      const mal = s.v < 0.34; R('#1b1526', X - 8, Y - 21, 17, 4); R(mal ? '#ff5a5f' : '#7cf07a', X - 7, Y - 20, Math.max(1, 15 * s.v), 2); if (mal && Math.floor(t * 6) & 1) R('#ffdf6b', X - 9, Y - 22, 19, 1); }
+    const k = Math.floor(t / 5); if (t % 5 < 2.6 && subs.length) globoTexto(cen - 70 + az(k) * 110, y - 6 - az(k + 3) * 10, FRASES[Math.floor(az(k + 9) * FRASES.length)], '#3a2140');
+    if (voto > t) { const X = 8, Y = H - 74; R('#1b1526', X, Y, 96, 30); R('#173a5a', X + 1, Y + 1, 94, 28); txt('¿RENDIRSE?', X + 6, Y + 5, '#ffdf6b'); for (let i = 0; i < 5; i++) R(i < 4 && voto - t < 5 - i ? '#7cf07a' : i === 4 && voto - t < 1.2 ? '#e8434d' : '#3a5a7a', X + 6 + i * 17, Y + 15, 14, 7); }
+  }
+  function rematar() { // qué pasa al pinchar: null si no hay nadie debajo
+    if (!raton || lug !== 'grieta') return null; const y = H - BASE + Math.round(cam); let q = null, d = 15; for (const s of subs) { const e = Math.hypot(s.X - raton.X, y + s.y - 5 - raton.Y); if (e < d) { d = e; q = s; } } if (!q) return null;
+    const ok = q.v < 0.34; if (ok) { q.v = 0; if (!quieto) for (let i = 0; i < 9; i++) partic.push({ x: q.X, y: y + q.y - 6, vx: (Math.random() - 0.5) * 70, vy: -40 - Math.random() * 50, t: 0.9, c: i & 1 ? '#ffdf6b' : '#ffb03d', s: 2 }); } else q.v -= 0.12; return { ok };
+  }
+  function reunion() { const s = 'REUNION', e = 5, w = anc(s) * e, X = W - w >> 1, Y = H * 0.36 | 0; R('rgba(40,44,52,.55)', 0, 0, W, H); R('#1b1526', X - 14, Y - 12, w + 28, 62); R('#e4e4da', X - 12, Y - 10, w + 24, 58); x.save(); x.translate(X, Y); x.scale(e, e); txt(s, 0, 0, '#d8434d'); x.restore(); const q = ['PODRIA HABER SIDO UN CORREO', 'COMPARTO PANTALLA. ¿SE VE?', 'SE TE OYE CON ECO', 'LO VEMOS EN OTRA REUNION'][Math.floor(t / 4) % 4]; txt(q, W - anc(q) >> 1, Y + 35, '#3a424c'); }
+  const POST = {}; function postal(id) { // miniatura del sitio
+    if (POST[id]) return POST[id]; const g = [x, W, H, cam, andado, t, cieloC, cieloK, cHoriz, noche], c = document.createElement('canvas'); const gr = enCasa(id === 'casa' ? null : id); c.width = W = gr ? 260 : 150; c.height = H = gr ? 166 : 96; x = c.getContext('2d'); cam = 0; andado = 40; t = 21; cieloC = null; cieloK = ''; const ho = hora; hora = 0.3; noche = 0; const l = id === 'casa' ? null : id;
+    if (l === 'reves') { x.translate(0, H); x.scale(1, -1); } fondo(l); calle(H - BASE + 12, l); if (!enCasa(l)) con(l, q => q.delante(H - BASE + 12, 40));
+    [x, W, H, cam, andado, t, cieloC, cieloK, cHoriz, noche] = g; hora = ho; cieloK = ''; for (const k in CIUDAD) delete CIUDAD[k]; return POST[id] = c.toDataURL(); }
   const limite = v => Math.max(m.E.st.juegos >= 12 ? -SOT : 0, Math.min(Math.max(0, alturaTotal() - H + BASE + 24), v));
   function dibujar(dt) {
     t += quieto ? dt * 0.15 : dt; hora = (0.47 + t / DURDIA) % 1; for (const k in golpe) golpe[k] = Math.max(0, golpe[k] - dt * 1.6);
     if (sig != null) { cam += (sig - cam) * Math.min(1, dt * 5); if (Math.abs(sig - cam) < 0.5) { cam = sig; sig = null; } }
-    cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } fondo(); nubes(true); torre(dt); llueve(dt); tiempo(dt); dibDrones(dt); dibGlobo(dt); dibPart(dt); dibOla(dt); if (!olaS || olaS.f || olaS.t < 0.9) cam = c;
+    cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } lug = m.E.lugar; const viaja = !!m.E.viaje, an = ancho(); if (an !== BW) BW = an; if (viaja) { if (cam < 0 || cam > 60) sig = 0; }
+    alza += ((viaja ? 1 : 0) > alza ? 1 : -1) * dt * 0.8; alza = Math.max(0, Math.min(1, alza)); if (viaja && m.E.viaje.fin - m.E.t < 1.3) alza = Math.min(alza, Math.max(0.05, (m.E.viaje.fin - m.E.t) / 1.3)); if (viaja && alza >= 0.95) andado += dt * 85; else if (!viaja && alza === 0 && lug == null) andado = 0;
+    const gira = lug === 'reves' && !(viaja && corte()[0][0] !== 'reves'); muu = Math.max(0, muu - dt); x.save(); if (gira) { x.translate(0, H); x.scale(1, -1); } if (muu > 0) x.translate(Math.round(Math.sin(t * 60) * 3 * muu), 0);
+    porTrozos(fondo); if (!lug && !viaja) nubes(true); torre(dt); llueve(dt); tiempo(dt); dibDrones(dt); dibGlobo(dt); dibPart(dt); x.restore(); if (muu > 0) { const s = 'M' + 'U'.repeat(3 + Math.floor((1.6 - muu) * 7)), e = Math.max(2, Math.min(6, Math.floor((W - 16) / anc('MUUUUUUUU')))); for (const [q, k] of [[2, '#5a1230'], [0, '#fff8ec']]) { x.save(); x.translate((W - anc(s) * e >> 1) + q, (H * 0.3 | 0) + q); x.scale(e, e); txt(s, 0, 0, k); x.restore(); } } if (m.enReunion()) reunion(); dibOla(dt); if (!olaS || olaS.f || olaS.t < 0.9) cam = c;
   }
   function plantaEn(X, Y) { const Xt = (W - BW) >> 1; if (X < Xt - 7 || X > Xt + BW + 7) return -1; const h = H - BASE + cam - Y; if (h < 0) return -1; for (let i = 0; i < plantas(); i++) if (h < baseP(i) + altoP(i)) return i; return -1; }
   function mover(e) {
-    const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / esc, Y = (e.clientY - r.top) / esc; raton = { X, Y, i: plantaEn(X, Y) };
+    const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / esc, Y0 = (e.clientY - r.top) / esc, Y = lug === 'reves' ? H - Y0 : Y0; raton = { X, Y, i: plantaEn(X, Y) };
     if (raton.i === 0 && m.E.ia.propia) { const p = pos500(((W - BW) >> 1) + ASC, H - BASE + cam - H0 + LOSA, BW - ASC), a = Math.floor((X - p.X) / p.cw), b = Math.floor((Y - p.Y - 1) / 8); if (a >= 0 && a < 25 && b >= 0 && b < 20) raton.p500 = b * 25 + a; if (mano) { const q = p.X + (mano.i % 25 + 0.5) * p.cw, z = p.Y + Math.floor(mano.i / 25) * 8; raton.mano = Math.abs(X - q) < 12 && Y > z - 20 && Y < z + 14; } }
     { const y0 = H - BASE + cam + 60, n = F.vitrina.length / 2, cw = Math.floor((BW - 20) / n), a = Math.floor((X - ((W - BW) >> 1) - 10) / cw), b = Y > y0 + 20 && Y < y0 + 50 ? 0 : Y > y0 + 54 && Y < y0 + 88 ? 1 : -1; if (b >= 0 && a >= 0 && a < n) raton.vit = F.vitrina[b * n + a]; }
     raton.globo = !!globoS && X > globoS.x - 10 && X < globoS.x + 40 && Y > globoS.y - 18 && Y < globoS.y + 52; return raton;
   }
   return {
     iniciar(c) { cv = c; x = cv.getContext('2d'); medir(); new ResizeObserver(medir).observe(cv.parentElement); },
-    dibujar, mover, salir() { raton = null; }, desplazar(d) { sig = null; cam = limite(cam + d); },
+    dibujar, mover, salir() { raton = null; }, desplazar(d) { if (m.E.viaje) return; sig = null; cam = limite(cam + (lug === 'reves' ? -d : d)); }, postal, rematar, muge() { muu = 1.6; }, get andado() { return andado; },
     irA(id) { const i = F.ias.findIndex(a => a.id === id); if (i >= 0) sig = limite(baseP(i) - (H - BASE - altoP(i)) / 2); },
     sotano() { sig = -SOT; }, lanzarJuego, set estacion(v) { forzada = v; nieve = v === 3 ? 1 : 0; }, golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, ola(luz, f) { if (olaS) return; olaS = { t: quieto ? 0.9 : 0, luz, f }; if (document.hidden) { olaS = null; f(); } }, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
   };

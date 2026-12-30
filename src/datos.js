@@ -290,6 +290,19 @@ DATOS.socios = [
   { id: 'opositor', n: 'Campeona de mecanografía', ic: 'teclado', d: 'Novecientas pulsaciones por minuto y ninguna opinión.', mas: 'Cada pulsación vale ×20', men: 'Las IAs cuestan un 10 % más', ef: ['clic', 20], pega: ['precio', 1.1] },
   { id: 'palomas', n: 'Las palomas', ic: 'palomas', d: 'Nadie sabe de dónde han sacado el dinero. Nadie se atreve a preguntar.', mas: 'Código ×1,5', men: 'Pasan la mitad de globos', ef: ['prod', 1.5], pega: ['globo', 0.5] }
 ];
+// ---------- Mudanzas ---------- el Generador de Manos le hizo patas a la torre. Cada sitio tiene su regla y su postal
+// ef: lo que cambia allí. meta y base: lo que hay que hacer para subir la postal. pr: lo que da cada nivel, para siempre
+DATOS.NIVELPOS = 5;
+DATOS.lugares = [
+  { id: 'reves', n: 'El Revés', abre: 0, d: 'Aquí está todo al revés, incluida la crítica.', r: 'Los juegos malos se venden como buenos y los buenos como malos. Los bugs suman.', ef: [['venta', 2]], meta: 'Publica juegos con 35 de nota o menos', base: 8, p: 'Ventas +20 % por nivel', pr: ['venta', 1.2] },
+  { id: 'vaca', n: 'Dentro de una vaca', abre: 0, d: 'Se llama Paquita. No le molestáis.', r: 'El dinero se queda en el estómago. Cada 40 segundos la vaca muge y lo suelta todo multiplicado por 2,2.', ef: [], meta: 'Aguanta mugidos', base: 6, p: 'Ventas +15 % por nivel', pr: ['venta', 1.15] },
+  { id: 'grieta', n: 'La Grieta', abre: 1, d: 'Tres calles, una jungla y nueve personas echándose la culpa.', r: 'Llegan oleadas de súbditos. Pínchalos cuando les quede un golpe y sueltan dinero e I+D. Tu equipo te resta un 25 % de código discutiendo.', ef: [['prod', 0.75]], meta: 'Remata súbditos', base: 15, p: 'Código +15 % por nivel', pr: ['prod', 1.15], rangos: ['Hierro', 'Bronce', 'Plata', 'Oro', 'Diamante', 'Aspirante'] },
+  { id: 'excel', n: 'La Hoja de Cálculo', abre: 2, d: 'La torre ocupa de la C4 a la F19. Que nadie ordene por color.', r: 'Las IAs cuestan un 65 % menos. Las notas se redondean a decenas y no pasan de 80.', ef: [['precio', 0.35]], meta: 'Compra IAs', base: 60, p: 'IAs un 6 % más baratas por nivel', pr: ['precio', 0.94] },
+  { id: 'mar', n: 'El Fondo del Mar', abre: 3, d: 'Los servidores se enfrían solos. Los becarios también.', r: 'Los peces se apuntan a todo: fans ×6 e I+D ×2. Bajo el agua se teclea a la mitad.', ef: [['fans', 6], ['idmul', 2], ['prod', 0.5]], meta: 'Publica juegos', base: 20, p: 'I+D +20 % por nivel', pr: ['idmul', 1.2] },
+  { id: 'y1492', n: 'El año 1492', abre: 5, d: 'Un señor con barba pregunta si vais hacia la India. Los 500 se miran.', r: 'No hay enchufes: las IAs rinden el 10 %. Cada pulsación tuya escribe lo de 5 segundos.', ef: [['prod', 0.1], ['clicpct', 5]], meta: 'Pulsa teclas', base: 200, p: 'Código +20 % por nivel', pr: ['prod', 1.2] },
+  { id: 'lunes', n: 'El Lunes', abre: 8, d: 'No es un día. Es un sitio, y tiene moqueta.', r: 'El tiempo corre el doble. Cada poco hay una reunión y nadie escribe hasta que acaba.', ef: [['tiempo', 2]], meta: 'Sobrevive a reuniones', base: 8, p: 'Código +25 % por nivel', pr: ['prod', 1.25] },
+  { id: 'palomo', n: 'Planeta Paloma', abre: 12, d: 'Aquí las personas viven en los tejados y dan un poco de asco.', r: 'De cada cuatro juegos, una paloma gigante se lleva uno y lo vende a ×8. Los demás venden un 40 % menos.', ef: [['venta', 0.6]], meta: 'Que se lleven juegos', base: 6, p: 'Fans y ventas +20 % por nivel', pr: ['venta', 1.2], pr2: ['fans', 1.2] }
+];
 DATOS.palabras = [
   { id: 'blockchain', n: 'Blockchain', ic: 'dinero', d: 'Cada juego vende entre ×0,05 y ×2,5, a suertes.', p: 'Ventas ×1,6 por nivel', meta: 1e11, ef: ['venta', 1.6] },
   { id: 'metaverso', n: 'Metaverso', ic: 'espacio', d: 'Los juegos piden 8 veces más código y venden 3 veces más.', p: 'Código ×1,6 por nivel', meta: 1e11, ef: ['prod', 1.6] },

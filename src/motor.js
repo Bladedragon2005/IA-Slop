@@ -10,16 +10,35 @@ var MOTOR = (function () {
 
   function empresa() { // lo que se pierde al pivotar
     return { din: D(0), gan: D(0), fans: 0, hype: 0, sos: 0, verdad: 0, negado: 0, ia: {}, mej: {}, inv: {}, id: 0, amb: 0, ambSel: 0, ambN: [0],
-      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, socio: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' }, ref: {}, enc: [], proxEnc: 0, bolsa: null, valor: 0, cola: [] };
+      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, socio: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' }, ref: {}, enc: [], proxEnc: 0, bolsa: null, valor: 0, cola: [], panza: D(0) };
   }
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
-      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, encN: 0, vit: {}, vitT: 0, proxJam: 420, media: 0, mediaId: 0, ganT: D(0), mejor: null,
-      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, ayudas: 0, pisados: 0, jams: 0, jamMax: 0, tapas: 0, final: 0 }, guardado: Date.now() });
+      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, encN: 0, vit: {}, vitT: 0, proxJam: 420, lugar: null, viaje: null, postal: {}, proxMuu: 0, reu: 0, media: 0, mediaId: 0, ganT: D(0), mejor: null,
+      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, ayudas: 0, pisados: 0, jams: 0, jamMax: 0, tapas: 0, final: 0, patas: 0, viajes: 0, postales: 0 }, guardado: Date.now() });
   }
 
   // ---------- multiplicadores ----------
   let M = {};
+  // ---------- mudanzas ----------
+  const LUG = {}; for (const l of F.lugares) LUG[l.id] = l;
+  const lugar = () => LUG[E.lugar] || null, postal = id => E.postal[id] || { n: 0, p: 0 }, postales = () => F.lugares.reduce((a, l) => a + postal(l.id).n, 0);
+  const abierto = l => E.st.patas && postales() >= l.abre, metaPostal = l => l.base * (1 + postal(l.id).n), VIAJE = 11;
+  function mudar(id) { // null: volver a casa
+    if (!E.st.patas || E.viaje || (id || null) === E.lugar || (id && (!LUG[id] || !abierto(LUG[id])))) return false;
+    E.viaje = { a: id || null, fin: E.t + VIAJE * M.tiempo }; avisar('viaje', E.viaje); return true;
+  }
+  function llegar() { const a = E.viaje.a; E.viaje = null; soltarPanza(1); E.lugar = a; E.st.viajes++; E.proxMuu = E.t + 40; E.reu = 0; recalcular(); E.proxMuu = E.t + 40; avisar('llegada', lugar()); }
+  function soltarPanza(x) { const c = E.panza.mul(x); E.panza = D(0); if (c.gt(0)) ingresar(c); return c; }
+  function sella(id, n) { // avanza la postal del sitio en el que estás
+    if (E.lugar !== id || E.viaje) return; const q = E.postal[id] = postal(id); if (q.n >= F.NIVELPOS) return;
+    q.p += n; if (q.p >= metaPostal(LUG[id])) { q.p = 0; q.n++; E.st.postales++; recalcular(); avisar('postal', { l: LUG[id], n: q.n }); }
+  }
+  function rematar(bien) { // un súbdito de la Grieta: con el último golpe paga entero
+    if (E.lugar !== 'grieta' || E.viaje) return null; if (!bien) return { mal: 1 };
+    const c = Decimal.max(D(E.media).mul(3.5), 20), i = Math.max(1, E.mediaId * 2); ingresar(c); E.id += i; E.st.subditos = (E.st.subditos || 0) + 1; sella('grieta', 1); return { c, id: i };
+  }
+  const enReunion = () => E.lugar === 'lunes' && !E.viaje && E.reu > 38;
   const socio = () => F.socios.find(s => s.id === E.socio) || null;
   function ofertaSocios() { // tres, siempre los mismos hasta que se pivota
     let n = (E.st.pivotes + 1) * 7919 + E.st.tapas * 104729; const l = F.socios.filter(s => s.id !== E.socio), r = [];
@@ -37,6 +56,7 @@ var MOTOR = (function () {
     };
     for (const n of F.chispas) for (let i = 0, l = n.inf ? E.ch[n.id] || 0 : E.ch[n.id] ? 1 : 0; i < l; i++) ap(n.ef);
     for (const p of F.palabras) for (let i = 0, l = nivelPal(p.id) * (M.doblereto ? 2 : 1); i < l; i++) ap(p.ef);
+    { const l = lugar(); if (l) l.ef.forEach(ap); for (const q of F.lugares) for (let i = 0; i < postal(q.id).n; i++) { ap(q.pr); ap(q.pr2); } }
     { const s = socio(); if (s) { ap(s.ef); ap(s.pega); } }
     if (E.palabra === 'artesanal') M.ia.propia = (M.ia.propia || 1) * 25;
     for (const m of F.mejoras) if (E.mej[m.id]) { ap(m.ef); ap(m.ef2); }
@@ -97,6 +117,7 @@ var MOTOR = (function () {
     const c = precioIA(id, k); if (E.din.lt(c)) return false;
     const antes = E.ia[id] || 0;
     E.din = E.din.sub(c); E.ia[id] = antes + k;
+    sella('excel', k);
     E.st.iaMax[id] = Math.max(E.st.iaMax[id] || 0, E.ia[id]);
     avisar('ia', { id, n: E.ia[id], salto: saltos(E.ia[id]) > saltos(antes), primera: !antes });
     return true;
@@ -150,7 +171,7 @@ var MOTOR = (function () {
     if (f >= 1) { p.hecho = p.req; p.listo = 1; avisar('listo', p); return true; }
   }
   function teclear() {
-    E.st.clics++;
+    E.st.clics++; sella('y1492', 1);
     const p = E.lineas.find(p => p && !p.listo), c = clic();
     if (p) { E.total = E.total.add(c); avanzar(p, c); return { c }; }
     const q = E.lineas.find(p => p && p.bugs >= 1); if (q) { aplastar(E.lineas.indexOf(q)); return { bug: 1 }; }
@@ -171,15 +192,16 @@ var MOTOR = (function () {
     codigo: [['mejoras e I+D', M.prod], ['logros', M.logros], ['slop', M.slop], ['equipo', M.gente], ['chispas', M.chispa], ['efectos', buff('prod')]],
     ventas: [['mejoras e I+D', M.venta], ['fans', multFans()], ['fama', M.fama], ['trofeos', M.trofeo], ['hype', 1 + E.hype / 50], ['secreto a salvo', secreto() ? 1.3 : 1], ['efectos', buff('venta')]] });
   const multVenta = () => M.venta * M.fama * M.trofeo * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
+  const notaVenta = n => E.lugar === 'reves' ? 101 - n : E.lugar === 'excel' ? Math.min(80, Math.max(10, Math.round(n / 10) * 10)) : n; // lo que opina cada sitio
   function publicar(k) {
     const p = E.lineas[k]; if (!p || !p.listo) return false; if (p.saga && !E.sagas[p.saga]) p.saga = null;
-    const ap = aporta(k, p), nota = E.palabra === 'cuantico' ? 1 + Math.floor(az() * 100) : Math.max(1, Math.min(100, Math.round(prevista(p) + (az() + az() - 1) * 8))), moda = enModa(p.g, p.t);
+    const ap = aporta(k, p), nota = E.palabra === 'cuantico' ? 1 + Math.floor(az() * 100) : Math.max(1, Math.min(100, Math.round(prevista(p) + (az() + az() - 1) * 8))), nv = notaVenta(nota), roba = E.lugar === 'palomo' && az() < 0.25, moda = enModa(p.g, p.t);
     const nS = p.saga ? E.sagas[p.saga].n : 0;
-    const R = p.req.mul(valorAmb(p.a)).mul(multNota(nota)).mul(multVenta()).mul(moda * ap.venta * multSaga(nS)).mul(E.palabra === 'blockchain' ? 0.05 + az() * 2.45 : E.palabra === 'metaverso' ? 3 / 8 * 1.5 : 1), combo = p.g + '_' + p.t;
+    const R = p.req.mul(valorAmb(p.a)).mul(multNota(nv)).mul(roba ? 8 : 1).mul(multVenta()).mul(moda * ap.venta * multSaga(nS)).mul(E.palabra === 'blockchain' ? 0.05 + az() * 2.45 : E.palabra === 'metaverso' ? 3 / 8 * 1.5 : 1), combo = p.g + '_' + p.t;
     const copias = R.div(10 * Math.pow(1.5, p.a)).toNumber();
-    const fans = Math.ceil(0.5 * Math.pow(copias, 0.72) * Math.pow(nota / 60, 2) * M.fans * ap.fans);
-    const id = Math.pow(1 + p.a, 1.4) * Math.pow(nota / 50, 1.5) * M.idmul * ap.id;
-    const nuevo = !(combo in E.combos), j = { nom: p.nom, g: p.g, t: p.t, a: p.a, nota, tot: R, resto: R, bugs: Math.floor(p.bugs), moda: moda > 1, sem: p.sem, fans, id, n: E.st.juegos + 1, nuevo };
+    const fans = Math.ceil(0.5 * Math.pow(copias, 0.72) * Math.pow(nv / 60, 2) * M.fans * ap.fans);
+    const id = Math.pow(1 + p.a, 1.4) * Math.pow(nv / 50, 1.5) * M.idmul * ap.id;
+    const nuevo = !(combo in E.combos), j = { nom: p.nom, g: p.g, t: p.t, a: p.a, nota, tot: R, resto: R, bugs: Math.floor(p.bugs), moda: moda > 1, sem: p.sem, fans, id, n: E.st.juegos + 1, nuevo, roba };
     E.combos[combo] = Math.max(E.combos[combo] || 0, nota);
     E.fans += fans; E.id += id; E.notaExtra = 0; E.hype *= 0.8;
     E.exp[p.g] = (E.exp[p.g] || 0) + 1;
@@ -196,7 +218,7 @@ var MOTOR = (function () {
     E.ventas.unshift(j); E.hist.unshift({ nom: j.nom, g: j.g, t: j.t, a: j.a, nota, tot: R, sem: j.sem, n: j.n }); if (E.hist.length > 60) E.hist.pop();
     if (nota >= 40) { E.ambN[p.a] = (E.ambN[p.a] || 0) + 1; if (p.a === E.amb && E.ambN[p.a] >= 5) { E.amb++; E.ambN[E.amb] = 0; avisar('ambicion', E.amb); } }
     E.lineas[k] = null;
-    if (nota >= 85) hallar(0.05); pisar(j); entregar(j); avisar('publicar', j); if (nuevo) avisar('combo', j);
+    if (nota >= 85) hallar(0.05); pisar(j); entregar(j); if (nota <= 35) sella('reves', 1); sella('mar', 1); if (roba) sella('palomo', 1); avisar('publicar', j); if (nuevo) avisar('combo', j);
     return j;
   }
   function combosBuenas() { // la mejor opción que un estudio "listo" conoce
@@ -205,6 +227,7 @@ var MOTOR = (function () {
       const c = g.id + '_' + t.id, sabe = E.combos[c];
       let v = (sabe != null ? sabe : 48) - 14 * repes(g.id, t.id) - 14 * E.lineas.filter(p => p && p.g === g.id && p.t === t.id).length;
       v += (enModa(g.id, t.id) - 1) * 25 + (E.enc.some(e => encaja(e, { g: g.id, t: t.id })) ? 12 : 0) + (E.ano.riv && !E.ano.riv.ya && E.ano.riv.g === g.id && E.ano.riv.t === t.id ? 12 : 0) + az() * 6;
+      if (E.lugar === 'reves') v = -(sabe != null ? sabe : 48) + 14 * repes(g.id, t.id) + az() * 6; // al revés, cuanto peor, mejor
       if (v > mv) { mv = v; mejor = [g.id, t.id]; }
     }
     return mejor;
@@ -395,7 +418,11 @@ var MOTOR = (function () {
     dt *= M.tiempo;
     E.t += dt;
     if (E.buffs.length) E.buffs = E.buffs.filter(b => b.fin > E.t);
-    const c = cps().mul(dt);
+    if (E.viaje && E.t >= E.viaje.fin) llegar();
+    if (E.lugar === 'lunes') { const r = enReunion(); E.reu += dt; if (E.reu > 54) { E.reu = 0; sella('lunes', 1); } if (enReunion() !== r) avisar('reunion', !r); }
+    if (E.lugar === 'vaca' && E.t >= E.proxMuu) { E.proxMuu = E.t + 40; const c = soltarPanza(2.2); sella('vaca', 1); avisar('muu', c); }
+    if (!E.st.patas && (E.ia.manos || 0) >= 10) { E.st.patas = 1; avisar('patas'); }
+    const c = enReunion() ? D(0) : cps().mul(dt);
     if (E.cola.length) despachar();
     for (let k = 0; k < E.lineas.length; k++) {
       const p = E.lineas[k];
@@ -407,7 +434,7 @@ var MOTOR = (function () {
     if (E.ventas.length) {
       const q = 1 - Math.exp(-dt / 14); let s = D(0), fin = false;
       for (const v of E.ventas) { let x = v.resto.mul(q); if (v.resto.lt(v.tot.mul(0.004))) { x = v.resto; v.fin = fin = true; } v.resto = v.resto.sub(x); s = s.add(x); }
-      ingresar(s); if (fin) E.ventas = E.ventas.filter(v => !v.fin);
+      if (E.lugar === 'vaca') E.panza = E.panza.add(s); else ingresar(s); if (fin) E.ventas = E.ventas.filter(v => !v.fin);
     }
     E.hype = Math.max(0, E.hype - E.hype * dt / (50 * M.hype) - 0.05 * dt);
     if (secreto()) { E.sos += 0.018 * Math.min(5, Math.sqrt(E.ia.propia)) * dt; if (E.sos >= 100 && (!E.suceso || E.suceso.id !== 'escandalo')) { E.sos = 100; E.suceso = { id: 'escandalo', fin: Infinity }; avisar('suceso', E.suceso); } }
@@ -455,7 +482,7 @@ var MOTOR = (function () {
   }
 
   // ---------- guardar ----------
-  const DEC = ['din', 'gan', 'ganT', 'total'];
+  const DEC = ['din', 'gan', 'ganT', 'total', 'panza'];
   function serializar() { E.guardado = Date.now(); return JSON.stringify(E, (k, v) => v === Infinity ? 'INF' : v); }
   function cargar(txt) {
     const o = JSON.parse(txt), b = nueva();
@@ -473,6 +500,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, avance, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, lugar, postal, postales, abierto, metaPostal, mudar, rematar, enReunion, notaVenta, VIAJE, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, avance, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();

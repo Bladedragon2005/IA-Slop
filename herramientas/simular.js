@@ -4,7 +4,7 @@ const horas = +process.argv[2] || 3, maxPiv = process.argv[4] == null ? 99 : +pr
 const h = s => { s = Math.round(s); return (s / 3600 | 0) + ':' + String((s / 60 | 0) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 const hito = (t, x) => console.log(h(t).padStart(8), x);
 let globos = 0, ultCompra = 0, hueco = 0; m.empezar();
-m.oir((t, d) => { if (t === 'ia' && d.primera) hito(m.E.t, '  IA: ' + m.IA[d.id].n); if (t === 'ambicion') hito(m.E.t, '      ambición ' + m.nomAmb(d)); if (t === 'id') hito(m.E.t, '    I+D ' + d.n); if (t === 'mejora') hito(m.E.t, '    mejora ' + d.n); if (t === 'escandalo') hito(m.E.t, '*** escándalo: ' + d); if (t === 'tapa' || t === 'palabra' || t === 'final') hito(m.E.t, '#### ' + t + ' ' + (d && d.n || d)); if (t === 'globo') globos++; if ((t === 'ia') || t === 'mejora' || t === 'id') { hueco = Math.max(hueco, m.E.t - ultCompra); ultCompra = m.E.t; } });
+m.oir((t, d) => { if (t === 'ia' && d.primera) hito(m.E.t, '  IA: ' + m.IA[d.id].n); if (t === 'ambicion') hito(m.E.t, '      ambición ' + m.nomAmb(d)); if (t === 'id') hito(m.E.t, '    I+D ' + d.n); if (t === 'mejora') hito(m.E.t, '    mejora ' + d.n); if (t === 'escandalo') hito(m.E.t, '*** escándalo: ' + d); if (t === 'tapa' || t === 'palabra' || t === 'final') hito(m.E.t, '#### ' + t + ' ' + (d && d.n || d)); if (t === 'postal') hito(m.E.t, '  ## postal ' + d.l.n + ' ' + d.n); if (t === 'globo') globos++; if ((t === 'ia') || t === 'mejora' || t === 'id') { hueco = Math.max(hueco, m.E.t - ultCompra); ultCompra = m.E.t; } });
 const dt = 0.25; let sig = 0, ultSlop = 0, tSlop = 0;
 while (m.E.t < horas * 3600) {
   const E = m.E, edad = E.t - E.t0;
@@ -13,6 +13,8 @@ while (m.E.t < horas * 3600) {
   if (E.t < sig) continue; sig = E.t + 1;
   E.lineas.forEach((p, k) => { if (p) { if (p.bugs >= 1 && Math.random() < .8) { m.aplastar(k); m.aplastar(k); } if (p.listo && p.bugs < 2) m.publicar(k); } else { const [g, t] = m.combosBuenas(); m.crear(k, g, t, m.ambIdeal()); } });
   E.ambSel = m.ambIdeal();
+  if (E.st.patas && !E.viaje && (!E.lugar || m.postal(E.lugar).n >= 5 || E.t > (globalThis.tMud || 0))) { const l = F.lugares.filter(l => m.abierto(l) && m.postal(l.id).n < 5 && l.id !== E.lugar).sort((a, b) => m.postal(a.id).n - m.postal(b.id).n)[0]; if (l) { m.mudar(l.id); globalThis.tMud = E.t + 600; } else if (E.lugar && m.postal(E.lugar).n >= 5) m.mudar(null); }
+  if (E.lugar === 'grieta' && Math.random() < 0.25) m.rematar(1);
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
