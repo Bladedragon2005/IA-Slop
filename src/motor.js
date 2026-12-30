@@ -10,7 +10,7 @@ var MOTOR = (function () {
 
   function empresa() { // lo que se pierde al pivotar
     return { din: D(0), gan: D(0), fans: 0, hype: 0, sos: 0, verdad: 0, negado: 0, ia: {}, mej: {}, inv: {}, id: 0, amb: 0, ambSel: 0, ambN: [0],
-      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' }, ref: {}, enc: [], proxEnc: 0, bolsa: null, valor: 0 };
+      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' }, ref: {}, enc: [], proxEnc: 0, bolsa: null, valor: 0, cola: [] };
   }
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
@@ -203,6 +203,16 @@ var MOTOR = (function () {
     while (a < E.amb && reqAmb(a + 1).div(c).toNumber() < 25) a++;
     return a;
   }
+  // lo que has pedido hacer en cuanto quede un equipo libre: { enc: número } o { saga: id }
+  const enCola = c => E.cola.findIndex(q => q.enc === c.enc && q.saga === c.saga);
+  function encolar(c) { const i = enCola(c); if (i >= 0) { E.cola.splice(i, 1); return 'fuera'; } E.cola.push(c); const antes = E.cola.length; despachar(); return E.cola.length < antes ? 'ya' : 'cola'; }
+  function paraEncargo(e) { let mejor = null, mv = -1; for (const g of generos()) for (const t of temas()) if (encaja(e, { g: g.id, t: t.id })) { const s = E.combos[g.id + '_' + t.id], x = (s == null ? 50 : s) + az() * 5 - 14 * repes(g.id, t.id); if (x > mv) { mv = x; mejor = [g.id, t.id]; } } return mejor; }
+  function despachar() {
+    while (E.cola.length && E.lineas.some(p => !p)) {
+      const c = E.cola.shift(); if (c.saga) { secuela(c.saga); continue; }
+      const e = E.enc.find(q => q.n === c.enc), b = e && paraEncargo(e); if (b) crear(E.lineas.findIndex(p => !p), b[0], b[1], M.auto.ambicion && E.aut.ambicion ? ambIdeal() : E.ambSel);
+    }
+  }
   function autoCrear(k) {
     let g, t, n = 0;
     if (M.auto.listo && E.aut.listo) [g, t] = combosBuenas(); else do { g = elige(generos()).id; t = elige(temas()).id; } while (repes(g, t) && ++n < 12);
@@ -345,6 +355,7 @@ var MOTOR = (function () {
     E.t += dt;
     if (E.buffs.length) E.buffs = E.buffs.filter(b => b.fin > E.t);
     const c = cps().mul(dt);
+    if (E.cola.length) despachar();
     for (let k = 0; k < E.lineas.length; k++) {
       const p = E.lineas[k];
       if (!p) { if (M.auto.crear && E.aut.crear) autoCrear(k); continue; }
@@ -421,6 +432,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, reformable, reformar, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();
