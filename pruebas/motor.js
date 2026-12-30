@@ -23,6 +23,8 @@ m.E.st.juegos = 30; m.E.media = 100; paso(200); assert(m.E.enc.length && m.E.bol
 m.E.din = new m.E.din.constructor(1e9); assert.equal(m.comprarValor('nft', 99), m.TOPEACC); m.valorDe('nft').p *= 3; assert(m.venderValor('nft').g > 2); m.cargar(m.serializar()); assert.equal(m.E.bolsa.length, F.valores.length);
 // cola: con todos ocupados, el encargo espera y lo coge el primero que se libra
 m.E.lineas.forEach((p, k) => { if (!p) m.crear(k, 'puzle', 'gatos'); }); m.E.proxEnc = 0; paso(2); { const e = m.E.enc[0]; assert.equal(m.encolar({ enc: e.n }), 'cola'); m.E.lineas[0] = null; m.tic(0.25); assert(m.encaja(e, m.E.lineas[0])); assert.equal(m.E.cola.length, 0); }
+// la competencia
+m.E.ano = { fin: m.E.t + 300, n: 3, mejor: 0, nom: '', riv: { g: 'puzle', t: 'gatos', nom: 'x', nota: 0 } }; { const r0 = m.rival(); m.E.lineas[0] = null; m.crear(0, 'puzle', 'gatos'); m.E.lineas[0].listo = 1; m.publicar(0); assert(m.E.ano.riv.ya && m.rival() === r0 - 8); }
 // valores enormes
 m.E.gan = new m.E.din.constructor('1e400'); assert(isFinite(m.slopGanado()));
 console.log('Motor: todo bien');

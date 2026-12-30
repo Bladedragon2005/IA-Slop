@@ -202,6 +202,14 @@ var ESCENA = (function () {
     for (let k = 0; k < 2; k++) { figura(X + w * (0.24 + k * 0.5), Y + 35, [k ? 'm' : 'c', 'k', 'o', 'gorra'], 2, t + k, k ? -1 : 1); } figura(X + w * 0.5, f, ['x', 'k', 'y', 'gorra'], 0, t, 1); caja(X + 16, f - 12, 20, 12, '#94593a'); caja(X + 26, f - 22, 14, 11, '#a96a45'); if (Math.floor(t * 10) % 23 < 4) for (let i = 0; i < 6; i++) R('#ffdf6b', X + w * 0.76 - 12 + az(i + Math.floor(t * 20)) * 12, Y + 22 + az(i + 7 + Math.floor(t * 20)) * 10, 1, 1);
   }
 
+  // la sede de Humo.ai, enfrente: crece cada año y echa humo de verdad
+  function humoAi() {
+    const X = (W + BW >> 1) + 9, w = W - X - 2, y = H - BASE + cam * 0.94 + 2; if (w < 26 || !m.E.ano.riv && !m.E.st.galas && m.E.ano.n < 2) return; const h = Math.min(330, 120 + m.E.ano.n * 14), Y = y - h; if (y - h > H || y < -40) return;
+    const c = css(mez([92, 104, 122], [36, 42, 74], noche)), c2 = css(mez([70, 80, 98], [26, 30, 58], noche)); R('#1b1526', X - 1, Y - 1, w + 2, h + 1); R(c, X, Y, w, h); R(c2, X + w - 7, Y, 7, h); R(cla('#8a96a8', 0.2), X, Y, w, 2);
+    for (let j = 46; j < h - 16; j += 9) for (let i = 3; i < w - 9; i += 8) R(az(i * 7 + j + Math.floor(t / 11 + i)) < 0.25 + noche * 0.4 ? '#ffd98a' : '#3b4a63', X + i, Y + j, 5, 5);
+    R('#1b1526', X + 3, y - 14, 10, 14); R('#a5e8ff', X + 4, y - 13, 8, 13); caja(X + (w >> 1) - 6, Y + 4, 11, 36, '#241a35'); 'HUMO'.split('').forEach((l, i) => txt(l, X + (w >> 1) - 2, Y + 8 + i * 8, m.E.ano.riv && m.E.ano.riv.ya ? '#7a6a8a' : Math.sin(t * 11 + i) > -0.97 ? '#8ff0ff' : '#3d6f86'));
+    R('#4d5866', X + 6, Y - 12, 8, 12); R('#a9b4bd', X + 5, Y - 13, 10, 2); for (let i = 0; i < 9; i++) { const q = (t * 9 + i * 8) % 72; x.globalAlpha = 0.55 * (1 - q / 72); disco(X + 10 + Math.sin(q * 0.09 + i) * 5, Y - 16 - q, 2 + q * 0.09 | 0, '#d9d3e4'); } x.globalAlpha = 1;
+  }
   // ---------- la torre ----------
   function planta(i, X, Y) { // Y = parte de arriba, incluido el forjado
     const a = F.ias[i], h = altoP(i) - LOSA, n = m.E.ia[a.id] || 0, g = golpe[a.id] || 0, RX = X + ASC, RW = BW - ASC; if (g > 0) Y -= Math.round(Math.sin(g * 16) * g * 4);
@@ -226,7 +234,7 @@ var ESCENA = (function () {
   let ascY = 0, ascD = 0, ascE = 0;
   function ascensor(X, sue, dt) { const N = Math.max(1, plantasLlenas() + 1); if (ascE > 0) ascE -= dt; else { const y1 = baseP(ascD), d = y1 - ascY; if (Math.abs(d) < 2) { ascY = y1; ascE = 1.5 + Math.random() * 2; ascD = Math.floor(Math.random() * N); } else ascY += Math.sign(d) * Math.min(Math.abs(d), dt * 85); } const y = sue - ascY; if (y > 0 && y - 40 < H) { const te = sue - baseP(plantas()); if (y - 37 > te) R('#0f0a18', X + 8, te, 1, y - 37 - te); caja(X + 1, y - 37, ASC - 4, 36, '#8a7a9c'); R('#ffe9b0', X + 3, y - 34, ASC - 8, 30); figura(X + 8, y - 3, alguien(Math.floor(ascD * 7 + 3)), 0, t, 1); } }
   function torre(dt) {
-    const X = (W - BW) >> 1, N = plantas(), sue = H - BASE + cam; calle(sue);
+    const X = (W - BW) >> 1, N = plantas(), sue = H - BASE + cam; humoAi(); calle(sue);
     for (let i = 0; i < N; i++) { const y = sue - baseP(i) - altoP(i); if (y < H + 5 && y + altoP(i) > -8) planta(i, X, y); } ascensor(X, sue, dt); delante(sue); azotea(X, sue - baseP(N));
   }
   function azotea(X, y) {

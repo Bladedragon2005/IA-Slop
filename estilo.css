@@ -97,3 +97,4 @@ main{display:flex;flex-direction:column}#centro{order:0;height:34vh;flex:none}#i
 .encargo,.valor{background:var(--p);border:3px solid var(--b);box-shadow:inset 3px 3px 0 var(--p2);padding:9px 11px;flex:none}.encargo.marcha{border-color:var(--menta)}.encargo .fila{gap:5px}.pide{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.pide span{display:flex;align-items:center;gap:5px;background:var(--f);border:2px solid var(--b);padding:2px 8px 2px 4px}
 .valor svg{display:block;width:100%;height:46px;background:var(--b);margin:5px 0 3px}.valor polyline{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;shape-rendering:crispEdges}.valor .s{stroke:var(--menta)}.valor .b{stroke:var(--rojo)}.valor line{stroke:var(--p3);stroke-dasharray:4 4;vector-effect:non-scaling-stroke}.valor .fila{gap:5px}
 .port .portada{border:0}
+sup{font-size:.5em;line-height:0;vertical-align:.7em}

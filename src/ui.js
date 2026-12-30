@@ -21,7 +21,7 @@ var UI = (function () {
 
   // ---------- morph ----------
   function morph(el, html) {
-    if (el._h === html) return; el._h = html; const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
+    if (el._h === html) return; el._h = html; html = html.replace(/™(?=[^<>]*<)/g, '<sup>TM</sup>'); const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
   }
   function sinc(a, b) {
     const A = a.childNodes, B = b.childNodes; while (A.length > B.length) a.removeChild(a.lastChild);
@@ -89,7 +89,7 @@ var UI = (function () {
     const ob = m.objetivo(); if (ob) { const ok = m.logro(ob[1]); h += `<button class="caja objetivo ${ok ? 'ok' : ''}" data-k="obj" data-a="objetivo" ${ok ? '' : 'disabled'}>${S.img('diana', 32)}<span><small>${ok ? '¡Conseguido! Pulsa para cobrar' : 'Objetivo'}</small><b>${ob[0]}</b><small class="prem">Premio: ${premioT(ob[2])}</small></span></button>`; }
     E.lineas.forEach((p, k) => { if (p) h += proyecto(p, k); else if (k === libre && !auto) h += mesa(k); else h += `<div class="caja vacio" data-k="v${k}">Equipo ${k + 1}: libre</div>`; });
     if (E.moda && E.juegos) h += `<div class="caja modas" data-k="moda" data-tip="Los juegos de moda venden más. Si coinciden género y temática, se multiplican.">${S.img('estrella', 26)}<div><small>De moda durante ${dur(E.moda.fin - E.t)}</small><div class="fila">${S.img(E.moda.g, 26)}<b>${m.GEN[E.moda.g].n}</b> ${S.img(E.moda.t, 26)}<b>${m.TEM[E.moda.t].n}</b></div>${m.M.moda > 1 ? `<small>Después: ${m.GEN[E.moda.sig.g].n} y ${m.TEM[E.moda.sig.t].n}</small>` : ''}</div></div>`;
-    if (E.st.juegos > 4 && E.ano.fin) { const rv = m.rival(), g = E.ano.mejor; h += `<div class="caja modas" data-k="gala" data-tip="Al acabar el año, tu mejor juego compite con el de la competencia. Cada trofeo da un 3 % más de ventas para siempre. Tienes ${E.trofeos}.">${S.img('trofeo', 26)}<div><small>Gala del año ${E.ano.n} en ${dur((E.ano.fin - E.t) / m.M.tiempo)}</small><div class="fila"><span>Tu mejor nota: <b class="nota ${g > rv ? 'genial' : 'flojo'}">${g || '–'}</b></span><span>Rival: <b>${rv}</b></span></div></div></div>`; }
+    if (E.st.juegos > 4 && E.ano.fin) { const rv = m.rival(), g = E.ano.mejor; h += `<div class="caja modas" data-k="gala" data-tip="Al acabar el año, tu mejor juego compite con el de la competencia. Cada trofeo da un 3 % más de ventas para siempre. Tienes ${E.trofeos}.">${S.img('trofeo', 26)}<div><small>Gala del año ${E.ano.n} en ${dur((E.ano.fin - E.t) / m.M.tiempo)}</small><div class="fila"><span>Tu mejor nota: <b class="nota ${g > rv ? 'genial' : 'flojo'}">${g || '–'}</b></span><span>Rival: <b>${rv}</b></span></div>${E.ano.riv ? `<small>${E.ano.riv.ya ? 'Le has pisado el estreno a Humo.ai: −8 a su nota.' : `Humo.ai prepara ${m.GEN[E.ano.riv.g].n} de ${m.TEM[E.ano.riv.t].n}. Saca tú uno con más de ${E.ano.riv.nota} y se lo pisas.`}</small>` : ''}</div></div>`; }
     if (E.ventas.length) h += `<div class="caja ventas" data-k="ventas"><h3>En las tiendas</h3>${E.ventas.slice(0, 7).map(v => `<div class="venta" data-k="${v.n}"><span>${esct(v.nom)}</span><small class="nota ${colNota(v.nota)}">${v.nota}</small>${barra(v.resto.div(v.tot).toNumber(), 'din')}</div>`).join('')}</div>`;
     return h;
   }
@@ -274,7 +274,7 @@ var UI = (function () {
       case 'logro': SONIDO.fx('logro'); brindis('Logro: ' + d[0], 'trofeo', 'largo'); break; case 'suceso': SONIDO.fx(d.id === 'escandalo' ? 'mal' : 'aviso'); break;
       case 'persona': SONIDO.fx('logro'); brindis(d.n + ' se une al estudio', S.persona(d), 'largo'); break; case 'nivel': if (d.n % 5) break; brindis(m.GENTE[d.id].n + ' sube a nivel ' + d.n, S.persona(m.GENTE[d.id])); SONIDO.fx('mejora'); break;
       case 'palabra': SONIDO.fx('logro'); brindis(d.n + ' superada: ' + d.p.toLowerCase(), d.ic, 'largo'); break; case 'gala': SONIDO.fx(d.gana ? 'logro' : 'mal'); brindis(d.gana ? 'Gala del año ' + d.ano + ': gana «' + d.nom + '» con un ' + d.nota + '. +3 % de ventas' : 'Gala del año ' + d.ano + ': gana la competencia con un ' + d.rival + '. Tú, ' + (d.nota || 'nada'), 'trofeo', 'largo'); break;
-      case 'final': creditos(); break; case 'reforma': SONIDO.fx('salto'); ESCENA.irA(d.id); ESCENA.golpe(d.id); ESCENA.soltar(d.id, 30); brindis('Reforma hecha: ' + d.r[0], S.ia(d.id)); break;
+      case 'final': creditos(); break; case 'rival': brindis('Humo.ai anuncia «' + d.nom + '»', 'ojo'); break; case 'pisado': SONIDO.fx('logro'); ESCENA.soltar(null, 24); brindis('¡Estreno pisado! Humo.ai retrasa «' + d.nom + '». +30 de hype', 'hype', 'largo'); break; case 'reforma': SONIDO.fx('salto'); ESCENA.irA(d.id); ESCENA.golpe(d.id); ESCENA.soltar(d.id, 30); brindis('Reforma hecha: ' + d.r[0], S.ia(d.id)); break;
       case 'encargo': SONIDO.fx('logro'); brindis(F.clientes[d.e.c][0] + ' paga: ' + (d.p.k === 'dinero' ? '+' + eur(d.p.c) : d.p.k === 'hype' ? '+' + d.p.c + ' de hype' : '+' + num(d.p.c) + ' I+D'), 'carta', 'largo'); break; case 'bolsa': if (d.n) SONIDO.fx('compra'); break;
       case 'globo': ESCENA.lanzarGlobo(); break; case 'campana': SONIDO.fx('salto'); break; case 'moda': if (m.E.juegos) brindis('Nueva moda: ' + m.GEN[d.g].n + ' y ' + m.TEM[d.t].n, 'estrella'); break;
     }

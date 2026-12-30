@@ -15,7 +15,7 @@ var MOTOR = (function () {
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
       aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, encN: 0, media: 0, mediaId: 0, ganT: D(0), mejor: null,
-      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, ayudas: 0, tapas: 0, final: 0 }, guardado: Date.now() });
+      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, ayudas: 0, pisados: 0, tapas: 0, final: 0 }, guardado: Date.now() });
   }
 
   // ---------- multiplicadores ----------
@@ -185,7 +185,7 @@ var MOTOR = (function () {
     E.ventas.unshift(j); E.hist.unshift({ nom: j.nom, g: j.g, t: j.t, a: j.a, nota, tot: R, sem: j.sem, n: j.n }); if (E.hist.length > 60) E.hist.pop();
     if (nota >= 40) { E.ambN[p.a] = (E.ambN[p.a] || 0) + 1; if (p.a === E.amb && E.ambN[p.a] >= 5) { E.amb++; E.ambN[E.amb] = 0; avisar('ambicion', E.amb); } }
     E.lineas[k] = null;
-    entregar(j); avisar('publicar', j); if (nuevo) avisar('combo', j);
+    pisar(j); entregar(j); avisar('publicar', j); if (nuevo) avisar('combo', j);
     return j;
   }
   function combosBuenas() { // la mejor opción que un estudio "listo" conoce
@@ -193,7 +193,7 @@ var MOTOR = (function () {
     for (const g of generos()) for (const t of temas()) {
       const c = g.id + '_' + t.id, sabe = E.combos[c];
       let v = (sabe != null ? sabe : 48) - 14 * repes(g.id, t.id) - 14 * E.lineas.filter(p => p && p.g === g.id && p.t === t.id).length;
-      v += (enModa(g.id, t.id) - 1) * 25 + (E.enc.some(e => encaja(e, { g: g.id, t: t.id })) ? 12 : 0) + az() * 6;
+      v += (enModa(g.id, t.id) - 1) * 25 + (E.enc.some(e => encaja(e, { g: g.id, t: t.id })) ? 12 : 0) + (E.ano.riv && !E.ano.riv.ya && E.ano.riv.g === g.id && E.ano.riv.t === t.id ? 12 : 0) + az() * 6;
       if (v > mv) { mv = v; mejor = [g.id, t.id]; }
     }
     return mejor;
@@ -297,7 +297,10 @@ var MOTOR = (function () {
   // ---------- palabras de moda y gala ----------
   const metaPal = id => D(PAL[id].meta).mul(Decimal.pow(1e4, nivelPal(id)));
   const ANO = 480;
-  const rival = () => Math.min(97, 52 + E.ano.n * 4 + Math.min(12, E.st.pivotes * 2));
+  const rival = () => Math.min(97, 52 + E.ano.n * 4 + Math.min(12, E.st.pivotes * 2)) - (E.ano.pisado || 0);
+  // la competencia anuncia un juego cada año: si sacas antes el mismo y con mejor nota, llega desinflada a la gala
+  function anunciar() { const g = elige(generos()).id, t = elige(temas()).id; E.ano.riv = { g, t, nom: titular(g, t), nota: Math.min(92, Math.round(46 + M.nota * 0.8 + az() * 10)) }; avisar('rival', E.ano.riv); }
+  function pisar(j) { const v = E.ano.riv; if (!v || v.ya || v.g !== j.g || v.t !== j.t || j.nota <= v.nota) return; v.ya = 1; E.ano.pisado = 8; E.st.pisados++; E.hype = Math.min(100, E.hype + 30); avisar('pisado', v); }
   function gala() {
     const r = rival(), g = E.ano.mejor > r, d = { gana: g, nota: E.ano.mejor, nom: E.ano.nom, rival: r, ano: E.ano.n };
     if (g) { E.trofeos++; E.st.galas++; E.hype = Math.min(100, E.hype + 40); } E.ano = { fin: E.t + ANO, n: E.ano.n + 1, mejor: 0, nom: '' }; recalcular(); avisar('gala', d);
@@ -395,7 +398,7 @@ var MOTOR = (function () {
       if (hayBolsa()) { if (!E.bolsa) abrirBolsa(); if (++pasoB % 4 === 0) moverBolsa(); }
       if (E.aut.asignar) asignarSolo();
       if (E.palabra && nivelPal(E.palabra) < F.NIVELMAX && E.gan.gte(metaPal(E.palabra))) { E.pal[E.palabra] = nivelPal(E.palabra) + 1; recalcular(); avisar('palabra', PAL[E.palabra]); }
-      if (!E.ano.fin) E.ano.fin = E.t + ANO; else if (E.t > E.ano.fin && E.juegos > 4) gala();
+      if (!E.ano.fin) E.ano.fin = E.t + ANO; else if (E.t > E.ano.fin && E.juegos > 4) gala(); if (!E.ano.riv && E.st.juegos >= 15 && E.ano.fin - E.t < ANO - 20) anunciar();
       if (M.auto.pivotar && E.aut.pivotar && slopGanado() >= Math.max(10, E.slopT) && E.t - E.t0 > 60) pivotar(null);
       if (M.auto.comprar && E.aut.comprar) autoComprar();
       if (M.auto.marketing && E.aut.marketing) for (const c of F.campanas) if (!secreto() || E.sos + c.sos < 90) campana(c.id);
