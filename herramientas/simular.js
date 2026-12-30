@@ -15,6 +15,7 @@ while (m.E.t < horas * 3600) {
   E.ambSel = m.ambIdeal();
   if (E.st.patas && !E.viaje && (!E.lugar || m.postal(E.lugar).n >= 5 || E.t > (globalThis.tMud || 0))) { const l = F.lugares.filter(l => m.abierto(l) && m.postal(l.id).n < 5 && l.id !== E.lugar).sort((a, b) => m.postal(a.id).n - m.postal(b.id).n)[0]; if (l) { m.mudar(l.id); globalThis.tMud = E.t + 600; } else if (E.lugar && m.postal(E.lugar).n >= 5) m.mudar(null); }
   if (E.lugar === 'grieta' && Math.random() < 0.25) m.rematar(1);
+  if (E.den && (E.t | 0) % 4 === 0) for (let i = 0; i < F.dentro.length; i++) if (E.den.niv[i].ab) { m.tocarD(i); for (const j of [2, 1, 0]) while (m.comprarD(i, j)); const r = i + 1 < F.dentro.length && E.den.niv[i + 1].ab ? 0 : m.bajarD(i); if (r) hito(E.t, '  >> dentro ' + r + ' ' + i + ' x' + m.multD().toFixed(1)); }
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);

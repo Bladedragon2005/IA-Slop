@@ -35,6 +35,9 @@ for (const v of F.logros.map(l => l[2]).concat(F.objetivos.map(o => o[1]))) { co
   m.E.postal.vaca = { n: 0, p: 5 }; const v0 = m.M.venta; m.E.proxMuu = 0; m.tic(0.25); assert.equal(m.postales(), 1); assert(m.M.venta > v0);
   m.E.lugar = 'reves'; assert.equal(m.notaVenta(1), 100); m.E.lugar = 'excel'; assert.equal(m.notaVenta(97), 80); m.E.lugar = 'grieta'; m.recalcular(); assert(m.rematar(1).c.gt(0) && m.rematar(0).mal); m.E.lugar = 'lunes'; m.E.reu = 38; m.recalcular(); paso(1); assert(m.enReunion());
   m.E.gan = new D(1e15); m.pivotar(); assert.equal(m.postales(), 1); assert.equal(m.E.lugar, 'lunes'); m.E.lugar = null; m.recalcular(); }
+// dentro de tus juegos: niveles encadenados, puerta, vuelta entera y guardado
+{ m.empezar(); const D = m.E.din.constructor; m.E.st.juegos = 60; m.E.st.notaMax = 85; m.tic(0.25); assert(m.E.den); const c0 = m.multD(); for (let i = 0; i < 12; i++) m.tocarD(0); assert(m.comprarD(0, 0)); m.tic(1); assert(m.multD() > c0); assert.equal(m.tocarD(1), null);
+  for (let i = 0; i < F.dentro.length; i++) { assert(!m.bajarD(i)); m.E.den.niv[i].r = new D(1e9); assert.equal(m.bajarD(i), i < 4 ? 'baja' : 'vuelta'); if (i === 0) { m.cargar(m.serializar()); m.E.den.niv[1].n[0] = 5; assert(m.empujeD(1) >= 1); m.tic(1); assert(m.empujeD(1) > 1); } } assert.equal(m.E.den.mu, 1); assert(!m.E.den.niv[1].ab); assert(m.multD() >= 1.6); m.E.gan = new D(1e15); m.pivotar(); assert.equal(m.E.den.mu, 1); }
 // vitrina y jam
 assert.equal(new Set(F.vitrina.map(v => v.id)).size, 16); m.E.vitT = 0; m.E.st.juegos = 50; { const n = Object.values(m.E.vit).reduce((a, b) => a + b, 0); assert(m.hallar(1)); assert.equal(m.hallar(1), null); assert.equal(Object.values(m.E.vit).reduce((a, b) => a + b, 0), n + 1); m.E.proxJam = 0; assert(m.hayJam()); assert(m.terminarJam(9).id > 0); assert(!m.hayJam()); }
 // la ronda de té se repite y cada vez cuesta más

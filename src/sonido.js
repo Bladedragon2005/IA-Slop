@@ -48,6 +48,8 @@ var SONIDO = (function () {
       case 'logro': N('triangle', [72, 76, 79, 84, 79, 84], 0.2, 0.2, 0.08); break;
       case 'aviso': N('square', [76, 71], 0.12, 0.07, 0.1); break;
       case 'mal': N('sawtooth', [50, 47, 43], 0.28, 0.1, 0.16); break;
+      case 'baja': N('square', [84, 79, 72, 67, 60, 55], 0.14, 0.08, 0.06); break;
+      case 'sube': N('square', [55, 60, 67, 72, 79, 84], 0.12, 0.08, 0.05); break;
       case 'muu': nota(gE, 'sawtooth', 43, t, 1.5, 0.22, 36); nota(gE, 'triangle', 31, t, 1.5, 0.35, 26); break;
       case 'no': nota(gE, 'square', 45, t, 0.09, 0.07); break;
       case 'pivotar': for (let i = 0; i < 14; i++) nota(gE, 'square', 84 - i * 3, t + i * 0.05, 0.12, 0.07); N('triangle', [36, 48, 60, 72], 0.8, 0.25, 0.7 / 4); break;

@@ -1,7 +1,7 @@
 # Ideas en marcha
 
 - [x] 1. La torre con patas: mudanzas a sitios absurdos, cada uno con su regla (y la Grieta, parodia de los MOBA)
-- [ ] 2. Entrar en tus juegos: estudios dentro de estudios, cada nivel con peores gráficos (Game Boy, letras, un píxel)
+- [x] 2. Entrar en tus juegos: estudios dentro de estudios, cada nivel con peores gráficos (Game Boy, letras, un píxel)
 - [ ] 3. La paloma directora: decide por ti; a veces acierta y nadie sabe por qué
 - [ ] 4. Préstamos del futuro: tu yo de dentro de una hora te manda dinero y luego lo reclama
 - [ ] 5. Vender conceptos: el color azul, la gravedad, la letra E, los martes. Desaparecen hasta recomprarlos
