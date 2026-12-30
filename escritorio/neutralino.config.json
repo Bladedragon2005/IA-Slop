@@ -1,0 +1,24 @@
+{
+  "applicationId": "juego.iaslop",
+  "applicationName": "IA-SLOP",
+  "version": "0.1.0",
+  "defaultMode": "window",
+  "tryFallbackModes": true,
+  "port": 47853,
+  "documentRoot": "/www/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "dataLocation": "system",
+  "storageLocation": "system",
+  "singlePageServe": false,
+  "logging": { "enabled": false },
+  "nativeAllowList": ["app.exit", "window.isFullScreen", "window.setFullScreen", "window.exitFullScreen", "storage.getData", "storage.setData"],
+  "applicationIcon": "www/icono.png",
+  "modes": {
+    "window": { "title": "IA-SLOP", "width": 1440, "height": 860, "minWidth": 900, "minHeight": 600, "center": true, "maximize": true, "icon": "/www/icono.png", "enableInspector": false, "exitProcessOnClose": false },
+    "chrome": { "width": 1440, "height": 860 }
+  },
+  "cli": { "binaryName": "IA-SLOP", "resourcesPath": "/www/", "binaryVersion": "6.11.0", "clientVersion": "6.11.0" }
+}
