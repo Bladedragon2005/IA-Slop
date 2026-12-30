@@ -250,6 +250,7 @@ var ESCENA = (function () {
   function azotea(X, y) {
     if (y < -140 || y > H + 10) return; R('#2e2138', X - 11, y - 5, BW + 22, 6); R('#a27c90', X - 11, y - 5, BW + 22, 2); R('#6d4d63', X - 11, y - 3, BW + 22, 2); y -= 5;
     for (let i = 0; i < BW; i += 14) { R('#5b4058', X + i, y - 9, 1, 9); } R('#7a566c', X - 6, y - 10, BW + 12, 1);
+    cuaja(X - 11, y, BW + 22, 1);
     // cartel de neón
     const e = 4, w = anc('IA-SLOP') * e; R('#3b2a48', X + 28, y - 14, 3, 14); R('#3b2a48', X + 12 + w, y - 14, 3, 14); caja(X + 14, y - 48, w + 20, 35, '#241a35'); neon('IA-SLOP', X + 24, y - 41, '#ff5f9e', e); for (let i = 0; i < (w + 14) / 6; i++) R((i + Math.floor(t * 5)) % 3 ? '#7a4a3a' : '#ffdf6b', X + 18 + i * 6, y - 16, 2, 2);
     // depósito, antena y palomas
@@ -263,7 +264,7 @@ var ESCENA = (function () {
     if (y > H + 5) return; R('#5b4a66', 0, y, W, BASE + 220); R('#8f7d98', 0, y, W, 1); R('#76647f', 0, y + 1, W, 9); for (let i = -((0) % 20); i < W; i += 20) R('#665570', i, y + 1, 1, 9); R('#3a2d46', 0, y + 10, W, 2); R('#443650', 0, y + 12, W, 200); for (let i = 0; i < 70; i++) R('#4d3e5a', az(i) * W, y + 13 + az(i + 80) * 26, 3, 1); for (let i = 0; i < W; i += 26) R('#ffdf6b', i, y + 25, 13, 2); if (noche > 0.05) { x.globalAlpha = noche * 0.45; R('#14122e', 0, y, W, BASE + 220); x.globalAlpha = 1; }
   }
   function delante(y) {
-    if (y > H + 40) return; slopSuelo(y); const X = (W - BW) >> 1;
+    if (y > H + 40) return; { const q = (W - BW) >> 1; cuaja(0, y + 1, q - 7, 3); cuaja(q + BW + 7, y + 1, q - 6, 5); } slopSuelo(y); const X = (W - BW) >> 1;
     for (const a of [X - 16, X + BW + 14]) if (a > 0 && a < W) { R('#2b2140', a, y - 46, 3, 48); R('#2b2140', a - 5, y - 48, 13, 3); R('#ffe9b0', a - 4, y - 45, 4, 2); if (noche > 0.1) halo(a, y - 40, 40, '#ffdf9a', 0.5 * noche); }
     for (let i = 0; i < 4; i++) paseo(400 + i * 9, -30, W + 60, y + 8 - (i & 1) * 2, 14 + i * 5);
     const COL = ['#f2545b', '#22a39f', '#ffdf6b', '#e8edf0', '#8656d1']; for (let i = 0; i < 5; i++) { const v = 26 + i * 9, d = i & 1 ? 1 : -1, L = W + 120, cx = d > 0 ? (t * v + i * 131) % L - 60 : W + 60 - (t * v + i * 131) % L, Y = y + (d > 0 ? 37 : 23), bus = i === 4, w = bus ? 46 : 30, c = COL[i], b = Math.floor(t * 8 + i) & 1; sombra(cx + w / 2, Y + 1, w / 2 + 2); const z = (k, a, yy, ww, hh) => R(k, d > 0 ? cx + a : cx + w - a - ww, Y + yy, ww, hh);
@@ -284,7 +285,18 @@ var ESCENA = (function () {
   }
   function soltar(id, n) { if (quieto) return; const i = F.ias.findIndex(a => a.id === id), y = i < 0 ? H * 0.6 : H - BASE + cam - baseP(i) - altoP(i) / 2; for (let k = 0; k < (n || 8) && partic.length < 120; k++) partic.push({ x: W / 2 + (Math.random() - 0.5) * BW * 0.8, y, vx: (Math.random() - 0.5) * 90, vy: -60 - Math.random() * 90, t: 1.2, c: ['#ffdf6b', '#ff9cc7', '#a5e8ff', '#7fe0a0'][k & 3], s: 2 + (k % 2) }); }
   function dibPart(dt) { for (const p of partic) { p.t -= dt; p.vy += 220 * dt; p.x += p.vx * dt; p.y += p.vy * dt; R(p.c, p.x, p.y, p.s, p.s); } partic = partic.filter(p => p.t > 0); }
-  let lluvia = 0; function llueve(dt) { const obj = az(Math.floor(t / 95) + 7) > 0.72 && !quieto ? 1 : 0; lluvia += (obj - lluvia) * Math.min(1, dt * 0.4); if (lluvia < 0.05) return; const X = (W - BW) >> 1; x.globalAlpha = lluvia * 0.55; for (let i = 0; i < 130; i++) { const a = (az(i) * (W + 60) - t * 40 * (1 + (i & 1) * 0.4)) % (W + 60), px = (a + W + 60) % (W + 60) - 10, py = (az(i + 200) * (H + 40) + t * 330) % (H + 40) - 20, alt = cam + H - py - BASE; if (alt > 760 || (px > X - 8 && px < X + BW + 8 && alt < baseP(plantas()))) continue; R('#bfe6ff', px, py, 1, 6); } x.globalAlpha = 1; }
+  // estaciones: el año de la gala dura cuatro; en otoño caen hojas, en invierno nieva y cuaja, en primavera vuelan pétalos
+  let nieve = 0; const estacion = () => { if (forzada != null) return forzada; const f = m.E.ano.fin ? 1 - (m.E.ano.fin - m.E.t) / m.ANO : 0.4; return Math.max(0, Math.min(3, Math.floor(f * 4))); }; let forzada = null; // 0 primavera, 1 verano, 2 otoño, 3 invierno
+  function tiempo(dt) {
+    const e = estacion(), X0 = (W - BW) >> 1, techo = baseP(plantas()); nieve += ((e === 3 ? 1 : 0) - nieve) * Math.min(1, dt * 0.12); if (quieto) return; const N = e === 3 ? 110 : e === 2 ? 26 : e === 0 ? 20 : 0;
+    for (let i = 0; i < N; i++) { const v = e === 3 ? 22 + az(i) * 18 : 16 + az(i) * 14, px = ((az(i + 40) * (W + 40) + Math.sin(t * 1.2 + i) * 14 + t * (e === 3 ? 6 : 14)) % (W + 40)) - 20, py = (az(i + 500) * (H + 30) + t * v + cam) % (H + 30) - 15, alt = cam + H - py - BASE; if (alt > 800 || alt < 0 || (px > X0 - 8 && px < X0 + BW + 8 && alt < techo)) continue;
+      if (e === 3) R('#ffffff', px, py, 1 + (i % 3 === 0), 1 + (i % 3 === 0)); else { const g = Math.sin(t * 5 + i) > 0; R(e === 2 ? ['#d8743a', '#e0a03a', '#a8483a'][i % 3] : ['#ffc4de', '#ff9cc7'][i & 1], px, py, g ? 3 : 2, g ? 1 : 2); } }
+  }
+  function cuaja(X, y, w, s) { if (nieve < 0.08) return; const g = nieve * 4; for (let i = 0; i < w; i++) { const h = Math.max(0, Math.round(g * (0.6 + 0.4 * Math.sin(i * 0.09 + s) + 0.15 * Math.sin(i * 0.31)))); if (h) { R('#ffffff', X + i, y - h, 1, h); R('#cfdcf2', X + i, y - 1, 1, 1); } } }
+  // cada juego publicado sale volando en un dron con su portada
+  let drones = []; function lanzarJuego(j) { if (quieto || document.hidden || drones.length > 2) return; const izq = Math.random() < 0.5; drones.push({ j, t: 0, izq, y: Math.max(40, Math.min(H * 0.55, H - BASE + cam - baseP(plantas()) - 26)) }); }
+  function dibDrones(dt) { for (const d of drones) { d.t += dt; const s = d.izq ? -1 : 1, X = W / 2 + s * (BW * 0.2 + Math.pow(d.t, 1.8) * 13) | 0, Y = d.y - d.t * 9 + Math.sin(d.t * 5) * 3 | 0, k = Math.floor(t * 20) & 1; R('#1b1526', X - 15, Y - 3, 31, 3); R('#a9b4bd', X - 14, Y - 3, 29, 1); caja(X - 6, Y - 6, 13, 7, '#4d5866'); R(k ? '#ff5a5f' : '#56e07a', X - 1, Y - 4, 3, 2); for (const q of [-15, 15]) { R('#1b1526', X + q, Y - 7, 1, 4); R('rgba(230,240,255,.75)', X + q - (k ? 8 : 4), Y - 8, k ? 17 : 9, 1); } R('#1b1526', X - 9, Y, 1, 5); R('#1b1526', X + 9, Y, 1, 5); R('#1b1526', X - 15, Y + 4, 31, 31); x.drawImage(PORTADA.lienzo(d.j), 0, 0, 88, 88, X - 14, Y + 5, 29, 29); if (d.j.nota >= 80) for (let i = 0; i < 6; i++) R(['#ffdf6b', '#fff', '#ff9cc7'][i % 3], X - s * (12 + i * 5) + Math.sin(d.t * 9 + i * 2) * 5, Y + 12 + Math.sin(i * 5 + d.t * 6) * 12, 2, 2); } drones = drones.filter(d => d.t < 6); }
+  let lluvia = 0; function llueve(dt) { const obj = estacion() !== 3 && az(Math.floor(t / 95) + 7) > 0.72 && !quieto ? 1 : 0; lluvia += (obj - lluvia) * Math.min(1, dt * 0.4); if (lluvia < 0.05) return; const X = (W - BW) >> 1; x.globalAlpha = lluvia * 0.55; for (let i = 0; i < 130; i++) { const a = (az(i) * (W + 60) - t * 40 * (1 + (i & 1) * 0.4)) % (W + 60), px = (a + W + 60) % (W + 60) - 10, py = (az(i + 200) * (H + 40) + t * 330) % (H + 40) - 20, alt = cam + H - py - BASE; if (alt > 760 || (px > X - 8 && px < X + BW + 8 && alt < baseP(plantas()))) continue; R('#bfe6ff', px, py, 1, 6); } x.globalAlpha = 1; }
 
   // ---------- la ola de slop que se lleva la empresa (o el fogonazo al abrir la tapa) ----------
   let olaS = null;
@@ -304,18 +316,19 @@ var ESCENA = (function () {
   function dibujar(dt) {
     t += quieto ? dt * 0.15 : dt; hora = (0.47 + t / DURDIA) % 1; for (const k in golpe) golpe[k] = Math.max(0, golpe[k] - dt * 1.6);
     if (sig != null) { cam += (sig - cam) * Math.min(1, dt * 5); if (Math.abs(sig - cam) < 0.5) { cam = sig; sig = null; } }
-    cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } fondo(); nubes(true); torre(dt); llueve(dt); dibGlobo(dt); dibPart(dt); dibOla(dt); if (!olaS || olaS.f || olaS.t < 0.9) cam = c;
+    cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } fondo(); nubes(true); torre(dt); llueve(dt); tiempo(dt); dibDrones(dt); dibGlobo(dt); dibPart(dt); dibOla(dt); if (!olaS || olaS.f || olaS.t < 0.9) cam = c;
   }
   function plantaEn(X, Y) { const Xt = (W - BW) >> 1; if (X < Xt - 7 || X > Xt + BW + 7) return -1; const h = H - BASE + cam - Y; if (h < 0) return -1; for (let i = 0; i < plantas(); i++) if (h < baseP(i) + altoP(i)) return i; return -1; }
   function mover(e) {
     const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / esc, Y = (e.clientY - r.top) / esc; raton = { X, Y, i: plantaEn(X, Y) };
     if (raton.i === 0 && m.E.ia.propia) { const p = pos500(((W - BW) >> 1) + ASC, H - BASE + cam - H0 + LOSA, BW - ASC), a = Math.floor((X - p.X) / p.cw), b = Math.floor((Y - p.Y - 1) / 8); if (a >= 0 && a < 25 && b >= 0 && b < 20) raton.p500 = b * 25 + a; if (mano) { const q = p.X + (mano.i % 25 + 0.5) * p.cw, z = p.Y + Math.floor(mano.i / 25) * 8; raton.mano = Math.abs(X - q) < 12 && Y > z - 20 && Y < z + 14; } }
+    { const y0 = H - BASE + cam + 60, n = F.vitrina.length / 2, cw = Math.floor((BW - 20) / n), a = Math.floor((X - ((W - BW) >> 1) - 10) / cw), b = Y > y0 + 20 && Y < y0 + 50 ? 0 : Y > y0 + 54 && Y < y0 + 88 ? 1 : -1; if (b >= 0 && a >= 0 && a < n) raton.vit = F.vitrina[b * n + a]; }
     raton.globo = !!globoS && X > globoS.x - 10 && X < globoS.x + 40 && Y > globoS.y - 18 && Y < globoS.y + 52; return raton;
   }
   return {
     iniciar(c) { cv = c; x = cv.getContext('2d'); medir(); new ResizeObserver(medir).observe(cv.parentElement); },
     dibujar, mover, salir() { raton = null; }, desplazar(d) { sig = null; cam = limite(cam + d); },
     irA(id) { const i = F.ias.findIndex(a => a.id === id); if (i >= 0) sig = limite(baseP(i) - (H - BASE - altoP(i)) / 2); },
-    sotano() { sig = -SOT; }, golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, ola(luz, f) { if (olaS) return; olaS = { t: quieto ? 0.9 : 0, luz, f }; if (document.hidden) { olaS = null; f(); } }, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
+    sotano() { sig = -SOT; }, lanzarJuego, set estacion(v) { forzada = v; nieve = v === 3 ? 1 : 0; }, golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, ola(luz, f) { if (olaS) return; olaS = { t: quieto ? 0.9 : 0, luz, f }; if (document.hidden) { olaS = null; f(); } }, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
   };
 })();
