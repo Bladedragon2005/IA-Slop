@@ -30,7 +30,7 @@ var MOTOR = (function () {
       else if (['nota', 'qa', 'linea', 'clicpct', 'generos', 'temas', 'inicio', 'noche', 'memoria', 'quinientos', 'crec', 'maestros', 'doblereto', 'final', 'despierta'].includes(k)) M[k] += a;
       else M[k] *= a;
     };
-    for (const n of F.chispas) if (E.ch[n.id]) ap(n.ef);
+    for (const n of F.chispas) for (let i = 0, l = n.inf ? E.ch[n.id] || 0 : E.ch[n.id] ? 1 : 0; i < l; i++) ap(n.ef);
     for (const p of F.palabras) for (let i = 0, l = nivelPal(p.id) * (M.doblereto ? 2 : 1); i < l; i++) ap(p.ef);
     if (E.palabra === 'artesanal') M.ia.propia = (M.ia.propia || 1) * 25;
     for (const m of F.mejoras) if (E.mej[m.id]) { ap(m.ef); ap(m.ef2); }
@@ -108,8 +108,8 @@ var MOTOR = (function () {
   const slDisp = n => !E.sl[n.id] && (n.req || []).every(r => E.sl[r]);
   function comprarSlop(id) { const n = SL[id]; if (!slDisp(n) || E.slop < n.c) return false; E.slop -= n.c; E.sl[id] = 1; recalcular(); if (id === 's_semilla') E.din = E.din.add(M.inicio); avisar('slop', n); return true; }
 
-  const chDisp = n => !E.ch[n.id] && (n.req || []).every(r => E.ch[r]);
-  function comprarChispa(id) { const n = CHI[id]; if (!chDisp(n) || E.chis < n.c) return false; E.chis -= n.c; E.ch[id] = 1; recalcular(); if (id === 'c_memoria') despertar(); if (id === 'c_firma') { E.st.final = 1; avisar('final'); } avisar('slop', n); return true; }
+  const costeChi = n => n.inf ? Math.round(n.c * Math.pow(n.inf, E.ch[n.id] || 0)) : n.c, chDisp = n => (n.inf || !E.ch[n.id]) && (n.req || []).every(r => E.ch[r]);
+  function comprarChispa(id) { const n = CHI[id]; if (!chDisp(n) || E.chis < costeChi(n)) return false; E.chis -= costeChi(n); E.ch[id] = (E.ch[id] || 0) + 1; recalcular(); if (id === 'c_memoria') despertar(); if (id === 'c_firma') { E.st.final = 1; avisar('final'); } avisar('slop', n); return true; }
   function despertar() { for (const n of F.id) if (n.x === 0 || n.x === 3) E.inv[n.id] = 1; recalcular(); }
 
   // ---------- juegos ----------
@@ -455,6 +455,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();

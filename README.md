@@ -15,6 +15,8 @@ Abre `index.html` en el navegador. No hace falta instalar nada ni tener internet
 
 Más adelante: gente que sube de nivel, encargos con condiciones, reformas de planta, sagas, galas contra la competencia, la Bolsa de Humo, palabras de moda que complican la empresa y lo que hay bajo la tapa de La Singularidad™. Si alguien de los 500 levanta la mano, escúchale.
 
+En el sótano hay una vitrina con 16 objetos raros por encontrar, y cada cierto rato se abre una game jam de escribir a contrarreloj.
+
 La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar en otro sitio.
 
 ## Código
@@ -28,7 +30,7 @@ La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar e
 | `src/sonido.js` | Música y efectos sintetizados |
 | `src/ui.js` | Interfaz, teclas y guardado |
 
-`npm run simular` juega solo durante horas y dice cuándo llega a cada cosa: sirve para ajustar la economía. `npm run probar` hace las pruebas.
+`npm run simular` juega solo durante horas y dice cuándo llega a cada cosa: sirve para ajustar la economía. `npm run probar` hace las pruebas, incluido un "mono" que pulsa botones al azar.
 
 ## Librerías
 

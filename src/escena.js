@@ -87,7 +87,8 @@ var ESCENA = (function () {
     const pes = Math.sin(fase * 1.7 + X) > 0.97; z(k, 1, -21 - b, 1, pes ? 1 : 2); z(k, 3, -21 - b, 1, pes ? 1 : 2); if (ext === 'gafas') { z('#e9f6ff', 0, -22 - b, 5, 1); z('#e9f6ff', 2, -21 - b, 1, 1); } if (ext === 'barba') z(q, -1, -18 - b, 5, 2); else z(osc(p, 0.4), 1, -18 - b, 2, 1);
   }
   const alguien = s => [PIEL[Math.floor(az(s) * 5)], PELO[Math.floor(az(s + 1) * 5)], ROPA[Math.floor(az(s + 2) * 9)], ['corto', 'largo', 'mono', 'trenza', 'corto'][Math.floor(az(s + 3) * 5)], az(s + 4) > 0.75 ? 'gafas' : az(s + 4) < 0.15 ? 'barba' : ''];
-  function paseo(s, X, w, Y, v, cara) { const L = w * 2, d = (t * v + az(s) * L) % L, ida = d < w; figura(X + (ida ? d : L - d), Y, cara || alguien(s), 1, t * v / 26 + s, ida ? 1 : -1); }
+  function paseo(s, X, w, Y, v, cara) { const L = w * 2, d = (t * v + az(s) * L) % L, ida = d < w, px = X + (ida ? d : L - d); figura(px, Y, cara || alguien(s), 1, t * v / 26 + s, ida ? 1 : -1); return px; }
+  function dice(g, q, px, Y, X, w) { const k = Math.floor((t + q * 7) / 11), l = F.frases[g.id]; if (!l || (t + q * 7) % 11 > 2.6 || az(k * 13 + q) < 0.45) return; const s = l[Math.floor(az(k + q * 5) * l.length)], a = anc(s) + 6; globoTexto(Math.max(X + 2, Math.min(X + w - a - 2, px - a / 2)), Y, s); }
 
   // ---------- piezas de las salas ----------
   function pared(X, Y, w, h, c, dib) { // pared con luz arriba, zócalo y suelo
@@ -223,9 +224,11 @@ var ESCENA = (function () {
   // ---------- la torre ----------
   function planta(i, X, Y) { // Y = parte de arriba, incluido el forjado
     const a = F.ias[i], h = altoP(i) - LOSA, n = m.E.ia[a.id] || 0, g = golpe[a.id] || 0, RX = X + ASC, RW = BW - ASC; if (g > 0) Y -= Math.round(Math.sin(g * 16) * g * 4);
+    const lujo = n >= 400 ? ['#8fe4ff', '#d8f8ff', '#4a9fd0'] : n >= 200 ? ['#e9bd4a', '#fff0b0', '#a87526'] : n >= 100 ? ['#b4bccf', '#eef2fa', '#79839c'] : null; // las plantas grandes se vuelven de plata, oro y diamante
     // forjado y fachada
     R('#2e2138', X - 7, Y, BW + 14, altoP(i)); R('#8f6b80', X - 7, Y, BW + 14, 2); R('#6d4d63', X - 7, Y + 2, BW + 14, LOSA - 3); for (let k = 0; k < BW + 10; k += 9) R('#573a50', X - 5 + k, Y + 3, 4, 2);
-    for (const l of [X - 7, X + BW + 1]) { R('#7a566c', l, Y + LOSA, 6, h); R('#9a7489', l, Y + LOSA, 1, h); R('#573a50', l + 5, Y + LOSA, 1, h); for (let j = 4; j < h; j += 8) R('#6a4860', l + 1, Y + LOSA + j, 4, 1); }
+    if (lujo) { R(lujo[0], X - 7, Y, BW + 14, 4); R(lujo[1], X - 7, Y, BW + 14, 1); R(lujo[2], X - 7, Y + 4, BW + 14, 1); const b = (t * 90 + i * 130) % (BW + 400); if (b < BW) { R('#ffffff', X + b, Y, 14, 3); R(lujo[1], X + b - 6, Y, 5, 3); } }
+    for (const l of [X - 7, X + BW + 1]) { R('#7a566c', l, Y + LOSA, 6, h); R('#9a7489', l, Y + LOSA, 1, h); R('#573a50', l + 5, Y + LOSA, 1, h); for (let j = 4; j < h; j += 8) R('#6a4860', l + 1, Y + LOSA + j, 4, 1); if (lujo) { R(lujo[2], l, Y + LOSA, 6, h); R(lujo[0], l, Y + LOSA, 4, h); R(lujo[1], l + 1, Y + LOSA, 1, h); } }
     const y = Y + LOSA; x.save(); x.beginPath(); x.rect(RX, y, RW, h); x.clip();
     if (i === 0) sala500(RX, y, RW, h, n); else if (n) SALAS[a.id](RX, y, RW, h, n); else obras(RX, y, RW, h);
     if (n) habitantes(i, RX, y, RW, h); x.restore();
@@ -239,7 +242,7 @@ var ESCENA = (function () {
   }
   const UI_num = n => String(n);
   function habitantes(i, X, Y, w, h) { // tu gente pasea por las plantas
-    if (!i || i === 9 || i === 11) return; let k = 0; F.gente.forEach((g, q) => { if (!m.E.gente[g.id]) return; const N = Math.max(1, plantasLlenas()), piso = 1 + (q + Math.floor((t + q * 17) / 90)) % N; if (piso !== i || k > 1) return; k++; const f = Y + h - 3; if (g.cara) paseo(q * 3 + 1, X + 12, w - 24, f, 11 + q % 5, g.cara); else { const L = (w - 30) * 2, d = (t * 14 + q * 60) % L, ida = d < L / 2, px = X + 12 + (ida ? d : L - d), sal = Math.abs(Math.sin(t * 7)) * 3; sombra(px, f, 6); x.save(); x.translate(px | 0, (f - 14 - sal) | 0); if (!ida) x.scale(-1, 1); x.drawImage(SPR.lienzo(g.sprite), -7, 0); x.restore(); } }); }
+    if (!i || i === 9 || i === 11) return; let k = 0; F.gente.forEach((g, q) => { if (!m.E.gente[g.id]) return; const N = Math.max(1, plantasLlenas()), piso = 1 + (q + Math.floor((t + q * 17) / 90)) % N; if (piso !== i || k > 1) return; k++; const f = Y + h - 3; if (g.cara) dice(g, q, paseo(q * 3 + 1, X + 12, w - 24, f, 11 + q % 5, g.cara), f - 40, X, w); else { const L = (w - 30) * 2, d = (t * 14 + q * 60) % L, ida = d < L / 2, px = X + 12 + (ida ? d : L - d), sal = Math.abs(Math.sin(t * 7)) * 3; sombra(px, f, 6); x.save(); x.translate(px | 0, (f - 14 - sal) | 0); if (!ida) x.scale(-1, 1); x.drawImage(SPR.lienzo(g.sprite), -7, 0); x.restore(); dice(g, q, px, f - 28, X, w); } }); }
   const plantasLlenas = () => F.ias.reduce((a, b, i) => (m.E.ia[b.id] || 0) && i ? i : a, 0);
   let ascY = 0, ascD = 0, ascE = 0;
   function ascensor(X, sue, dt) { const N = Math.max(1, plantasLlenas() + 1); if (ascE > 0) ascE -= dt; else { const y1 = baseP(ascD), d = y1 - ascY; if (Math.abs(d) < 2) { ascY = y1; ascE = 1.5 + Math.random() * 2; ascD = Math.floor(Math.random() * N); } else ascY += Math.sign(d) * Math.min(Math.abs(d), dt * 85); } const y = sue - ascY; if (y > 0 && y - 40 < H) { const te = sue - baseP(plantas()); if (y - 37 > te) R('#0f0a18', X + 8, te, 1, y - 37 - te); caja(X + 1, y - 37, ASC - 4, 36, '#8a7a9c'); R('#ffe9b0', X + 3, y - 34, ASC - 8, 30); figura(X + 8, y - 3, alguien(Math.floor(ascD * 7 + 3)), 0, t, 1); } }

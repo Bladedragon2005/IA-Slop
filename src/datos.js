@@ -297,8 +297,15 @@ DATOS.chispas = [
   { id: 'c_precio', n: 'Economía de escala', d: 'Cada IA encarece la siguiente un 13 % en vez de un 15 %.', c: 18, ef: ['crec', 0.02], req: ['c_venta'] },
   { id: 'c_linea', n: 'Sexto equipo', d: 'Un equipo más.', c: 25, ef: ['linea', 1], req: ['c_gente'] },
   { id: 'c_reto', n: 'Dos palabras de moda', d: 'Los premios de las palabras de moda cuentan el doble de niveles.', c: 35, ef: ['doblereto', 1], req: ['c_precio'] },
-  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 60, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] }
+  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 60, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
+  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 80, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
 ];
+// Lo que dice tu gente cuando pasea por la torre
+DATOS.frases = {
+  priya: ['¿QUIEN HA TOCADO ESTO?', 'BUEN TRABAJO', 'SOMOS 500, CABEMOS'], inigo: ['¿ME RENUEVAN?', 'YA CASI ESTA', 'HE ROTO ALGO'], arjun: ['SOBRA UNA LINEA', 'VA A 9.000 FPS'], kavya: ['UN BUG MENOS', 'TE HE VISTO, BUG'],
+  alberto: ['FALTA PESCA', 'MAS DIVERTIDO'], meera: ['LA, LA, LA', 'EN DO MENOR'], rohan: ['ATENDIENDO...', 'SOY EL 7'], ananya: ['GIRO DE GUION', 'EL MALO ERA EL PDF'], abuela: ['¿HABEIS COMIDO?', 'LE FALTA SAL'],
+  gato: ['MIAU', 'GGGGGG7'], carmen: ['EXCLUSIVA', '¿ESTA SILLA?'], chaleco: ['¿ESCALA?', 'ME SUBO', 'SINERGIAS'], vikram: ['BRRRUM', 'MOTOR NUEVO'], chat7: ['¡EXCELENTE PASILLO!', 'PERDON'], yaya: ['MIS NIÑOS', 'ABRIGAOS'], paloma: ['CU', 'CU CU']
+};
 
 // ---------- Objetivos ---------- guían la partida; uno cada vez y siempre con premio
 // [texto, condición, premio]   premio: [tipo, cantidad]  min = minutos de ingresos (con un mínimo)

@@ -27,6 +27,8 @@ m.E.lineas.forEach((p, k) => { if (!p) m.crear(k, 'puzle', 'gatos'); }); m.E.pro
 m.E.ano = { fin: m.E.t + 300, n: 3, mejor: 0, nom: '', riv: { g: 'puzle', t: 'gatos', nom: 'x', nota: 0 } }; { const r0 = m.rival(); m.E.lineas[0] = null; m.crear(0, 'puzle', 'gatos'); m.E.lineas[0].listo = 1; m.publicar(0); assert(m.E.ano.riv.ya && m.rival() === r0 - 8); }
 // vitrina y jam
 assert.equal(new Set(F.vitrina.map(v => v.id)).size, 16); m.E.vitT = 0; m.E.st.juegos = 50; { const n = Object.values(m.E.vit).reduce((a, b) => a + b, 0); assert(m.hallar(1)); assert.equal(m.hallar(1), null); assert.equal(Object.values(m.E.vit).reduce((a, b) => a + b, 0), n + 1); m.E.proxJam = 0; assert(m.hayJam()); assert(m.terminarJam(9).id > 0); assert(!m.hayJam()); }
+// la ronda de té se repite y cada vez cuesta más
+{ const E = m.E; for (const n of F.chispas) if (!n.inf) E.ch[n.id] = 1; E.chis = 1e4; const c1 = m.costeChi(m.CHI.c_ronda); m.recalcular(); const p1 = m.M.prod; assert(m.comprarChispa('c_ronda') && m.comprarChispa('c_ronda')); assert(m.costeChi(m.CHI.c_ronda) > c1); assert(Math.abs(m.M.prod / p1 - 9) < 1e-6); }
 // valores enormes
 m.E.gan = new m.E.din.constructor('1e400'); assert(isFinite(m.slopGanado()));
 console.log('Motor: todo bien');
