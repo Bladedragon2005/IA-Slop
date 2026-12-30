@@ -160,6 +160,10 @@ var MOTOR = (function () {
   const multFans = () => Math.pow(1 + E.fans / 200, 0.12);
   const enModa = (g, t) => E.moda ? (E.moda.g === g ? 1 + 0.8 * M.moda : 1) * (E.moda.t === t ? 1 + 0.4 * M.moda : 1) : 1;
   const secreto = () => !E.verdad && (E.ia.propia || 0) > 0;
+  // de dónde sale cada cosa, para explicarlo en la cabecera
+  const cuentas = () => ({
+    codigo: [['mejoras e I+D', M.prod], ['logros', M.logros], ['slop', M.slop], ['equipo', M.gente], ['chispas', M.chispa], ['efectos', buff('prod')]],
+    ventas: [['mejoras e I+D', M.venta], ['fans', multFans()], ['fama', M.fama], ['trofeos', M.trofeo], ['hype', 1 + E.hype / 50], ['secreto a salvo', secreto() ? 1.3 : 1], ['efectos', buff('venta')]] });
   const multVenta = () => M.venta * M.fama * M.trofeo * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
   function publicar(k) {
     const p = E.lineas[k]; if (!p || !p.listo) return false; if (p.saga && !E.sagas[p.saga]) p.saga = null;
@@ -284,9 +288,9 @@ var MOTOR = (function () {
   }
 
   // ---------- pivotar ----------
-  const UMBRAL = 1e12;
-  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 12)) * M.slopmul);
-  const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 12);
+  const UMBRAL = 1e13;
+  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 13)) * M.slopmul);
+  const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 13);
   function pivotar(palabra) {
     const s = slopGanado(); if (s < 1) return false;
     reiniciar(palabra); E.slop += s; E.slopT += s; E.st.pivotes++; recalcular();
@@ -455,6 +459,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();
