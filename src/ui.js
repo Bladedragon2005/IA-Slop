@@ -2,7 +2,7 @@
 var UI = (function () {
   const m = MOTOR, F = DATOS, S = SPR, $ = s => document.querySelector(s);
   const CLAVE = 'iaslop', AJ = 'iaslop-ajustes';
-  let subN = 'enc', aj = { mus: 35, fx: 60, cien: 0, quieto: 0 }, tab = 'ias', lote = 1, form = { g: null, t: null }, idSel = null, resena = null, resenaT = 0, abiertos = {}, movil = 'estudio', visto = {}, palSel = null;
+  let subN = 'enc', jam = null, aj = { mus: 35, fx: 60, cien: 0, quieto: 0 }, tab = 'ias', lote = 1, form = { g: null, t: null }, idSel = null, resena = null, resenaT = 0, abiertos = {}, movil = 'estudio', visto = {}, palSel = null;
   const esct = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- números ----------
@@ -90,6 +90,7 @@ var UI = (function () {
     E.lineas.forEach((p, k) => { if (p) h += proyecto(p, k); else if (k === libre && !auto) h += mesa(k); else h += `<div class="caja vacio" data-k="v${k}">Equipo ${k + 1}: libre</div>`; });
     if (E.moda && E.juegos) h += `<div class="caja modas" data-k="moda" data-tip="Los juegos de moda venden más. Si coinciden género y temática, se multiplican.">${S.img('estrella', 26)}<div><small>De moda durante ${dur(E.moda.fin - E.t)}</small><div class="fila">${S.img(E.moda.g, 26)}<b>${m.GEN[E.moda.g].n}</b> ${S.img(E.moda.t, 26)}<b>${m.TEM[E.moda.t].n}</b></div>${m.M.moda > 1 ? `<small>Después: ${m.GEN[E.moda.sig.g].n} y ${m.TEM[E.moda.sig.t].n}</small>` : ''}</div></div>`;
     if (E.st.juegos > 4 && E.ano.fin) { const rv = m.rival(), g = E.ano.mejor; h += `<div class="caja modas" data-k="gala" data-tip="Al acabar el año, tu mejor juego compite con el de la competencia. Cada trofeo da un 3 % más de ventas para siempre. Tienes ${E.trofeos}.">${S.img('trofeo', 26)}<div><small>Gala del año ${E.ano.n} en ${dur((E.ano.fin - E.t) / m.M.tiempo)}</small><div class="fila"><span>Tu mejor nota: <b class="nota ${g > rv ? 'genial' : 'flojo'}">${g || '–'}</b></span><span>Rival: <b>${rv}</b></span></div>${E.ano.riv ? `<small>${E.ano.riv.ya ? 'Le has pisado el estreno a Humo.ai: −8 a su nota.' : `Humo.ai prepara ${m.GEN[E.ano.riv.g].n} de ${m.TEM[E.ano.riv.t].n}. Saca tú uno con más de ${E.ano.riv.nota} y se lo pisas.`}</small>` : ''}</div></div>`; }
+    if (m.hayJam() && !jam) h += `<button class="caja objetivo ok" data-k="jam" data-a="jam">${S.img('teclado', 32)}<span><small>Game jam exprés</small><b>Escribe palabras durante 40 s</b><small class="prem">Premio: dinero, I+D, hype y quizá un objeto raro</small></span></button>`;
     if (E.ventas.length) h += `<div class="caja ventas" data-k="ventas"><h3>En las tiendas</h3>${E.ventas.slice(0, 7).map(v => `<div class="venta" data-k="${v.n}"><span>${esct(v.nom)}</span><small class="nota ${colNota(v.nota)}">${v.nota}</small>${barra(v.resto.div(v.tot).toNumber(), 'din')}</div>`).join('')}</div>`;
     return h;
   }
@@ -159,7 +160,7 @@ var UI = (function () {
       ${E.hist.length ? E.hist.slice(0, 30).map(v => `<div class="cat" data-k="${v.n}">${PORTADA.img(v, 60)}<div><b class="tit">${esct(v.nom)}</b><small>${m.GEN[v.g].n} · ${m.TEM[v.t].n} · ${m.nomAmb(v.a)}</small><small>${eur(v.tot)}</small></div><b class="nota ${colNota(v.nota)}">${v.nota}</b></div>`).join('') : '<p class="nada">Aún no has publicado nada.</p>'}`;
     },
     logros() {
-      const E = m.E, n = Object.keys(E.logros).length; return `<div class="cifras"><div><b>${n} de ${F.logros.length}</b><small>logros</small></div><div><b>+${n} %</b><small>de código</small></div></div><div class="logros">${F.logros.map((l, i) => `<div class="logro ${E.logros[i] ? 'si' : ''}">${S.img(E.logros[i] ? 'trofeo' : 'candado', 30)}<div><b>${l[0]}</b><small>${l[1]}</small></div></div>`).join('')}</div>`;
+      const E = m.E, n = Object.keys(E.logros).length, NV = { prod: 'de código', venta: 'de ventas', fans: 'de fans', idmul: 'de I+D', hype: 'de duración del hype', bugs: 'de bugs', clic: 'por pulsación', nota: 'de nota' }; return `<h3>Vitrina del sótano: ${Object.keys(E.vit).length} de ${F.vitrina.length}</h3><p class="texto">Los objetos aparecen con encargos, galas, juegos de más de 85, globos, manos levantadas y jams. No se pierden nunca. Repetidos, suben de nivel.</p><div class="vitrina">${F.vitrina.map(v => { const l = E.vit[v.id]; return `<span class="${l ? 'si' : ''}" data-tip="${l ? esct(v.n + '. ' + v.d) + ' ' + (v.ef[1] < 0 ? '−' : '+') + num(Math.abs(v.ef[1]) * l * (v.ef[0] === 'nota' ? 1 : 100), 1) + (v.ef[0] === 'nota' ? ' ' : ' % ') + NV[v.ef[0]] + '. Nivel ' + l + ' de ' + F.NIVELVIT : 'Aún no lo has encontrado'}">${l ? S.img('v_' + v.id, 48) : S.img('candado', 30)}${l ? `<small>${l}</small>` : ''}</span>`; }).join('')}</div>` + `<div class="cifras"><div><b>${n} de ${F.logros.length}</b><small>logros</small></div><div><b>+${n} %</b><small>de código</small></div></div><div class="logros">${F.logros.map((l, i) => `<div class="logro ${E.logros[i] ? 'si' : ''}">${S.img(E.logros[i] ? 'trofeo' : 'candado', 30)}<div><b>${l[0]}</b><small>${l[1]}</small></div></div>`).join('')}</div>`;
     },
     gente() {
       const E = m.E, EF = { vel: ['velocidad', 100], nota: ['nota', 1], venta: ['ventas', 100], fans: ['fans', 100], id: ['I+D', 100], bugs: ['menos bugs', 100] };
@@ -184,7 +185,15 @@ var UI = (function () {
   };
 
   // ---------- avisos sobre la torre ----------
+  function jamH() {
+    const s = (jam.fin - performance.now()) / 1000; if (s <= 0) { finJam(); return ''; }
+    return `<div class="caja jam" data-k="jam"><div class="fila"><b>Game jam exprés</b><b class="cant">${jam.n} ${jam.n === 1 ? 'palabra' : 'palabras'}</b></div><button class="palabra" data-a="letra" aria-label="Siguiente letra">${[...jam.p].map((l, i) => `<i class="${i < jam.i ? 'h' : i === jam.i ? 'a' : ''}">${l}</i>`).join('')}</button>${barra(s / 40, s < 10 ? 'sos' : 'rec')}<small>Escribe con el teclado, o pulsa sobre la palabra en el móvil. Escape para dejarlo.</small></div>`;
+  }
+  function otraPalabra() { const l = F.jam.filter(p => p !== jam.p && p.length <= 5 + jam.n); jam.p = l[Math.floor(Math.random() * l.length)]; jam.i = 0; }
+  function letra(l) { if (!jam) return; if (l && l !== jam.p[jam.i]) { SONIDO.fx('no'); return; } jam.i++; SONIDO.fx('tecla'); if (jam.i >= jam.p.length) { jam.n++; SONIDO.fx('compra'); ESCENA.soltar(null, 6); otraPalabra(); } }
+  function finJam() { const n = jam.n; jam = null; const r = m.terminarJam(n); if (!r) return brindis('La jam ha terminado sin una sola palabra. Muy conceptual.', 'teclado'); SONIDO.fx('logro'); brindis(`Jam terminada, ${n} ${n === 1 ? 'palabra' : 'palabras'}: +${eur(r.din)}, +${num(r.id)} I+D y ${n * 3} de hype`, 'teclado', 'largo'); }
   function suceso() {
+    if (jam) return jamH();
     const s = m.sucesoActual(); if (!s) return ''; const f = m.E.suceso.fin, esc = f === Infinity;
     return `<div class="caja suceso ${esc ? 'escandalo' : ''}" data-k="${s.t}"><h2>${s.t}</h2><p>${s.x}</p><div class="ops">${s.op.map((o, i) => `<button class="boton" data-a="decidir" data-v="${i}">${o[0]}</button>`).join('')}</div>${esc ? '' : barra((f - m.E.t) / 75, 'rec')}</div>`;
   }
@@ -242,12 +251,13 @@ var UI = (function () {
     crear(v) { if (m.crear(+v, form.g, form.t)) { SONIDO.fx('compra'); form.g = form.t = null; } else no(); },
     sorpresa(v) { const k = v != null ? +v : m.E.lineas.findIndex(p => !p); if (k < 0) return; const [g, t] = m.combosBuenas(); if (m.crear(k, g, t)) SONIDO.fx('compra'); },
     publicar(v) { m.publicar(+v); }, bug(v, e) { if (m.aplastar(+v)) { SONIDO.fx('bug'); if (e) flota(e.clientX, e.clientY - 10, '¡chof!', 'rojo'); } },
-    tab(v) { tab = v; $('#panel').scrollTop = 0; if (v === 'gente') visto.gente = Object.keys(m.E.gente).length; if (v === 'logros') visto.logros = Object.keys(m.E.logros).length; if (document.body.dataset.movil) movil = v; }, lote(v) { lote = v === '1' || v === '10' ? +v : v; },
+    tab(v) { tab = v; $('#panel').scrollTop = 0; if (v === 'gente') visto.gente = Object.keys(m.E.gente).length; if (v === 'logros' && Object.keys(m.E.vit).length) ESCENA.sotano(); if (v === 'logros') visto.logros = Object.keys(m.E.logros).length; if (document.body.dataset.movil) movil = v; }, lote(v) { lote = v === '1' || v === '10' ? +v : v; },
     ia(v) { if (!m.comprarIA(v, cuantos(v))) no(); }, mejora(v) { if (!m.comprarMejora(v)) no(); }, mejtodas() { let n = 0; for (const u of F.mejoras.filter(m.mejVisible).sort((a, b) => a.c - b.c)) if (m.comprarMejora(u.id)) n++; if (!n) no(); },
     nodo(v) { if (idSel === v || m.E.id >= m.INV[v].c) { if (m.investigar(v)) { idSel = v; return; } } idSel = v; }, inv(v) { if (m.investigar(v)) idSel = null; else no(); }, slop(v) { if (!m.comprarSlop(v)) no(); }, auto(v) { m.E.aut[v] = m.E.aut[v] ? 0 : 1; SONIDO.fx('tecla'); },
     campana(v) { if (!m.campana(v)) no(); }, combos() { abiertos.combos = !abiertos.combos; },
     decidir(v) { const r = m.decidir(+v); if (r) brindis(r, 'megafono', 'largo'); SONIDO.fx('aviso'); },
     objetivo() { const p = m.cobrarObjetivo(); if (p) { SONIDO.fx('salto'); brindis('Objetivo cumplido: ' + (p.k === 'dinero' ? '+' + eur(p.c) : p.k === 'hype' ? '+' + p.c + ' de hype' : '+' + num(p.c) + ' I+D'), 'diana'); ESCENA.soltar(null, 24); } },
+    jam() { if (!m.hayJam() || jam) return; jam = { n: 0, i: 0, p: '', fin: performance.now() + 40000 }; otraPalabra(); }, letra() { letra(); },
     sub(v) { subN = v; $('#panel').scrollTop = 0; }, reforma(v) { const [a, i] = v.split(':'); if (!m.reformar(a, +i)) no(); }, rechazar(v) { m.rechazar(v); SONIDO.fx('tecla'); }, comprav(v) { const [a, k] = v.split(':'); if (!m.comprarValor(a, +k)) no(); },
     vendev(v) { const r = m.venderValor(v), f = F.valores.find(q => q.id === v); if (!r) return no(); SONIDO.fx(r.g > 1 ? 'moneda' : 'mal'); brindis(f.n + ': ' + (r.g > 1 ? 'ganas un ' + Math.round((r.g - 1) * 100) + ' %' : 'pierdes un ' + Math.round((1 - r.g) * 100) + ' %') + '. Cobras ' + eur(r.c), f.ic); if (r.g > 1) ESCENA.soltar(null, 18); },
     atender(v) { SONIDO.fx(m.encolar({ enc: +v }) === 'fuera' ? 'tecla' : 'compra'); },
@@ -276,7 +286,7 @@ var UI = (function () {
       case 'logro': SONIDO.fx('logro'); brindis('Logro: ' + d[0], 'trofeo', 'largo'); break; case 'suceso': SONIDO.fx(d.id === 'escandalo' ? 'mal' : 'aviso'); break;
       case 'persona': SONIDO.fx('logro'); brindis(d.n + ' se une al estudio', S.persona(d), 'largo'); break; case 'nivel': if (d.n % 5) break; brindis(m.GENTE[d.id].n + ' sube a nivel ' + d.n, S.persona(m.GENTE[d.id])); SONIDO.fx('mejora'); break;
       case 'palabra': SONIDO.fx('logro'); brindis(d.n + ' superada: ' + d.p.toLowerCase(), d.ic, 'largo'); break; case 'gala': SONIDO.fx(d.gana ? 'logro' : 'mal'); brindis(d.gana ? 'Gala del año ' + d.ano + ': gana «' + d.nom + '» con un ' + d.nota + '. +3 % de ventas' : 'Gala del año ' + d.ano + ': gana la competencia con un ' + d.rival + '. Tú, ' + (d.nota || 'nada'), 'trofeo', 'largo'); break;
-      case 'final': creditos(); break; case 'rival': brindis('Humo.ai anuncia «' + d.nom + '»', 'ojo'); break; case 'pisado': SONIDO.fx('logro'); ESCENA.soltar(null, 24); brindis('¡Estreno pisado! Humo.ai retrasa «' + d.nom + '». +30 de hype', 'hype', 'largo'); break; case 'reforma': SONIDO.fx('salto'); ESCENA.irA(d.id); ESCENA.golpe(d.id); ESCENA.soltar(d.id, 30); brindis('Reforma hecha: ' + d.r[0], S.ia(d.id)); break;
+      case 'final': creditos(); break; case 'hallazgo': SONIDO.fx('logro'); ESCENA.soltar(null, 20); brindis((d.n > 1 ? 'Nivel ' + d.n + ': ' : 'Para la vitrina: ') + d.v.n, 'v_' + d.v.id, 'largo'); break; case 'rival': brindis('Humo.ai anuncia «' + d.nom + '»', 'ojo'); break; case 'pisado': SONIDO.fx('logro'); ESCENA.soltar(null, 24); brindis('¡Estreno pisado! Humo.ai retrasa «' + d.nom + '». +30 de hype', 'hype', 'largo'); break; case 'reforma': SONIDO.fx('salto'); ESCENA.irA(d.id); ESCENA.golpe(d.id); ESCENA.soltar(d.id, 30); brindis('Reforma hecha: ' + d.r[0], S.ia(d.id)); break;
       case 'encargo': SONIDO.fx('logro'); brindis(F.clientes[d.e.c][0] + ' paga: ' + (d.p.k === 'dinero' ? '+' + eur(d.p.c) : d.p.k === 'hype' ? '+' + d.p.c + ' de hype' : '+' + num(d.p.c) + ' I+D'), 'carta', 'largo'); break; case 'bolsa': if (d.n) SONIDO.fx('compra'); break;
       case 'globo': ESCENA.lanzarGlobo(); break; case 'campana': SONIDO.fx('salto'); break; case 'moda': if (m.E.juegos) brindis('Nueva moda: ' + m.GEN[d.g].n + ' y ' + m.TEM[d.t].n, 'estrella'); break;
     }
@@ -300,6 +310,7 @@ var UI = (function () {
     document.addEventListener('pointermove', e => { tipX = e.clientX; tipY = e.clientY; tipE = e.pointerType === 'touch' ? null : e.target.closest && e.target.closest('[data-tip]'); if (e.target !== cv) { tipLibre = false; tip(); } });
     let rep = 0;
     document.addEventListener('keydown', e => {
+      if (jam && $('#ventana').hidden && !e.ctrlKey && !e.metaKey && !e.altKey) { if (e.key === 'Escape') { finJam(); pintar(); return; } if (/^[a-zA-Zñ]$/.test(e.key)) { e.preventDefault(); if (!e.repeat) { letra(e.key.toLowerCase()); pintar(); } return; } if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); return; } }
       if (e.key === 'Escape') return cerrar(); if (!$('#ventana').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; SONIDO.abrir();
       if (e.code === 'Space') { e.preventDefault(); if (e.repeat && performance.now() - rep < 110) return; rep = performance.now(); A.teclear(); $('.teclear').classList.add('pulsado'); setTimeout(() => $('.teclear').classList.remove('pulsado'), 70); }
       else if (/^[1-8]$/.test(e.key)) { const t = TABS[e.key - 1][0]; if (visibleTab(t)) A.tab(t); } else if (e.key === 'n' || e.key === 'N') A.sorpresa(); else if (e.key === 'p' || e.key === 'P') m.E.lineas.forEach((p, k) => p && p.listo && m.publicar(k)); else if (e.key === 'o' || e.key === 'O') A.objetivo(); else if (e.key === 'm' || e.key === 'M') A.mejtodas(); else if (e.key === 'ArrowUp') { e.preventDefault(); ESCENA.desplazar(40); } else if (e.key === 'ArrowDown') { e.preventDefault(); ESCENA.desplazar(-40); } else return; pintar();

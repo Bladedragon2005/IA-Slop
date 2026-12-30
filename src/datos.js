@@ -23,11 +23,11 @@ DATOS.ias = [
     d: 'Sus hijas la llaman "yaya". Ella prefiere "arquitectura fundacional".' },
   { id: 'lunar', n: 'Centro de Datos Lunar', u: 'cúpula', c: 6e18, p: 2.1e6,
     d: 'Refrigeración gratis y latencia de 1,3 segundos. En la presentación pone "tiempo real".' },
-  { id: 'cerebro', n: 'Cerebro Planetario', u: 'océano', c: 6e21, p: 1.7e7,
+  { id: 'cerebro', n: 'Cerebro Planetario', u: 'océano', c: 1.5e22, p: 1.7e7,
     d: 'Un planeta entero convertido en ordenador. Las ballenas han firmado las condiciones de uso sin leerlas.' },
-  { id: 'universos', n: 'Simulador de Universos', u: 'universo', c: 8e24, p: 1.45e8,
+  { id: 'universos', n: 'Simulador de Universos', u: 'universo', c: 5e25, p: 1.45e8,
     d: 'Simula universos completos hasta que en alguno sale un buen juego. Los demás se cierran sin guardar.' },
-  { id: 'singular', n: 'La Singularidad™', u: 'singularidad', c: 1e28, p: 1.35e9,
+  { id: 'singular', n: 'La Singularidad™', u: 'singularidad', c: 4e29, p: 1.35e9,
     d: 'Una inteligencia infinita, omnisciente y eterna. Si abres la tapa, dentro hay 500 ingenieros tomando té.' }
 ];
 DATOS.saltos = [10, 25, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000];
@@ -338,6 +338,28 @@ DATOS.reformas = {
   universos: [['Universos con tiendas', 'Las ventas se doblan.', ['venta', 2]], ['Universos sin lunes', 'Todo el código ×1,7.', ['prod', 1.7]]],
   singular: [['Una ventanita', 'Los juegos salen con +8 de nota.', ['nota', 8]], ['Otra tetera', 'Todo el código ×2,5.', ['prod', 2.5]]]
 };
+// ---------- La vitrina ---------- objetos raros que aparecen jugando. Se quedan para siempre y suben hasta nivel 5
+DATOS.NIVELVIT = 5;
+DATOS.vitrina = [
+  { id: 'taza', n: 'Taza de «Jefe regular»', d: 'Se la regalaron por votación.', ef: ['prod', 0.04] },
+  { id: 'pato', n: 'Pato de goma ascendido', d: 'Escucha los bugs. No juzga.', ef: ['bugs', -0.04] },
+  { id: 'disquete', n: 'Disquete del primer juego', d: 'Dentro hay 1,4 megas de orgullo.', ef: ['venta', 0.04] },
+  { id: 'cactus', n: 'Cactus que sobrevivió al crunch', d: 'Nadie lo regó. Nadie pudo.', ef: ['prod', 0.04] },
+  { id: 'dado', n: 'Dado de decisiones', d: 'Todas las caras dicen «depende».', ef: ['idmul', 0.05] },
+  { id: 'medalla', n: 'Medalla de participación', d: 'Oro de chocolate. Falta un mordisco.', ef: ['fans', 0.06] },
+  { id: 'cable', n: 'El cable que no sabemos de qué es', d: 'No lo desenchufes.', ef: ['prod', 0.05] },
+  { id: 'pizza', n: 'Porción fosilizada', d: 'De la jam de 2011. Aún huele.', ef: ['hype', 0.05] },
+  { id: 'radio', n: 'Transistor de Bangalore', d: 'Coge una emisora que solo pone teclados.', ef: ['venta', 0.04] },
+  { id: 'foto', n: 'Foto de equipo (caben 500)', d: 'Hecha desde un helicóptero.', ef: ['fans', 0.06] },
+  { id: 'bola', n: 'Bola de cristal con nieve', d: 'Predice que la vas a agitar.', ef: ['idmul', 0.05] },
+  { id: 'gorro', n: 'Gorro de becario eterno', d: 'Íñigo no se lo quita ni para dormir.', ef: ['prod', 0.04] },
+  { id: 'tecla', n: 'La tecla Intro original', d: 'Con marca de dedo.', ef: ['clic', 0.2] },
+  { id: 'contrato', n: 'Contrato escrito en una servilleta', d: 'Vale lo mismo que los otros.', ef: ['venta', 0.05] },
+  { id: 'llave', n: 'Llave de la sala de reuniones', d: 'La única copia. Escóndela bien.', ef: ['prod', 0.05] },
+  { id: 'tetera', n: 'La tetera primigenia', d: 'Estaba aquí antes que la inteligencia.', ef: ['nota', 0.6] }
+];
+// ---------- Game jam ---------- palabras para escribir a contrarreloj
+DATOS.jam = 'slop bug parche token prompt humo cafe pixel demo beta sprite crunch agente modelo bucle remake datos mando nivel sinergia croqueta tetera becario inversor teclado bangalore algoritmo servidor compilar singularidad multijugador hiperrealista'.split(' ');
 // ---------- Encargos ---------- (gente que quiere un juego muy concreto)
 DATOS.clientes = [
   ['Un ayuntamiento', 'Queremos modernizarnos. Que salga la rotonda.'], ['Tu cuñado', 'Tengo una idea buenísima. Tú solo la programas.'], ['Marca de yogures', 'Que se note el yogur, pero sutil. Muy grande.'],
@@ -387,6 +409,6 @@ DATOS.logros = [
   ['A la moda', 'Publica 10 juegos del género de moda.', ['modas', 10]], ['Hype infinito', 'Llega a 100 de hype.', ['hype', 100]], ['Decisiones, decisiones', 'Resuelve 25 sucesos.', ['sucesos', 25]],
   ['Plantilla completa', 'Reúne a las 16 personas (y animales).', ['gente', 16]], ['Mentora', 'Sube a alguien al nivel 20.', ['nivel', 20]], ['Trilogía', 'Publica una tercera parte.', ['saga', 3]], ['Fast & Fantasy XII', 'Publica una duodécima parte.', ['saga', 12]],
   ['Palabrero', 'Supera las seis palabras de moda.', ['retos6', 1]], ['Diccionario entero', 'Suma 30 niveles de palabras de moda.', ['reto', 30]], ['Discurso preparado', 'Gana una gala.', ['galas', 1]], ['Estantería reforzada', 'Gana 25 galas.', ['galas', 25]],
-  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['El cliente siempre tiene la razón', 'Cumple 10 encargos.', ['encargos', 10]], ['El cliente nunca tiene la razón', 'Cumple 100 encargos.', ['encargos', 100]], ['Hágalo usted mismo', 'Haz 12 reformas en total.', ['reformas', 12]], ['Vendedor de humo', 'Vende un valor por el doble de lo que costó.', ['dobles', 1]], ['El lobo de Bangalore', 'Vende con ganancia 50 veces.', ['pelotazos', 50]], ['Se llama escuchar', 'Atiende 25 manos levantadas entre los 500.', ['ayudas', 25]], ['Puerta abierta', 'Atiende 200 manos levantadas.', ['ayudas', 200]], ['Primero yo', 'Písale un estreno a Humo.ai.', ['pisados', 1]], ['Monopolio de la prisa', 'Písale 20 estrenos a Humo.ai.', ['pisados', 20]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
+  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['El cliente siempre tiene la razón', 'Cumple 10 encargos.', ['encargos', 10]], ['El cliente nunca tiene la razón', 'Cumple 100 encargos.', ['encargos', 100]], ['Hágalo usted mismo', 'Haz 12 reformas en total.', ['reformas', 12]], ['Vendedor de humo', 'Vende un valor por el doble de lo que costó.', ['dobles', 1]], ['El lobo de Bangalore', 'Vende con ganancia 50 veces.', ['pelotazos', 50]], ['Se llama escuchar', 'Atiende 25 manos levantadas entre los 500.', ['ayudas', 25]], ['Puerta abierta', 'Atiende 200 manos levantadas.', ['ayudas', 200]], ['Primero yo', 'Písale un estreno a Humo.ai.', ['pisados', 1]], ['Monopolio de la prisa', 'Písale 20 estrenos a Humo.ai.', ['pisados', 20]], ['Anticuario', 'Encuentra 5 objetos de la vitrina.', ['vitrina', 5]], ['Conservadora del museo', 'Encuentra los 16 objetos de la vitrina.', ['vitrina', 16]], ['Mecanógrafa', 'Escribe 10 palabras en una game jam.', ['jamMax', 10]], ['Dedos de fuego', 'Escribe 18 palabras en una game jam.', ['jamMax', 18]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
 ];
 if (typeof module !== 'undefined') module.exports = DATOS;

@@ -14,8 +14,8 @@ var MOTOR = (function () {
   }
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
-      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, encN: 0, media: 0, mediaId: 0, ganT: D(0), mejor: null,
-      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, ayudas: 0, pisados: 0, tapas: 0, final: 0 }, guardado: Date.now() });
+      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, encN: 0, vit: {}, vitT: 0, proxJam: 420, media: 0, mediaId: 0, ganT: D(0), mejor: null,
+      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, ayudas: 0, pisados: 0, jams: 0, jamMax: 0, tapas: 0, final: 0 }, guardado: Date.now() });
   }
 
   // ---------- multiplicadores ----------
@@ -36,7 +36,7 @@ var MOTOR = (function () {
     for (const m of F.mejoras) if (E.mej[m.id]) { ap(m.ef); ap(m.ef2); }
     for (const n of F.id) if (E.inv[n.id]) ap(n.ef);
     for (const n of F.slop) if (E.sl[n.id]) ap(n.ef);
-    for (const id in E.ref) { const r = F.reformas[id][E.ref[id] - 1]; if (r) ap(r[2]); } M.fama = Math.pow(1 + E.st.encargos / 4, 0.2);
+    for (const id in E.ref) { const r = F.reformas[id][E.ref[id] - 1]; if (r) ap(r[2]); } for (const v of F.vitrina) { const l = E.vit[v.id]; if (l) { const [k, a] = v.ef; if (k === 'nota') M.nota += a * l; else M[k] *= 1 + a * l; } } M.fama = Math.pow(1 + E.st.encargos / 4, 0.2);
     if (E.verdad) M.ia.propia = (M.ia.propia || 1) * 4;
     if (M.quinientos) M.ia.propia = (M.ia.propia || 1) * M.quinientos;
     M.logros = 1 + Object.keys(E.logros).length * 0.01;
@@ -185,7 +185,7 @@ var MOTOR = (function () {
     E.ventas.unshift(j); E.hist.unshift({ nom: j.nom, g: j.g, t: j.t, a: j.a, nota, tot: R, sem: j.sem, n: j.n }); if (E.hist.length > 60) E.hist.pop();
     if (nota >= 40) { E.ambN[p.a] = (E.ambN[p.a] || 0) + 1; if (p.a === E.amb && E.ambN[p.a] >= 5) { E.amb++; E.ambN[E.amb] = 0; avisar('ambicion', E.amb); } }
     E.lineas[k] = null;
-    pisar(j); entregar(j); avisar('publicar', j); if (nuevo) avisar('combo', j);
+    if (nota >= 85) hallar(0.05); pisar(j); entregar(j); avisar('publicar', j); if (nuevo) avisar('combo', j);
     return j;
   }
   function combosBuenas() { // la mejor opción que un estudio "listo" conoce
@@ -256,16 +256,27 @@ var MOTOR = (function () {
   }
   const sucesoActual = () => E.suceso && (E.suceso.id === 'escandalo' ? F.escandalo : SUC[E.suceso.id]);
   function globo() {
-    E.st.globos++; const r = az(), g = M.globo;
+    E.st.globos++; hallar(0.1); const r = az(), g = M.globo;
     if (r < 0.45) { const c = Decimal.max(D(E.media).mul(90 * g), D(50)); ingresar(c); return { tipo: 'dinero', c }; }
     if (r < 0.75) { E.buffs.push({ k: 'prod', x: 4, fin: E.t + 25 * g, n: 'Ronda de financiación' }); return { tipo: 'prod' }; }
     if (r < 0.9) { E.hype = Math.min(100, E.hype + 40 * g); return { tipo: 'hype' }; }
     const c = Math.max(3, Math.pow(1 + E.amb, 1.4) * 4) * g * M.idmul; E.id += c; return { tipo: 'id', c };
   }
 
+  // ---------- vitrina y game jam ----------
+  function hallar(prob) {
+    if (E.st.juegos < 12 || E.t < E.vitT || az() > prob) return null; const l = F.vitrina.filter(v => (E.vit[v.id] || 0) < F.NIVELVIT); if (!l.length) return null;
+    const n = l.filter(v => !E.vit[v.id]), v = elige(n.length && az() < 0.6 ? n : l); E.vit[v.id] = (E.vit[v.id] || 0) + 1; E.vitT = E.t + 240; recalcular(); avisar('hallazgo', { v, n: E.vit[v.id] }); return v;
+  }
+  const hayJam = () => E.st.juegos >= 6 && E.t >= E.proxJam;
+  function terminarJam(n) { // n: palabras escritas
+    E.proxJam = E.t + 540; E.st.jams++; E.st.jamMax = Math.max(E.st.jamMax, n); if (n < 1) return null;
+    const r = { n, din: premio(['min', Math.min(4, n * 0.3)]).c, id: premio(['idmin', Math.min(6, n * 0.4)]).c }; E.hype = Math.min(100, E.hype + n * 3); if (n >= 8) { E.vitT = 0; hallar(n >= 12 ? 1 : 0.5); } return r;
+  }
+
   // ---------- alguien de los 500 levanta la mano ----------
   function ayudar() {
-    E.st.ayudas++; const p = E.lineas.find(p => p && !p.listo), q = E.lineas.find(p => p && p.bugs >= 3), r = az();
+    E.st.ayudas++; hallar(0.12); const p = E.lineas.find(p => p && !p.listo), q = E.lineas.find(p => p && p.bugs >= 3), r = az();
     if (q && r < 0.4) { q.bugs = 0; return 'bugs'; }
     if (p && r < 0.8) { avanzar(p, Decimal.max(p.req.mul(0.35), clic().mul(5))); return 'codigo'; }
     E.notaExtra = Math.min(12, E.notaExtra + 4); return 'nota';
@@ -303,7 +314,7 @@ var MOTOR = (function () {
   function pisar(j) { const v = E.ano.riv; if (!v || v.ya || v.g !== j.g || v.t !== j.t || j.nota <= v.nota) return; v.ya = 1; E.ano.pisado = 8; E.st.pisados++; E.hype = Math.min(100, E.hype + 30); avisar('pisado', v); }
   function gala() {
     const r = rival(), g = E.ano.mejor > r, d = { gana: g, nota: E.ano.mejor, nom: E.ano.nom, rival: r, ano: E.ano.n };
-    if (g) { E.trofeos++; E.st.galas++; E.hype = Math.min(100, E.hype + 40); } E.ano = { fin: E.t + ANO, n: E.ano.n + 1, mejor: 0, nom: '' }; recalcular(); avisar('gala', d);
+    if (g) { E.trofeos++; E.st.galas++; E.vitT = 0; hallar(1); E.hype = Math.min(100, E.hype + 40); } E.ano = { fin: E.t + ANO, n: E.ano.n + 1, mejor: 0, nom: '' }; recalcular(); avisar('gala', d);
   }
 
   // ---------- reformas ----------
@@ -319,7 +330,7 @@ var MOTOR = (function () {
     E.enc.push(e);
   }
   function entregar(j) { // un juego publicado puede cumplir varios encargos a la vez
-    for (const e of E.enc.slice()) if (encaja(e, j) && j.nota >= e.nota && (!e.limpio || !j.bugs)) { E.enc.splice(E.enc.indexOf(e), 1); E.st.encargos++; E.proxEnc = E.t + 60; recalcular(); avisar('encargo', { e, p: premio(e.pr), j }); }
+    for (const e of E.enc.slice()) if (encaja(e, j) && j.nota >= e.nota && (!e.limpio || !j.bugs)) { E.enc.splice(E.enc.indexOf(e), 1); E.st.encargos++; hallar(0.12); E.proxEnc = E.t + 60; recalcular(); avisar('encargo', { e, p: premio(e.pr), j }); }
   }
   function rechazar(n) { const i = E.enc.findIndex(e => e.n === +n); if (i < 0) return false; E.enc.splice(i, 1); E.proxEnc = Math.max(E.proxEnc, E.t + 45); return true; }
   // ---------- la Bolsa de Humo ---------- el precio sigue a tus ingresos, así que siempre importa
@@ -357,7 +368,7 @@ var MOTOR = (function () {
     switch (k) {
       case 'juegos': return s.juegos >= a; case 'ia': return (s.iaMax[a] || 0) >= b; case 'ganado': return E.ganT.gte(a); case 'nota': return s.notaMax >= a; case 'mala': return s.notaMin < a;
       case 'fans': return s.fansMax >= a; case 'hype': return s.hypeMax >= a; case 'inv': return Object.keys(E.inv).length >= a; case 'mej': return Object.keys(E.mej).length >= a; case 'inven': return !!E.inv[a]; case 'gente': return Object.keys(E.gente).length >= a;
-      case 'slopn': return Object.keys(E.sl).length + E.st.tapas >= a; case 'nivel': return F.gente.some(g => E.gente[g.id] && nivel(g.id) >= a); case 'suceso': return !!s.vistos[a]; case 'reto': return sumaPal() >= a; case 'retos6': return F.palabras.every(p => nivelPal(p.id) > 0); case 'combos': return Object.keys(E.combos).length >= a; default: return (s[k] || 0) >= a;
+      case 'slopn': return Object.keys(E.sl).length + E.st.tapas >= a; case 'nivel': return F.gente.some(g => E.gente[g.id] && nivel(g.id) >= a); case 'suceso': return !!s.vistos[a]; case 'vitrina': return Object.keys(E.vit).length >= a; case 'reto': return sumaPal() >= a; case 'retos6': return F.palabras.every(p => nivelPal(p.id) > 0); case 'combos': return Object.keys(E.combos).length >= a; default: return (s[k] || 0) >= a;
     }
   }
   let pasoB = 0, reloj1 = 0, reloj2 = 0, idAntes = 0, ganAntes = null;
@@ -443,6 +454,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();

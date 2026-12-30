@@ -25,6 +25,8 @@ m.E.din = new m.E.din.constructor(1e9); assert.equal(m.comprarValor('nft', 99), 
 m.E.lineas.forEach((p, k) => { if (!p) m.crear(k, 'puzle', 'gatos'); }); m.E.proxEnc = 0; paso(2); { const e = m.E.enc[0]; assert.equal(m.encolar({ enc: e.n }), 'cola'); m.E.lineas[0] = null; m.tic(0.25); assert(m.encaja(e, m.E.lineas[0])); assert.equal(m.E.cola.length, 0); }
 // la competencia
 m.E.ano = { fin: m.E.t + 300, n: 3, mejor: 0, nom: '', riv: { g: 'puzle', t: 'gatos', nom: 'x', nota: 0 } }; { const r0 = m.rival(); m.E.lineas[0] = null; m.crear(0, 'puzle', 'gatos'); m.E.lineas[0].listo = 1; m.publicar(0); assert(m.E.ano.riv.ya && m.rival() === r0 - 8); }
+// vitrina y jam
+assert.equal(new Set(F.vitrina.map(v => v.id)).size, 16); m.E.vitT = 0; m.E.st.juegos = 50; { const n = Object.values(m.E.vit).reduce((a, b) => a + b, 0); assert(m.hallar(1)); assert.equal(m.hallar(1), null); assert.equal(Object.values(m.E.vit).reduce((a, b) => a + b, 0), n + 1); m.E.proxJam = 0; assert(m.hayJam()); assert(m.terminarJam(9).id > 0); assert(!m.hayJam()); }
 // valores enormes
 m.E.gan = new m.E.din.constructor('1e400'); assert(isFinite(m.slopGanado()));
 console.log('Motor: todo bien');

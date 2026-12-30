@@ -13,6 +13,7 @@ while (m.E.t < horas * 3600) {
   if (E.t < sig) continue; sig = E.t + 1;
   E.lineas.forEach((p, k) => { if (p) { if (p.bugs >= 1 && Math.random() < .8) { m.aplastar(k); m.aplastar(k); } if (p.listo && p.bugs < 2) m.publicar(k); } else { const [g, t] = m.combosBuenas(); m.crear(k, g, t, m.ambIdeal()); } });
   E.ambSel = m.ambIdeal();
+  if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
   E.lineas.forEach((p, k) => { if (p && Math.random() < .2) { let b = null, v = -1; for (const g of F.gente) if (E.gente[g.id]) { const casa = (g.g && g.g.includes(p.g)) || (g.t && g.t.includes(p.t)), x = m.nivel(g.id) * (casa ? 2 : 1) + (E.asig[k] === g.id ? 1 : 0); if (x > v && (!E.asig.includes(g.id) || E.asig[k] === g.id)) { v = x; b = g.id; } } if (b && E.asig[k] !== b) m.asignar(b, k); } }); if (globos && Math.random() < .3) { m.globo(); globos = 0; }
@@ -26,5 +27,5 @@ while (m.E.t < horas * 3600) {
   const s = m.slopGanado(); // pivota cuando el ritmo de slop deja de mejorar
   if (s > 0 && E.st.pivotes < maxPiv) { const r = s / (edad + 60); if (r > ultSlop) { ultSlop = r; tSlop = E.t; } else if (E.t - tSlop > 90 && s >= Math.max(5, E.slopT * (edad > 1500 ? 0.12 : 0.6))) { hito(E.t, `====== PIVOTE ${E.st.pivotes + 1}: +${s} slop tras ${h(edad)}, gan ${E.gan.toExponential(1)}`); const pw = E.st.pivotes >= 1 && E.st.pivotes % 2 ? F.palabras.slice().sort((a, b) => m.nivelPal(a.id) - m.nivelPal(b.id))[0].id : null; m.pivotar(pw); if (pw) console.log('            palabra', pw); for (let k = 0; k < 3; k++) for (const n of F.slop.slice().sort((a, b) => a.c - b.c)) if (m.comprarSlop(n.id)) console.log('            slop:', n.n); ultSlop = 0; tSlop = m.E.t; ultCompra = m.E.t; } }
 }
-console.log('retos', m.sumaPal(), 'gente', F.gente.filter(g => m.E.gente[g.id]).map(g => g.n + ' ' + m.nivel(g.id)).join(', '), 'encargos', m.E.st.encargos, 'humo', m.E.st.pelotazos, 'trofeos', m.E.trofeos, 'obj', m.E.obj);
+console.log('retos', m.sumaPal(), 'gente', F.gente.filter(g => m.E.gente[g.id]).map(g => g.n + ' ' + m.nivel(g.id)).join(', '), 'encargos', m.E.st.encargos, 'humo', m.E.st.pelotazos, 'vitrina', Object.values(m.E.vit).reduce((a, b) => a + b, 0), 'trofeos', m.E.trofeos, 'obj', m.E.obj);
 console.log('logros', Object.keys(m.E.logros).length, 'combos', Object.keys(m.E.combos).length, 'slop', m.E.slopT);

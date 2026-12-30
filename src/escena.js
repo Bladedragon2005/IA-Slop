@@ -210,6 +210,16 @@ var ESCENA = (function () {
     R('#1b1526', X + 3, y - 14, 10, 14); R('#a5e8ff', X + 4, y - 13, 8, 13); caja(X + (w >> 1) - 6, Y + 4, 11, 36, '#241a35'); 'HUMO'.split('').forEach((l, i) => txt(l, X + (w >> 1) - 2, Y + 8 + i * 8, m.E.ano.riv && m.E.ano.riv.ya ? '#7a6a8a' : Math.sin(t * 11 + i) > -0.97 ? '#8ff0ff' : '#3d6f86'));
     R('#4d5866', X + 6, Y - 12, 8, 12); R('#a9b4bd', X + 5, Y - 13, 10, 2); for (let i = 0; i < 9; i++) { const q = (t * 9 + i * 8) % 72; x.globalAlpha = 0.55 * (1 - q / 72); disco(X + 10 + Math.sin(q * 0.09 + i) * 5, Y - 16 - q, 2 + q * 0.09 | 0, '#d9d3e4'); } x.globalAlpha = 1;
   }
+  // ---------- el sótano, con la vitrina ----------
+  const SOT = 146;
+  function sotano(y) { // y: nivel de la calle
+    const Y0 = y + 46; if (Y0 > H) return; const X = (W - BW) >> 1, h = 92, Y = Y0 + 14; R('#3b2a2e', 0, Y0, W, H - Y0 + 4); R('#2b1e24', 0, Y0, W, 2);
+    for (let i = 0; i < 90; i++) { const a = az(i + 11) * W, b = Y0 + 5 + az(i + 300) * 130; R(i % 3 ? '#4d383a' : '#2e2126', a, b, 3 + az(i) * 6, 2 + (i & 1)); } for (const [a, b] of [[14, 40], [W - 30, 70], [22, 96]]) { R('#e8dcc4', a, b + Y0, 9, 2); R('#e8dcc4', a - 1, b + Y0 - 1, 2, 4); R('#e8dcc4', a + 8, b + Y0 - 1, 2, 4); } R('#7a8a98', 0, Y0 + 30, X, 5); R('#a9b4bd', 0, Y0 + 30, X, 1); R('#7a8a98', X + BW, Y0 + 58, W, 5); R('#a9b4bd', X + BW, Y0 + 58, W, 1);
+    R('#1b1526', X - 7, Y - 5, BW + 14, h + 12); R('#6d4d63', X - 6, Y - 4, BW + 12, 4); x.save(); x.beginPath(); x.rect(X, Y, BW, h); x.clip(); pared(X, Y, BW, h, '#4a3040', () => { for (let j = 0; j < 9; j++) for (let i = 0; i < BW / 18 + 1; i++) R('#553849', X + i * 18 + (j & 1) * 9 - 9, Y + j * 9, 16, 7); }); suelo(X, Y, BW, h, '#6b4a34', 24); x.restore();
+    const s = 'MUSEO DE LO QUE HICIMOS', a = anc(s); caja(X + (BW - a >> 1) - 6, Y + 4, a + 12, 12, '#c99a4a'); txt(s, X + (BW - a >> 1), Y + 7, '#3a2410');
+    const n = F.vitrina.length / 2, cw = Math.floor((BW - 20) / n); F.vitrina.forEach((v, i) => { const px = X + 10 + (i % n) * cw + (cw >> 1), py = Y + (i < n ? 48 : 83), l = m.E.vit[v.id]; if (l) halo(px, py - 12, 20, '#ffdf9a', 0.35); R('#8a5a34', px - 14, py, 28, 3); R('#b8804c', px - 14, py, 28, 1); R('#5e3527', px - 12, py + 3, 2, 3); R('#5e3527', px + 10, py + 3, 2, 3); if (l) { x.drawImage(SPR.fino('v_' + v.id), px - 14, py - 26 + (Math.sin(t * 2 + i) > 0.9 ? -1 : 0)); if (l >= F.NIVELVIT) for (let q = 0; q < 3; q++) if (Math.sin(t * 4 + q * 2 + i) > 0.6) R('#fff', px - 12 + az(q + i) * 24, py - 24 + az(q + i * 3) * 20, 1, 1); } else { R('rgba(20,12,28,.5)', px - 7, py - 13, 14, 13); txt('?', px - 1, py - 9, '#8a6a7a'); } R('rgba(200,235,255,.13)', px - 14, py - 24, 28, 24); R('rgba(255,255,255,.25)', px - 12, py - 23, 1, 18); });
+    paseo(777, X + 12, BW - 24, Y + h - 1, 9, ['c', 'g', 'v', 'gorra', 'barba']);
+  }
   // ---------- la torre ----------
   function planta(i, X, Y) { // Y = parte de arriba, incluido el forjado
     const a = F.ias[i], h = altoP(i) - LOSA, n = m.E.ia[a.id] || 0, g = golpe[a.id] || 0, RX = X + ASC, RW = BW - ASC; if (g > 0) Y -= Math.round(Math.sin(g * 16) * g * 4);
@@ -235,7 +245,7 @@ var ESCENA = (function () {
   function ascensor(X, sue, dt) { const N = Math.max(1, plantasLlenas() + 1); if (ascE > 0) ascE -= dt; else { const y1 = baseP(ascD), d = y1 - ascY; if (Math.abs(d) < 2) { ascY = y1; ascE = 1.5 + Math.random() * 2; ascD = Math.floor(Math.random() * N); } else ascY += Math.sign(d) * Math.min(Math.abs(d), dt * 85); } const y = sue - ascY; if (y > 0 && y - 40 < H) { const te = sue - baseP(plantas()); if (y - 37 > te) R('#0f0a18', X + 8, te, 1, y - 37 - te); caja(X + 1, y - 37, ASC - 4, 36, '#8a7a9c'); R('#ffe9b0', X + 3, y - 34, ASC - 8, 30); figura(X + 8, y - 3, alguien(Math.floor(ascD * 7 + 3)), 0, t, 1); } }
   function torre(dt) {
     const X = (W - BW) >> 1, N = plantas(), sue = H - BASE + cam; humoAi(); calle(sue);
-    for (let i = 0; i < N; i++) { const y = sue - baseP(i) - altoP(i); if (y < H + 5 && y + altoP(i) > -8) planta(i, X, y); } ascensor(X, sue, dt); delante(sue); azotea(X, sue - baseP(N));
+    for (let i = 0; i < N; i++) { const y = sue - baseP(i) - altoP(i); if (y < H + 5 && y + altoP(i) > -8) planta(i, X, y); } ascensor(X, sue, dt); sotano(sue); delante(sue); azotea(X, sue - baseP(N));
   }
   function azotea(X, y) {
     if (y < -140 || y > H + 10) return; R('#2e2138', X - 11, y - 5, BW + 22, 6); R('#a27c90', X - 11, y - 5, BW + 22, 2); R('#6d4d63', X - 11, y - 3, BW + 22, 2); y -= 5;
@@ -290,7 +300,7 @@ var ESCENA = (function () {
   function medir() {
     const r = cv.parentElement.getBoundingClientRect(); if (!r.width || !r.height) return; const dpr = window.devicePixelRatio || 1; let px = Math.max(1, Math.floor(r.width * dpr / 372)); if (r.width * dpr / px > 620) px++; esc = px / dpr;
     W = Math.max(250, Math.ceil(r.width / esc)); H = Math.max(120, Math.ceil(r.height / esc)); BW = Math.max(236, Math.min(384, W < 330 ? W - 22 : W * 0.8)) & ~1; cv.width = W; cv.height = H; cv.style.width = W * esc + 'px'; cv.style.height = H * esc + 'px'; x.imageSmoothingEnabled = false; cieloK = ''; }
-  const limite = v => Math.max(0, Math.min(Math.max(0, alturaTotal() - H + BASE + 24), v));
+  const limite = v => Math.max(m.E.st.juegos >= 12 ? -SOT : 0, Math.min(Math.max(0, alturaTotal() - H + BASE + 24), v));
   function dibujar(dt) {
     t += quieto ? dt * 0.15 : dt; hora = (0.47 + t / DURDIA) % 1; for (const k in golpe) golpe[k] = Math.max(0, golpe[k] - dt * 1.6);
     if (sig != null) { cam += (sig - cam) * Math.min(1, dt * 5); if (Math.abs(sig - cam) < 0.5) { cam = sig; sig = null; } }
@@ -306,6 +316,6 @@ var ESCENA = (function () {
     iniciar(c) { cv = c; x = cv.getContext('2d'); medir(); new ResizeObserver(medir).observe(cv.parentElement); },
     dibujar, mover, salir() { raton = null; }, desplazar(d) { sig = null; cam = limite(cam + d); },
     irA(id) { const i = F.ias.findIndex(a => a.id === id); if (i >= 0) sig = limite(baseP(i) - (H - BASE - altoP(i)) / 2); },
-    golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, ola(luz, f) { if (olaS) return; olaS = { t: quieto ? 0.9 : 0, luz, f }; if (document.hidden) { olaS = null; f(); } }, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
+    sotano() { sig = -SOT; }, golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, ola(luz, f) { if (olaS) return; olaS = { t: quieto ? 0.9 : 0, luz, f }; if (document.hidden) { olaS = null; f(); } }, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
   };
 })();
