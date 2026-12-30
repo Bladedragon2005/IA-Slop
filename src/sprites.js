@@ -76,6 +76,8 @@ var SPR = (function () {
     v_tetera: '............/.....y....../....tttt..../..tttttttt../t.tstttttt.t/tttsttttttt./.ttttttttt../..tttttttt../..vttttttv../...vvvvvv.../............/............',
     slop: '............/.....l....../....llp...../....lpp...../...lpppp..../...lppppp.../..lpwkpwkp../..lpppppppp./.lppppppppp./.lpppkkkppp./pppppppppppp/............',
     ajustes: '............/.....gg...../..gg.gg.gg../..gggggggg../...gg..gg.../.ggg....ggg./.ggg....ggg./...gg..gg.../..gggggggg../..gg.gg.gg../.....gg...../............',
+    tentaculo: '......pp..../....ppppp.../...pplllpp../...pwwlpp../...pkwllp.../....pllp..../...pllpp..../..plllp...../..pllpp...../.pplllpp..../.pllllllp.../pplllllllpp.',
+    cerebro_i: '............/...iiiiii.../..iiriirii../.iriiiiiiri./.iiiriiriii./.iriirriiri./.iiiriiriii./.iiriiiirii./..iiirriii../....irii..../.....rr...../............',
     reloj: '............/...wwwwww.../..wggkgggw../.wgggkggggw./.wgggkggggw./.wgggkkkggw./.wggggggggw./.wggggggggw./..wggggggw../...wwwwww.../............/............',
     estrella: '............/.....yy...../.....yy...../....yyyy..../.yyyyyyyyyy./..yyyyyyyy../...yyyyyy.../...yyyyyy.../..yyy..yyy../..yy....yy../............/............',
     gente: '............/...kk..mm.../..kkkkmmmm../..kcckmccm../..cccccccc../...cc..cc.../..bbbbrrrr../.bbbbbbrrrr./.bbbbbbrrrr./.bbbbbbrrrr./.bb.bbrr.rr./............',

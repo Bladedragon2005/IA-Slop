@@ -1,6 +1,6 @@
 // Comprobaciones rápidas de las reglas.  node pruebas/motor.js
 const assert = require('assert'), cargar = require('../herramientas/cargar');
-const { MOTOR: m, DATOS: F } = cargar(7), paso = (s, f) => { for (let i = 0; i < s * 4; i++) { m.tic(0.25); f && f(); } };
+const { MOTOR: m, DATOS: F, RARO } = cargar(7), paso = (s, f) => { for (let i = 0; i < s * 4; i++) { m.tic(0.25); f && f(); } };
 // contenido coherente
 for (const l of [F.ias, F.mejoras, F.id, F.slop, F.generos, F.temas, F.sucesos]) assert.equal(new Set(l.map(x => x.id)).size, l.length, 'ids repetidos');
 for (const n of F.id) for (const r of n.req || []) assert(m.INV[r], r); for (const n of F.slop) for (const r of n.req || []) assert(m.SL[r], r);
@@ -38,6 +38,13 @@ for (const v of F.logros.map(l => l[2]).concat(F.objetivos.map(o => o[1]))) { co
 // dentro de tus juegos: niveles encadenados, puerta, vuelta entera y guardado
 { m.empezar(); const D = m.E.din.constructor; m.E.st.juegos = 60; m.E.st.notaMax = 85; m.tic(0.25); assert(m.E.den); const c0 = m.multD(); for (let i = 0; i < 12; i++) m.tocarD(0); assert(m.comprarD(0, 0)); m.tic(1); assert(m.multD() > c0); assert.equal(m.tocarD(1), null);
   for (let i = 0; i < F.dentro.length; i++) { assert(!m.bajarD(i)); m.E.den.niv[i].r = new D(1e9); assert.equal(m.bajarD(i), i < 4 ? 'baja' : 'vuelta'); if (i === 0) { m.cargar(m.serializar()); m.E.den.niv[1].n[0] = 5; assert(m.empujeD(1) >= 1); m.tic(1); assert(m.empujeD(1) > 1); } } assert.equal(m.E.den.mu, 1); assert(!m.E.den.niv[1].ab); assert(m.multD() >= 1.6); m.E.gan = new D(1e15); m.pivotar(); assert.equal(m.E.den.mu, 1); }
+// habilidades: caminos, brazos que se cierran, reglas nuevas y olvidar
+{ m.empezar(); const H = F.habilidades; assert(H.length > 100); const vis = new Set(['centro']); for (const q of vis) for (const v of m.HAB[q].v) vis.add(v); assert.equal(vis.size, H.length); assert(!m.aprender('humo0')); m.E.habX = 1e6; assert(!m.aprender('humo5')); for (const n of ['humo0', 'humo1', 'humo2', 'humo3', 'humo4', 'humo5', 'humo6', 'humoN0', 'humo7', 'humo8', 'humo9', 'humoC0']) assert(m.aprender(n), n); assert(m.M.cla.humo && m.habCerrada(m.HAB.humoC1));
+  for (const n of H) { m.E.hab[n.id] = 1; } m.recalcular(); m.E.ia.propia = 30; paso(200, () => m.E.lineas.forEach((p, k) => { if (!p) m.crear(k, 'puzle', 'gatos'); else if (p.listo) m.publicar(k); })); assert(isFinite(m.E.media) && !isNaN(m.E.din.m)); assert(m.E.hype >= 39); assert(m.olvidar() && !m.olvidar()); assert.equal(Object.keys(m.E.hab).length, 1); }
+// rarezas: tentáculos, botón y préstamos
+{ m.empezar(); const D = m.E.din.constructor, E = m.E; E.slopT = E.slop = 1e4; E.hambre = 99.99; E.ia.propia = 5; paso(1); assert.equal(m.E.fase, 1); m.E.tent = []; m.E.proxTent = 0; m.tic(0.25); assert.equal(m.E.tent.length, 1); m.E.ventas = [{ nom: 'x', nota: 50, tot: new D(1e6), resto: new D(1e6), n: 1 }]; paso(5); m.cargar(m.serializar()); const c = m.E.tent[0].c; assert(c.gt(0)); assert(RARO.reventar(0).v && RARO.reventar(0).v); assert(RARO.reventar(0).c.sub(c.mul(1.7)).abs().lt(1)); assert(RARO.calmar()); assert.equal(m.E.fase, 0);
+  assert(!RARO.pulsar()); m.E.st.pivotes = 1; const p = m.M.prod; assert.equal(RARO.pulsar().n, 1); assert(m.M.prod > p); assert.equal(RARO.pulsar(), null); m.E.bot.n = 30; let pum = 0; for (let i = 0; i < 40 && !pum; i++) { m.E.bot.prox = 0; if (RARO.pulsar().pum) pum = 1; } assert(pum && m.E.bot.n === 0);
+  m.E.st.juegos = 200; m.E.media = 10; m.E.pres = null; m.E.proxPres = 1; m.tic(0.25); assert(m.E.pres); assert(RARO.pedir()); m.cargar(m.serializar()); assert(m.E.pres.debe.gt(8000)); m.E.din = new D(1e6); assert(RARO.pagar()); m.E.proxPres = 1; m.E.media = 10; m.tic(0.25); RARO.pedir(); m.E.pres.fin = 0; m.tic(0.25); assert.equal(m.E.para, 1); }
 // vitrina y jam
 assert.equal(new Set(F.vitrina.map(v => v.id)).size, 16); m.E.vitT = 0; m.E.st.juegos = 50; { const n = Object.values(m.E.vit).reduce((a, b) => a + b, 0); assert(m.hallar(1)); assert.equal(m.hallar(1), null); assert.equal(Object.values(m.E.vit).reduce((a, b) => a + b, 0), n + 1); m.E.proxJam = 0; assert(m.hayJam()); assert(m.terminarJam(9).id > 0); assert(!m.hayJam()); }
 // la ronda de té se repite y cada vez cuesta más

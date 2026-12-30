@@ -292,7 +292,7 @@ var ESCENA = (function () {
     const X = (W - BW) >> 1, N = plantas(), sue = H - BASE + cam; humoAi(); porTrozos(l => calle(sue, l)); if (alza < 1) sotano(sue);
     const al = Math.round(alza * 46), an = m.E.viaje ? Math.sin(t * 5) : 0, tem = alza * an * 2; x.save(); x.translate(Math.round(tem), 0);
     if (al) { patas(X, sue, al, an); x.translate(0, -al + Math.round(Math.abs(Math.sin(t * 5)) * -4 * alza)); }
-    for (let i = 0; i < N; i++) { const y = sue - baseP(i) - altoP(i); if (y < H + 5 && y + altoP(i) > -8) planta(i, X, y); } ascensor(X, sue, dt); azotea(X, sue - baseP(N)); x.restore(); porTrozos(l => delante(sue, l)); grieta(dt, sue);
+    for (let i = 0; i < N; i++) { const y = sue - baseP(i) - altoP(i); if (y < H + 5 && y + altoP(i) > -8) planta(i, X, y); } ascensor(X, sue, dt); azotea(X, sue - baseP(N)); x.restore(); porTrozos(l => delante(sue, l)); grieta(dt, sue); { const c = cam; x.save(); x.translate(0, 0); tentaculos(); x.restore(); cam = c; } bandada();
   }
   // patas de gallina, cortesía del Generador de Manos
   function patas(X, y, al, an) {
@@ -387,6 +387,16 @@ var ESCENA = (function () {
     if (!raton || lug !== 'grieta') return null; const y = H - BASE + Math.round(cam); let q = null, d = 15; for (const s of subs) { const e = Math.hypot(s.X - raton.X, y + s.y - 5 - raton.Y); if (e < d) { d = e; q = s; } } if (!q) return null;
     const ok = q.v < 0.34; if (ok) { q.v = 0; if (!quieto) for (let i = 0; i < 9; i++) partic.push({ x: q.X, y: y + q.y - 6, vx: (Math.random() - 0.5) * 70, vy: -40 - Math.random() * 50, t: 0.9, c: i & 1 ? '#ffdf6b' : '#ffb03d', s: 2 }); } else q.v -= 0.12; return { ok };
   }
+  // tentáculos del slop: suben por las paredes de la torre
+  const puntaT = v => { const X = (W - BW) >> 1, alto = Math.min(baseP(plantas()), H * 0.94), y = H - BASE - v.h * alto * 0.85 - 16; return { x: (v.l ? X + BW + 9 : X - 9) + Math.sin(t * 1.7 + v.s) * 5, y, b: v.l ? X + BW + 5 : X - 5, d: v.l ? 1 : -1 }; };
+  function tentaculos() {
+    const T = m.E.tent; if (!T.length || m.E.viaje) return;
+    for (const v of T) { const p = puntaT(v), y0 = H - BASE + 4, n = Math.max(6, (y0 - p.y) / 4 | 0), gol = v.v < 3 ? Math.sin(t * 40) * 1.5 : 0, gor = Math.min(3, m.E.media ? v.c.div(m.E.media * 60 + 1).toNumber() : 0);
+      for (let k = 0; k <= n; k++) { const f = k / n, x0 = p.b + (p.x - p.b) * f + Math.sin(f * 9 + t * 2 + v.s) * 4 * f + gol, r = 7 - 4 * f + gor * (0.6 + 0.4 * Math.sin(f * 14 - t * 5)), Y = y0 - (y0 - p.y) * f; R('#3d1f66', x0 - r - 1, Y - 2, r * 2 + 2, 6); R('#8f57cc', x0 - r, Y - 2, r * 2, 5); R('#c99bf0', x0 - r + 1, Y - 2, 2, 5); if (k % 3 === 0) R('#f3d8ff', x0 + p.d * r * -0.5, Y, 3, 2); }
+      const bx = p.x | 0, by = p.y | 0; disco(bx, by, 9, '#3d1f66'); disco(bx, by, 8, '#a96be0'); disco(bx - 2, by - 2, 4, '#c99bf0'); R('#fff', bx - 4, by - 3, 8, 6); const mi = raton ? Math.max(-2, Math.min(2, (raton.X - bx) / 30)) : Math.sin(t + v.s) * 2; R('#1b1526', bx - 1 + mi, by - 2, 3, 4); if (Math.sin(t * 0.9 + v.s) > 0.96) R('#a96be0', bx - 4, by - 3, 8, 6); }
+  }
+  function tentaculo() { if (!raton || m.E.viaje) return -1; let q = -1, d = 16; m.E.tent.forEach((v, i) => { const p = puntaT(v), e = Math.hypot(p.x - raton.X, p.y - raton.Y); if (e < d) { d = e; q = i; } }); return q; }
+  let males = 0; function bandada() { if (males < 5) return; for (let i = 0; i < 34; i++) { const X = (az(i) * (W + 40) + t * (i % 3 ? 0 : 14 + i)) % (W + 40) - 20, Y = i % 3 ? H - BASE - az(i + 40) * 14 + 6 : 20 + az(i + 9) * H * 0.7 + Math.sin(t * 3 + i) * 8; x.drawImage(SPR.lienzo('palomas'), X | 0, (Y - 10 + (Math.sin(t * 4 + i * 2) > 0.5 ? 1 : 0)) | 0); } }
   function reunion() { const s = 'REUNION', e = 5, w = anc(s) * e, X = W - w >> 1, Y = H * 0.36 | 0; R('rgba(40,44,52,.55)', 0, 0, W, H); R('#1b1526', X - 14, Y - 12, w + 28, 62); R('#e4e4da', X - 12, Y - 10, w + 24, 58); x.save(); x.translate(X, Y); x.scale(e, e); txt(s, 0, 0, '#d8434d'); x.restore(); const q = ['PODRIA HABER SIDO UN CORREO', 'COMPARTO PANTALLA. ¿SE VE?', 'SE TE OYE CON ECO', 'LO VEMOS EN OTRA REUNION'][Math.floor(t / 4) % 4]; txt(q, W - anc(q) >> 1, Y + 35, '#3a424c'); }
   const POST = {}; function postal(id) { // miniatura del sitio
     if (POST[id]) return POST[id]; const g = [x, W, H, cam, andado, t, cieloC, cieloK, cHoriz, noche], c = document.createElement('canvas'); const gr = enCasa(id === 'casa' ? null : id); c.width = W = gr ? 260 : 150; c.height = H = gr ? 166 : 96; x = c.getContext('2d'); cam = 0; andado = 40; t = 21; cieloC = null; cieloK = ''; const ho = hora; hora = 0.3; noche = 0; const l = id === 'casa' ? null : id;
@@ -394,7 +404,7 @@ var ESCENA = (function () {
     [x, W, H, cam, andado, t, cieloC, cieloK, cHoriz, noche] = g; hora = ho; cieloK = ''; for (const k in CIUDAD) delete CIUDAD[k]; return POST[id] = c.toDataURL(); }
   const limite = v => Math.max(m.E.st.juegos >= 12 ? -SOT : 0, Math.min(Math.max(0, alturaTotal() - H + BASE + 24), v));
   function dibujar(dt) {
-    t += quieto ? dt * 0.15 : dt; hora = (0.47 + t / DURDIA) % 1; for (const k in golpe) golpe[k] = Math.max(0, golpe[k] - dt * 1.6);
+    t += quieto ? dt * 0.15 : dt; hora = males >= 7 ? 0.8 : (0.47 + t / DURDIA) % 1; for (const k in golpe) golpe[k] = Math.max(0, golpe[k] - dt * 1.6);
     if (sig != null) { cam += (sig - cam) * Math.min(1, dt * 5); if (Math.abs(sig - cam) < 0.5) { cam = sig; sig = null; } }
     cam = limite(cam); const c = cam; cam = Math.round(cam); if (m.E.ia.propia) { if (mano && t > mano.fin) { mano = null; proxMano = t + 25 + Math.random() * 40; } else if (!mano && t > proxMano) mano = { i: 25 + Math.floor(Math.random() * 475), fin: t + 40 }; } lug = m.E.lugar; const viaja = !!m.E.viaje, an = ancho(); if (an !== BW) BW = an; if (viaja) { if (cam < 0 || cam > 60) sig = 0; }
     alza += ((viaja ? 1 : 0) > alza ? 1 : -1) * dt * 0.8; alza = Math.max(0, Math.min(1, alza)); if (viaja && m.E.viaje.fin - m.E.t < 1.3) alza = Math.min(alza, Math.max(0.05, (m.E.viaje.fin - m.E.t) / 1.3)); if (viaja && alza >= 0.95) andado += dt * 85; else if (!viaja && alza === 0 && lug == null) andado = 0;
@@ -410,7 +420,7 @@ var ESCENA = (function () {
   }
   return {
     iniciar(c) { cv = c; x = cv.getContext('2d'); medir(); new ResizeObserver(medir).observe(cv.parentElement); },
-    dibujar, mover, salir() { raton = null; }, desplazar(d) { if (m.E.viaje) return; sig = null; cam = limite(cam + (lug === 'reves' ? -d : d)); }, postal, rematar, muge() { muu = 1.6; }, get andado() { return andado; },
+    dibujar, mover, salir() { raton = null; }, desplazar(d) { if (m.E.viaje) return; sig = null; cam = limite(cam + (lug === 'reves' ? -d : d)); }, postal, rematar, tentaculo, set males(v) { males = v; }, muge() { muu = 1.6; }, get andado() { return andado; },
     irA(id) { const i = F.ias.findIndex(a => a.id === id); if (i >= 0) sig = limite(baseP(i) - (H - BASE - altoP(i)) / 2); },
     sotano() { sig = -SOT; }, lanzarJuego, set estacion(v) { forzada = v; nieve = v === 3 ? 1 : 0; }, golpe(id) { golpe[id] = 0.6; }, soltar, lanzarGlobo, ola(luz, f) { if (olaS) return; olaS = { t: quieto ? 0.9 : 0, luz, f }; if (document.hidden) { olaS = null; f(); } }, cogerMano() { mano = null; proxMano = t + 45 + Math.random() * 60; }, levantar() { proxMano = 0; }, cogerGlobo() { const g = globoS; globoS = null; return g; }, persona, get noche() { return noche; }, get alto() { return cam > 760; }, get esc() { return esc; }, set hora(v) { t = ((v - 0.47 + 1) % 1) * DURDIA; }, set quieto(v) { quieto = v; }, get quieto() { return quieto; }
   };
