@@ -10,12 +10,12 @@ var MOTOR = (function () {
 
   function empresa() { // lo que se pierde al pivotar
     return { din: D(0), gan: D(0), fans: 0, hype: 0, sos: 0, verdad: 0, negado: 0, ia: {}, mej: {}, inv: {}, id: 0, amb: 0, ambSel: 0, ambN: [0],
-      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' } };
+      lineas: [], ventas: [], ultimas: [], exp: {}, buffs: [], rec: {}, notaExtra: 0, total: D(0), juegos: 0, t0: 0, palabra: null, sagas: {}, ano: { fin: 0, n: 1, mejor: 0, nom: '' }, ref: {}, enc: [], proxEnc: 0, bolsa: null, valor: 0 };
   }
   function nueva() {
     return Object.assign(empresa(), { v: VERSION, t: 0, slop: 0, slopT: 0, sl: {}, combos: {}, logros: {}, moda: null, suceso: null, proxSuceso: 150, proxGlobo: 100,
-      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, media: 0, mediaId: 0, ganT: D(0), mejor: null,
-      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, tapas: 0, final: 0 }, guardado: Date.now() });
+      aut: { crear: 1, publicar: 1, listo: 1, comprar: 1, marketing: 1, ambicion: 1, pivotar: 0, asignar: 1 }, hist: [], gente: {}, asig: [], pal: {}, chis: 0, chisT: 0, ch: {}, trofeos: 0, obj: 0, encN: 0, media: 0, mediaId: 0, ganT: D(0), mejor: null,
+      st: { clics: 0, aplastados: 0, globos: 0, juegos: 0, pivotes: 0, verdad: 0, negado: 0, modas: 0, sucesos: 0, notaMax: 0, notaMin: 100, fansMax: 0, hypeMax: 0, iaMax: {}, campanas: 0, escandalo: 0, vistos: {}, saga: 0, galas: 0, encargos: 0, reformas: 0, pelotazos: 0, dobles: 0, tapas: 0, final: 0 }, guardado: Date.now() });
   }
 
   // ---------- multiplicadores ----------
@@ -36,6 +36,7 @@ var MOTOR = (function () {
     for (const m of F.mejoras) if (E.mej[m.id]) { ap(m.ef); ap(m.ef2); }
     for (const n of F.id) if (E.inv[n.id]) ap(n.ef);
     for (const n of F.slop) if (E.sl[n.id]) ap(n.ef);
+    for (const id in E.ref) { const r = F.reformas[id][E.ref[id] - 1]; if (r) ap(r[2]); } M.fama = Math.pow(1 + E.st.encargos / 4, 0.2);
     if (E.verdad) M.ia.propia = (M.ia.propia || 1) * 4;
     if (M.quinientos) M.ia.propia = (M.ia.propia || 1) * M.quinientos;
     M.logros = 1 + Object.keys(E.logros).length * 0.01;
@@ -158,7 +159,7 @@ var MOTOR = (function () {
   const multFans = () => Math.pow(1 + E.fans / 200, 0.12);
   const enModa = (g, t) => E.moda ? (E.moda.g === g ? 1 + 0.8 * M.moda : 1) * (E.moda.t === t ? 1 + 0.4 * M.moda : 1) : 1;
   const secreto = () => !E.verdad && (E.ia.propia || 0) > 0;
-  const multVenta = () => M.venta * M.trofeo * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
+  const multVenta = () => M.venta * M.fama * M.trofeo * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
   function publicar(k) {
     const p = E.lineas[k]; if (!p || !p.listo) return false;
     const ap = aporta(k, p), nota = E.palabra === 'cuantico' ? 1 + Math.floor(az() * 100) : Math.max(1, Math.min(100, Math.round(prevista(p) + (az() + az() - 1) * 8))), moda = enModa(p.g, p.t);
@@ -184,7 +185,7 @@ var MOTOR = (function () {
     E.ventas.unshift(j); E.hist.unshift({ nom: j.nom, g: j.g, t: j.t, a: j.a, nota, tot: R, sem: j.sem, n: j.n }); if (E.hist.length > 60) E.hist.pop();
     if (nota >= 40) { E.ambN[p.a] = (E.ambN[p.a] || 0) + 1; if (p.a === E.amb && E.ambN[p.a] >= 5) { E.amb++; E.ambN[E.amb] = 0; avisar('ambicion', E.amb); } }
     E.lineas[k] = null;
-    avisar('publicar', j); if (nuevo) avisar('combo', j);
+    entregar(j); avisar('publicar', j); if (nuevo) avisar('combo', j);
     return j;
   }
   function combosBuenas() { // la mejor opción que un estudio "listo" conoce
@@ -192,7 +193,7 @@ var MOTOR = (function () {
     for (const g of generos()) for (const t of temas()) {
       const c = g.id + '_' + t.id, sabe = E.combos[c];
       let v = (sabe != null ? sabe : 48) - 14 * repes(g.id, t.id) - 14 * E.lineas.filter(p => p && p.g === g.id && p.t === t.id).length;
-      v += (enModa(g.id, t.id) - 1) * 25 + az() * 6;
+      v += (enModa(g.id, t.id) - 1) * 25 + (E.enc.some(e => encaja(e, { g: g.id, t: t.id })) ? 12 : 0) + az() * 6;
       if (v > mv) { mv = v; mejor = [g.id, t.id]; }
     }
     return mejor;
@@ -253,9 +254,9 @@ var MOTOR = (function () {
   }
 
   // ---------- pivotar ----------
-  const UMBRAL = 1e11;
-  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 11)) * M.slopmul);
-  const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 11);
+  const UMBRAL = 1e12;
+  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 12)) * M.slopmul);
+  const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 12);
   function pivotar(palabra) {
     const s = slopGanado(); if (s < 1) return false;
     reiniciar(palabra); E.slop += s; E.slopT += s; E.st.pivotes++; recalcular();
@@ -284,6 +285,37 @@ var MOTOR = (function () {
     if (g) { E.trofeos++; E.st.galas++; E.hype = Math.min(100, E.hype + 40); } E.ano = { fin: E.t + ANO, n: E.ano.n + 1, mejor: 0, nom: '' }; recalcular(); avisar('gala', d);
   }
 
+  // ---------- reformas ----------
+  const reformable = id => !E.ref[id] && (E.ia[id] || 0) >= F.REFORMA;
+  function reformar(id, i) { if (!reformable(id) || !F.reformas[id][i]) return false; E.ref[id] = i + 1; E.st.reformas++; recalcular(); avisar('reforma', { id, r: F.reformas[id][i] }); return true; }
+  // ---------- encargos ----------
+  const hayEncargos = () => E.st.juegos >= 10;
+  const encaja = (e, j) => (!e.g || e.g === j.g) && (!e.t || e.t === j.t);
+  function nuevoEncargo() {
+    let c, n = 0; do c = Math.floor(az() * F.clientes.length); while (E.enc.some(e => e.c === c) && ++n < 20);
+    const q = az(), dos = q > 0.75, e = { c, n: ++E.encN, g: q < 0.45 || dos ? elige(generos()).id : null, t: q >= 0.45 ? elige(temas()).id : null, nota: Math.max(35, Math.min(95, Math.round((48 + M.nota * 0.9 + az() * 16 - (dos ? 8 : 0)) / 5) * 5)), limpio: az() < 0.25 ? 1 : 0, fin: E.t + 420 };
+    const dif = 1 + (dos ? 0.6 : 0) + (e.limpio ? 0.3 : 0), k = az(); e.pr = k < 0.55 ? ['min', Math.round(dif * 10) / 10] : k < 0.85 ? ['idmin', Math.round(dif * 25) / 10] : ['hype', Math.round(35 * dif)];
+    E.enc.push(e);
+  }
+  function entregar(j) { // un juego publicado puede cumplir varios encargos a la vez
+    for (const e of E.enc.slice()) if (encaja(e, j) && j.nota >= e.nota && (!e.limpio || !j.bugs)) { E.enc.splice(E.enc.indexOf(e), 1); E.st.encargos++; E.proxEnc = E.t + 60; recalcular(); avisar('encargo', { e, p: premio(e.pr), j }); }
+  }
+  function rechazar(n) { const i = E.enc.findIndex(e => e.n === +n); if (i < 0) return false; E.enc.splice(i, 1); E.proxEnc = Math.max(E.proxEnc, E.t + 45); return true; }
+  // ---------- la Bolsa de Humo ---------- el precio sigue a tus ingresos, así que siempre importa
+  const hayBolsa = () => E.st.juegos >= 25, TOPEACC = 10, COMISION = 0.03;
+  const accion = v => D(Math.max(E.valor, 1)).mul(10 * v.p / 100);
+  function abrirBolsa() { E.bolsa = F.valores.map(v => ({ id: v.id, p: v.b * (0.6 + az() * 0.8), m: 0, fin: 0, h: [], n: 0, c: 0, r: 0 })); for (let i = 0; i < 40; i++) moverBolsa(); }
+  function moverBolsa() {
+    E.bolsa.forEach((v, i) => {
+      const f = F.valores[i]; if (v.fin-- <= 0) { const q = az(), sesgo = v.p > f.b * 1.5 ? 0.3 : v.p < f.b * 0.6 ? -0.3 : 0; v.m = q < 0.32 + sesgo ? -1 : q < 0.68 + sesgo ? 1 : q < 0.76 ? 3 : 0; v.fin = 6 + Math.floor(az() * 14); v.r = az() < 0.72 ? Math.sign(v.m) : [-1, 0, 1][Math.floor(az() * 3)]; }
+      v.p *= 1 + (v.m * 0.018 + (az() - 0.5) * 0.06) * f.s + (f.b - v.p) / f.b * 0.008; if (v.m === 3 && az() < 0.12) { v.p *= 0.5; v.m = -1; v.fin = 6; }
+      v.p = Math.max(5, Math.min(f.b * 6, v.p)); v.h.push(Math.round(v.p * 10) / 10); if (v.h.length > 48) v.h.shift();
+    });
+  }
+  const valorDe = id => E.bolsa && E.bolsa.find(v => v.id === id);
+  function comprarValor(id, k) { const v = valorDe(id); if (!v) return false; let n = 0; while (n < k && v.n < TOPEACC && E.din.gte(accion(v).mul(1 + COMISION))) { E.din = E.din.sub(accion(v).mul(1 + COMISION)); v.c = (v.c * v.n + v.p) / (v.n + 1); v.n++; n++; } if (n) avisar('bolsa', { id, n }); return n; }
+  function venderValor(id) { const v = valorDe(id); if (!v || !v.n) return false; const c = accion(v).mul(v.n * (1 - COMISION)), g = v.p * (1 - COMISION) / (v.c * (1 + COMISION)); E.din = E.din.add(c); if (g > 1) { E.gan = E.gan.add(c.mul(1 - 1 / g)); E.st.pelotazos++; } if (g >= 2) E.st.dobles++; v.n = 0; v.c = 0; ganAntes = E.gan; avisar('bolsa', { id, n: 0, c, g }); return { c, g }; }
+
   // ---------- reloj ----------
   function ingresar(c) { E.din = E.din.add(c); E.gan = E.gan.add(c); E.ganT = E.ganT.add(c); }
   function nuevaModa() {
@@ -307,7 +339,7 @@ var MOTOR = (function () {
       case 'slopn': return Object.keys(E.sl).length + E.st.tapas >= a; case 'nivel': return F.gente.some(g => E.gente[g.id] && nivel(g.id) >= a); case 'suceso': return !!s.vistos[a]; case 'reto': return sumaPal() >= a; case 'retos6': return F.palabras.every(p => nivelPal(p.id) > 0); case 'combos': return Object.keys(E.combos).length >= a; default: return (s[k] || 0) >= a;
     }
   }
-  let reloj1 = 0, reloj2 = 0, idAntes = 0, ganAntes = null;
+  let pasoB = 0, reloj1 = 0, reloj2 = 0, idAntes = 0, ganAntes = null;
   function tic(dt) {
     dt *= M.tiempo;
     E.t += dt;
@@ -339,6 +371,9 @@ var MOTOR = (function () {
       F.logros.forEach((l, i) => { if (!E.logros[i] && logro(l[2])) { E.logros[i] = 1; recalcular(); avisar('logro', l); } });
       reloj1 = 0;
       for (const g of F.gente) if (!E.gente[g.id] && logro(g.v)) { E.gente[g.id] = { xp: 0 }; recalcular(); avisar('persona', g); }
+      E.valor += (E.media - E.valor) * (E.valor ? 0.01 : 1);
+      if (hayEncargos()) { E.enc = E.enc.filter(e => e.fin > E.t); if (E.enc.length < 3 && E.t > E.proxEnc) { nuevoEncargo(); E.proxEnc = E.t + 60; avisar('nuevoencargo'); } }
+      if (hayBolsa()) { if (!E.bolsa) abrirBolsa(); if (++pasoB % 4 === 0) moverBolsa(); }
       if (E.aut.asignar) asignarSolo();
       if (E.palabra && nivelPal(E.palabra) < F.NIVELMAX && E.gan.gte(metaPal(E.palabra))) { E.pal[E.palabra] = nivelPal(E.palabra) + 1; recalcular(); avisar('palabra', PAL[E.palabra]); }
       if (!E.ano.fin) E.ano.fin = E.t + ANO; else if (E.t > E.ano.fin && E.juegos > 4) gala();
@@ -386,6 +421,6 @@ var MOTOR = (function () {
 
   return { get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
     empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
-    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
+    generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, multSlop, chispasGanadas, abrirTapa, chDisp, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, reformable, reformar, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();

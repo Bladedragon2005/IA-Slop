@@ -57,6 +57,7 @@ var SPR = (function () {
     megafono: '............/.........rr./.......rrrr./.wwwwrrrrrr./.wwwwrrrrrr./.wwwwrrrrrr./.wwwwrrrrrr./..mm...rrrr./..mm.....rr./..mm......../..mm......../............',
     catalogo: '............/.rrr.bb.yyy./.rrr.bb.yyy./.rwr.bb.yky./.rwr.bw.yky./.rwr.bw.yky./.rrr.bb.yyy./.rrr.bb.yyy./mmmmmmmmmmmm/eeeeeeeeeeee/............/............',
     trofeo: '............/..yyyyyyyy../.y.yyyywy.y./.y.yyyywy.y./..yyyyyyyy../....yyyy..../.....yy...../.....oo...../....oooo..../...mmmmmm.../...mmmmmm.../............',
+    carta: '............/............/.wwwwwwwwww./.wdwwwwwwdw./.wwdwwwwdww./.wwwdwwdwww./.wwwwddwwww./.wwwwrrwwww./.wwwwrrwwww./.wwwwwwwwww./............/............',
     slop: '............/.....l....../....llp...../....lpp...../...lpppp..../...lppppp.../..lpwkpwkp../..lpppppppp./.lppppppppp./.lpppkkkppp./pppppppppppp/............',
     ajustes: '............/.....gg...../..gg.gg.gg../..gggggggg../...gg..gg.../.ggg....ggg./.ggg....ggg./...gg..gg.../..gggggggg../..gg.gg.gg../.....gg...../............',
     reloj: '............/...wwwwww.../..wggkgggw../.wgggkggggw./.wgggkggggw./.wgggkkkggw./.wggggggggw./.wggggggggw./..wggggggw../...wwwwww.../............/............',

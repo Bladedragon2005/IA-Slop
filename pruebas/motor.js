@@ -17,6 +17,10 @@ paso(30); const txt = m.serializar(), c0 = m.cps().toString(); m.empezar(); m.ca
 m.E.suceso = { id: 'escandalo', fin: Infinity }; m.cargar(m.serializar()); assert.equal(m.E.suceso.fin, Infinity); assert(m.decidir(0)); assert(m.E.verdad && !m.secreto());
 // pivotar
 assert(!m.pivotar()); m.E.gan = new m.E.din.constructor(1e14); const sl = m.slopGanado(); assert(sl > 0); m.pivotar(); assert.equal(m.E.slop, sl); assert.equal(m.E.st.pivotes, 1); assert(m.E.din.eq(0)); assert(m.cps().eq(0));
+// reformas, encargos y bolsa
+m.E.ia.propia = 50; const p0 = m.cps(); assert(m.reformar('propia', 0) && !m.reformar('propia', 1)); assert(m.cps().div(p0).toNumber() > 3.9); for (const i of F.ias) { assert.equal(F.reformas[i.id].length, 2); }
+m.E.st.juegos = 30; m.E.media = 100; paso(200); assert(m.E.enc.length && m.E.bolsa.length === F.valores.length); const en = m.E.enc[0], n1 = m.E.st.encargos; Object.assign(en, { nota: 1, limpio: 0 }); m.E.lineas = [null]; assert(m.crear(0, en.g || 'puzle', en.t || 'gatos')); for (let i = 0; i < 200 && !m.E.lineas[0].listo; i++) m.tic(0.25); m.publicar(0); assert(m.E.st.encargos > n1, 'encargo cobrado');
+m.E.din = new m.E.din.constructor(1e9); assert.equal(m.comprarValor('nft', 99), m.TOPEACC); m.valorDe('nft').p *= 3; assert(m.venderValor('nft').g > 2); m.cargar(m.serializar()); assert.equal(m.E.bolsa.length, F.valores.length);
 // valores enormes
 m.E.gan = new m.E.din.constructor('1e400'); assert(isFinite(m.slopGanado()));
 console.log('Motor: todo bien');

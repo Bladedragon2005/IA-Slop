@@ -15,19 +15,19 @@ DATOS.ias = [
     d: 'Hace el arte del juego. Cada personaje sale con entre cuatro y once dedos, según el día.' },
   { id: 'agentes', n: 'Enjambre de Agentes', u: 'enjambre', c: 1.4e8, p: 800,
     d: 'Cuarenta agentes autónomos que se convocan reuniones entre ellos. A veces, por accidente, programan.' },
-  { id: 'granja', n: 'Granja de GPUs', u: 'pasillo', c: 1.6e10, p: 5300,
+  { id: 'granja', n: 'Granja de GPUs', u: 'pasillo', c: 4e10, p: 5300,
     d: 'Consume como un pueblo de 4.000 habitantes. El pueblo ya se ha quejado, pero a oscuras no se le lee bien.' },
-  { id: 'razonador', n: 'Modelo Razonador', u: 'pensador', c: 2.2e12, p: 37000,
+  { id: 'razonador', n: 'Modelo Razonador', u: 'pensador', c: 1.4e13, p: 37000,
     d: 'Piensa cuarenta minutos antes de decir "hola". Dice un "hola" muy bien argumentado.' },
-  { id: 'iaia', n: 'IA que hace IAs', u: 'incubadora', c: 4e14, p: 270000,
+  { id: 'iaia', n: 'IA que hace IAs', u: 'incubadora', c: 8e15, p: 270000,
     d: 'Sus hijas la llaman "yaya". Ella prefiere "arquitectura fundacional".' },
-  { id: 'lunar', n: 'Centro de Datos Lunar', u: 'cúpula', c: 1e17, p: 2.1e6,
+  { id: 'lunar', n: 'Centro de Datos Lunar', u: 'cúpula', c: 6e18, p: 2.1e6,
     d: 'Refrigeración gratis y latencia de 1,3 segundos. En la presentación pone "tiempo real".' },
-  { id: 'cerebro', n: 'Cerebro Planetario', u: 'océano', c: 3e19, p: 1.7e7,
+  { id: 'cerebro', n: 'Cerebro Planetario', u: 'océano', c: 6e21, p: 1.7e7,
     d: 'Un planeta entero convertido en ordenador. Las ballenas han firmado las condiciones de uso sin leerlas.' },
-  { id: 'universos', n: 'Simulador de Universos', u: 'universo', c: 1.2e22, p: 1.45e8,
+  { id: 'universos', n: 'Simulador de Universos', u: 'universo', c: 8e24, p: 1.45e8,
     d: 'Simula universos completos hasta que en alguno sale un buen juego. Los demás se cierran sin guardar.' },
-  { id: 'singular', n: 'La Singularidad™', u: 'singularidad', c: 6e24, p: 1.35e9,
+  { id: 'singular', n: 'La Singularidad™', u: 'singularidad', c: 1e28, p: 1.35e9,
     d: 'Una inteligencia infinita, omnisciente y eterna. Si abres la tapa, dentro hay 500 ingenieros tomando té.' }
 ];
 DATOS.saltos = [10, 25, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000];
@@ -292,12 +292,43 @@ DATOS.objetivos = [
   ['Lanza una campaña de marketing', ['campanas', 1], ['dinero', 300]], ['Saca un juego con 60 de nota', ['nota', 60], ['id', 8]], ['Investiga el Botón de repetir', ['inven', 'auto1'], ['min', 2]],
   ['Monta el segundo equipo', ['inven', 'lin2'], ['min', 2]], ['Aplasta 30 bugs', ['aplastados', 30], ['id', 15]], ['Pincha un inversor en globo', ['globos', 1], ['hype', 50]],
   ['Contrata un Enjambre de Agentes', ['ia', 'agentes', 1], ['min', 3]], ['Descubre 15 combinaciones', ['combos', 15], ['idmin', 4]], ['Decide qué hacer con los 500', ['escandalo', 1], ['min', 3]],
-  ['Saca un juego con 80 de nota', ['nota', 80], ['idmin', 5]], ['Enciende una Granja de GPUs', ['ia', 'granja', 1], ['min', 3]], ['Ten a 4 personas en la plantilla', ['gente', 4], ['idmin', 5]],
+  ['Cumple un encargo', ['encargos', 1], ['min', 2]], ['Saca un juego con 80 de nota', ['nota', 80], ['idmin', 5]], ['Haz una reforma en una planta', ['reformas', 1], ['min', 2]], ['Enciende una Granja de GPUs', ['ia', 'granja', 1], ['min', 3]], ['Ten a 4 personas en la plantilla', ['gente', 4], ['idmin', 5]],
   ['Reúne 5 de slop y pivota', ['pivotes', 1], ['hype', 100]], ['Gasta slop en algo', ['slopn', 1], ['min', 5]], ['Contrata un Modelo Razonador', ['ia', 'razonador', 1], ['min', 4]], ['Sube a alguien al nivel 5', ['nivel', 5], ['idmin', 8]],
-  ['Pivota 3 veces', ['pivotes', 3], ['hype', 100]], ['Supera una palabra de moda', ['reto', 1], ['min', 8]], ['Contrata una IA que hace IAs', ['ia', 'iaia', 1], ['min', 5]], ['Saca un juego con 95 de nota', ['nota', 95], ['idmin', 10]],
+  ['Vende humo en la bolsa con ganancia', ['pelotazos', 1], ['min', 4]], ['Pivota 3 veces', ['pivotes', 3], ['hype', 100]], ['Supera una palabra de moda', ['reto', 1], ['min', 8]], ['Contrata una IA que hace IAs', ['ia', 'iaia', 1], ['min', 5]], ['Saca un juego con 95 de nota', ['nota', 95], ['idmin', 10]],
   ['Llega a la Luna', ['ia', 'lunar', 1], ['min', 5]], ['Gana una gala', ['galas', 1], ['hype', 100]], ['Suma 6 niveles de palabras de moda', ['reto', 6], ['min', 10]], ['Convierte un planeta en cerebro', ['ia', 'cerebro', 1], ['min', 6]],
   ['Crea un universo', ['ia', 'universos', 1], ['min', 6]], ['Descubre 100 combinaciones', ['combos', 100], ['idmin', 20]], ['Alcanza La Singularidad™', ['ia', 'singular', 1], ['min', 10]], ['Abre la tapa', ['tapas', 1], ['min', 10]],
   ['Suma 15 niveles de palabras de moda', ['reto', 15], ['min', 20]], ['Déjales firmar', ['final', 1], ['min', 30]]
+];
+
+// ---------- Reformas ---------- al tener 50 de una IA se elige una de dos. Duran lo que dure la empresa.
+DATOS.REFORMA = 50;
+DATOS.reformas = {
+  propia: [['Sillas buenas', 'La IA Propia™ rinde ×4.', ['ia', 'propia', 4]], ['Té para todos', 'Todo el código ×1,25. La cafetera era ofensiva.', ['prod', 1.25]]],
+  teclado: [['Corrector encendido', 'Los juegos salen con +3 de nota.', ['nota', 3]], ['Corrector apagado', 'El Teclado Predictivo rinde ×6. Sale lo que sale.', ['ia', 'teclado', 6]]],
+  chatbot: [['Más pelota', 'Ganas el doble de fans. Les encanta su pregunta.', ['fans', 2]], ['Aprende a decir que no', 'Los juegos nacen con un 35 % menos de bugs.', ['bugs', 0.65]]],
+  manos: [['Cinco dedos', 'Los juegos salen con +4 de nota.', ['nota', 4]], ['Dedos ilimitados', 'El Generador de Manos rinde ×7.', ['ia', 'manos', 7]]],
+  agentes: [['Una reunión menos', 'Todo el código ×1,3.', ['prod', 1.3]], ['Un vendedor en cada enjambre', 'Las ventas suben un 40 %.', ['venta', 1.4]]],
+  granja: [['Placas solares', 'Todas las IAs cuestan un 25 % menos.', ['precio', 0.75]], ['Enchufarse al pueblo', 'La Granja de GPUs rinde ×7.', ['ia', 'granja', 7]]],
+  razonador: [['Que piense el doble', 'Ganas un 60 % más de I+D.', ['idmul', 1.6]], ['Que piense la mitad', 'Todo el código ×1,4. Contestaba lo mismo.', ['prod', 1.4]]],
+  iaia: [['Receta secreta', 'Los juegos salen con +5 de nota.', ['nota', 5]], ['Croquetas para el barrio', 'Las ventas suben un 60 %.', ['venta', 1.6]]],
+  lunar: [['Turismo espacial', 'Las ventas suben un 70 %.', ['venta', 1.7]], ['Sin gravedad no pesa el código', 'Todo el código ×1,5.', ['prod', 1.5]]],
+  cerebro: [['Sueños lúcidos', 'Ganas el doble de I+D.', ['idmul', 2]], ['Insomnio', 'El Planeta Cerebro rinde ×8.', ['ia', 'cerebro', 8]]],
+  universos: [['Universos con tiendas', 'Las ventas se doblan.', ['venta', 2]], ['Universos sin lunes', 'Todo el código ×1,7.', ['prod', 1.7]]],
+  singular: [['Una ventanita', 'Los juegos salen con +8 de nota.', ['nota', 8]], ['Otra tetera', 'Todo el código ×2,5.', ['prod', 2.5]]]
+};
+// ---------- Encargos ---------- (gente que quiere un juego muy concreto)
+DATOS.clientes = [
+  ['Un ayuntamiento', 'Queremos modernizarnos. Que salga la rotonda.'], ['Tu cuñado', 'Tengo una idea buenísima. Tú solo la programas.'], ['Marca de yogures', 'Que se note el yogur, pero sutil. Muy grande.'],
+  ['Inversor nervioso', 'Lo que sea, pero que lleve IA en el título.'], ['Colegio San Cosme', 'Educativo, pero que no se den cuenta.'], ['Influencer con prisa', 'Lo anuncié ayer. ¿Lo tienes?'],
+  ['Museo del Clip', 'Nuestro público es fiel. Son siete.'], ['Un señor de Cuenca', 'Es para mí. Pago por adelantado y en monedas.'], ['Aerolínea barata', 'Para distraer en los retrasos. Que sea largo.'],
+  ['La abuela de Íñigo', 'Algo que se vea con letra grande, hijo.'], ['Startup rival', 'Es para un amigo. Un amigo que os admira.'], ['Ministerio de Algo', 'Rellene el formulario 27-B antes de leer esto.'],
+  ['Club de petanca', 'Con física realista. Lo demás nos da igual.'], ['Grupo de metal', 'Oscuro. Más oscuro. Con un gato.'], ['Banco simpático', 'Que enseñe a ahorrar y también a pedir créditos.'], ['Un perro muy rico', 'Guau. (Adjunta cheque.)']
+];
+// ---------- La Bolsa de Humo ---------- (precio de referencia y nervio de cada valor)
+DATOS.valores = [
+  { id: 'nft', n: 'Monos en JPG', d: 'Dibujos de monos. Únicos, salvo por el clic derecho.', b: 60, s: 1.6, ic: 'gatos' }, { id: 'gafas', n: 'Gafas del futuro', d: 'Llevan siendo el futuro desde 1995.', b: 90, s: 1, ic: 'ojo' },
+  { id: 'nevera', n: 'Neveras con IA', d: 'Opinan de tu cena y venden tus datos lácteos.', b: 110, s: 0.7, ic: 'cocina' }, { id: 'coche', n: 'Coches voladores', d: 'Salen el año que viene. Cada año.', b: 140, s: 1.3, ic: 'carreras' },
+  { id: 'agua', n: 'Agua embotellada cuántica', d: 'Está mojada y seca hasta que la abres.', b: 80, s: 1.15, ic: 'id' }
 ];
 
 // ---------- Noticias ----------
@@ -332,6 +363,6 @@ DATOS.logros = [
   ['A la moda', 'Publica 10 juegos del género de moda.', ['modas', 10]], ['Hype infinito', 'Llega a 100 de hype.', ['hype', 100]], ['Decisiones, decisiones', 'Resuelve 25 sucesos.', ['sucesos', 25]],
   ['Plantilla completa', 'Reúne a las 16 personas (y animales).', ['gente', 16]], ['Mentora', 'Sube a alguien al nivel 20.', ['nivel', 20]], ['Trilogía', 'Publica una tercera parte.', ['saga', 3]], ['Fast & Fantasy XII', 'Publica una duodécima parte.', ['saga', 12]],
   ['Palabrero', 'Supera las seis palabras de moda.', ['retos6', 1]], ['Diccionario entero', 'Suma 30 niveles de palabras de moda.', ['reto', 30]], ['Discurso preparado', 'Gana una gala.', ['galas', 1]], ['Estantería reforzada', 'Gana 25 galas.', ['galas', 25]],
-  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
+  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['El cliente siempre tiene la razón', 'Cumple 10 encargos.', ['encargos', 10]], ['El cliente nunca tiene la razón', 'Cumple 100 encargos.', ['encargos', 100]], ['Hágalo usted mismo', 'Haz 12 reformas en total.', ['reformas', 12]], ['Vendedor de humo', 'Vende un valor por el doble de lo que costó.', ['dobles', 1]], ['El lobo de Bangalore', 'Vende con ganancia 50 veces.', ['pelotazos', 50]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
 ];
 if (typeof module !== 'undefined') module.exports = DATOS;
