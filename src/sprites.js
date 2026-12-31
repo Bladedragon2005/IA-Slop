@@ -2,6 +2,15 @@
 var PAL = { k: '#1b1526', w: '#fff8ec', g: '#a9b4bd', d: '#4d5866', r: '#f2545b', o: '#ff9a3d', y: '#ffdf6b', n: '#56c46a', t: '#22a39f', b: '#3f7fe0', s: '#a5e8ff', p: '#8656d1', l: '#cfb3ff', i: '#ff9cc7', m: '#94593a', c: '#f0b48a', e: '#5e3527', v: '#2f7d4a', x: '#b98363' };
 var SPR = (function () {
   const T = {
+    cafe: '............/...w..w...../..w..w....../...w..w...../............/.rrrrrrrr.../.rrrrrrrrrr./.rwrrrrrr.r./.rwrrrrrrrr./.rrrrrrrr.../..rrrrrr..../............',
+    pato: '............/.....yyyy.../....yyyyyy../....yykyyoo./....yyyyyoo./.....yyyy.../yy..yyyyy.../yyyyyyyyyy../.yyyooyyyy../..yyyyyyy.../...o..o...../...oo.oo....',
+    musica: '............/....pppppp../....pppppp../....p....p../....p....p../....p....p../....p....p../..ppp..ppp../.pppp.pppp../.ppp..ppp.../............/............',
+    cuadro: '............/bbbbbbbbbbrr/bwbbbbbbbbrr/wwwwwwwwwwww/wgggggggwwww/wwwwwwwwwwww/wgggggwwwwww/wwwwwwwwwwww/wwttttwggggw/wwttttwggggw/wwwwwwwwwwww/............',
+    luna: '............/....yyyy..../..yyyyy...../..yyyy....../.yyyy......./.yyyy......./.yyyy......./.yyyyy....../..yyyyy...y./..yyyyyyyyy./....yyyyy.../............',
+    cohete: '......r...../.....rrr..../.....www..../....wwwww.../....wssww.../....wssww.../....wwwww.../...rwwwwwr../..rrwwwwwrr./..r..ooo..r./.....yyy..../......y.....',
+    serpiente: '............/nnnnnn....../nknnnn....../nnnnnn....../r...nn....../....nn....../....nnnnnn../.........nn./.nnnnnnnnnn./.nn........./.nnnnnnnn.../............',
+    edificio: '............/..pppppppp../..pyppyppp../..pppppppp../..pyppppyp../..pppppppp../..pppyppyp../..pppppppp../...c....c.../...c....c.../..rr...rr.../............',
+    corazon: '............/..rr....rr../.rrrr..rrrr./.rwrrrrrrrr./.rwrrrrrrrr./.rrrrrrrrrr./..rrrrrrrr../...rrrrrr.../....rrrr..../.....rr...../............/............',
     // temáticas
     gatos: '............/.o........o./.oo......oo./.oooooooooo./.oooooooooo./.ookoooookoo/.ookoooookoo/.oooooooooo./.owwwiiwwwo./.owwwwwwwwo./..oowwwwoo../............',
     zombis: '............/...eeeeee.../..eennnnnee./..nnnnnnnn../..nwwnnwwn../..nwknnkwn../..nnnnnnnn../..nnrrrrnn../..nnkwkwnn../...nnnnnn.../..bb.nn.bb../..bbbbbbbb..',
