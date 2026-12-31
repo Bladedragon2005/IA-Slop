@@ -3,7 +3,7 @@ const vm = require('vm'), fs = require('fs'), p = require('path');
 module.exports = function (semilla) {
   const ctx = { console, Decimal: require('break_infinity.js'), Date, Math, module: undefined }; ctx.Decimal = ctx.Decimal.default || ctx.Decimal;
   vm.createContext(ctx);
-  for (const f of ['datos.js', 'habilidades.js', 'motor.js', 'raro.js', 'raro2.js', 'raro3.js', 'raro4.js', 'sotano.js', 'sotano2.js', 'oficina.js', 'sucesos.js', 'taller.js', 'apertura.js']) vm.runInContext(fs.readFileSync(p.join(__dirname, '../src', f), 'utf8'), ctx, { filename: f });
+  for (const f of ['datos.js', 'habilidades.js', 'motor.js', 'raro.js', 'raro2.js', 'raro3.js', 'raro4.js', 'sotano.js', 'sotano2.js', 'oficina.js', 'sucesos.js', 'taller.js', 'ocio.js', 'apertura.js']) vm.runInContext(fs.readFileSync(p.join(__dirname, '../src', f), 'utf8'), ctx, { filename: f });
   let s = semilla || 1; ctx.MOTOR.azar(() => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; });
   return ctx;
 };

@@ -42,6 +42,7 @@ var UIRARO = u => {
   }
   const delega = (E, id) => { const d = RARO.DEL[id]; if (!d) return ''; const n = Math.min(d.meta, d.uso(E)), si = n >= d.meta; return `<div class="caja dele">${si ? `<button class="inter ${E.dele[id] ? 'si' : ''}" data-a="delegar" data-v="${id}" aria-pressed="${!!E.dele[id]}"><i></i>${d.n}</button>` : `<small>Cuando lleves ${d.meta} ${d.de}, podrás delegarlo. Llevas ${n}.</small>`}</div>`; };
   const sels = {}, zona = z => L.filter(r => (r.z || 'raro') === z), abiertas = (z = 'raro') => zona(z).filter(r => r.hay(m.E));
+  RARO.fichas = () => L.filter(r => r.hay(m.E));
   function panel(z = 'raro') {
     const E = m.E, T = zona(z), l = abiertas(z); if (!l.length) return '<p class="texto">Aquí todavía no pasa nada raro.</p>'; if (!l.some(r => r.id === sels[z])) sels[z] = l[l.length - 1].id; sel = sels[z]; if (E.ab[sel] === 1) E.ab[sel] = 2;
     return `<div class="rarezas">${l.map(r => `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''} ${E.ab[r.id] === 1 ? 'nuevo' : ''}" data-k="${r.id}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>`).join('')}${l.length < T.length ? `<span class="no" data-tip="Quedan ${T.length - l.length} por descubrir">${S.img('candado', 22)}<span>${T.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E) + delega(E, sel);

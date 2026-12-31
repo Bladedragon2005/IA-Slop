@@ -46,3 +46,9 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 7. Radio Moqueta: compones un compás, descubres doce estilos y puede ser la música del juego
 - [x] 8. Pescar en el wifi: veinte especies y cuatro aguas
 - [x] 9. El ascensor que no tiene fondo: abrir puertas, leer carteles y saber cuándo subir
+
+## Cuarta lista
+
+- [x] 1. El corcho: unir con hilo rojo dos rarezas que tengan que ver. Veinte conexiones escondidas
+- [x] 2. Temporada de bugs: cacerías de medio minuto con su propio árbol de mejoras (Nodebuster)
+- [x] 3. Tobogán de ideas: bolas, clavos y siete cajones
