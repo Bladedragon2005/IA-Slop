@@ -20,8 +20,9 @@ var UI = (function () {
   const tarda = c => { const f = m.E.din.gte(c) ? 0 : new Decimal(c).sub(m.E.din).div(Math.max(1e-9, m.E.media)).toNumber(); return f ? 'Lo tendrás en ' + dur(f) : ''; };
 
   // ---------- morph ----------
+  let filtroT = null; const filtrado = h => { const p = document.body.classList; return filtroT && (p.contains('sin-e') || p.contains('sin-siete')) ? h.replace(/(^|>)([^<>]+)/g, (a, b, c) => b + filtroT(c)) : h; };
   function morph(el, html) {
-    if (el._h === html) return; el._h = html; html = html.replace(/™(?=[^<>]*<)/g, '<sup>TM</sup>'); const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
+    html = filtrado(html); if (el._h === html) return; el._h = html; html = html.replace(/™(?=[^<>]*<)/g, '<sup>TM</sup>'); const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
   }
   function sinc(a, b) {
     const A = a.childNodes, B = b.childNodes; while (A.length > B.length) a.removeChild(a.lastChild);
@@ -102,7 +103,7 @@ var UI = (function () {
     const p = m.E.pres, s = dur((p.fin - m.E.t) / m.M.tiempo); return p.debe ? `<div class="caja pres" data-k="pres"><small>Le debes a tu yo del futuro. Quedan ${s}</small><b>${eur(p.debe)}</b><button class="boton prim" data-a="pagar" ${m.E.din.gte(p.debe) ? '' : 'disabled'}>Devolvérselo</button></div>`
       : `<div class="caja pres" data-k="pres"><small>Carta de tu yo de dentro de un rato (${s})</small><b>«Toma ${eur(m.E.media * 600)}. En 7 minutos me devuelves la mitad más. Sé dónde vives»</b><div class="fila"><button class="boton prim" data-a="pedir">Aceptar</button><button class="boton" data-a="pasar">No me fío de mí</button></div></div>`;
   }
-  const U = UIRARO({ num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
+  const U = UIRARO({ filtro: f => filtroT = f, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
   // ---------- mudanzas ----------
   const rango = (l, n) => l.rangos ? l.rangos[n] : n ? '■'.repeat(n) + '□'.repeat(F.NIVELPOS - n) : '';
   function lugarH() {
@@ -371,7 +372,7 @@ var UI = (function () {
     if (m.E.bot.n !== malN) { malN = m.E.bot.n; estropear(); }
     { const d = $('#arbol'); d.hidden = !arbolA; if (arbolA) morph(d, arbolH()); }
     { const d = $('#dentro'), si = DENTRO.abierto && m.E.den; d.hidden = !si; if (si) DENTRO.pon(d, morph, num); }
-    document.body.dataset.vista = movil; tip();
+    U.pinta(); document.body.dataset.vista = movil; tip();
   }
   let tipE = null, tipX = 0, tipY = 0;
   function tip() { const d = $('#tip'); if (!tipE || !tipE.isConnected || !tipE.dataset.tip) { if (!tipLibre) d.hidden = true; return; } mostrarTip(tipE.dataset.tip); }
@@ -389,6 +390,7 @@ var UI = (function () {
     let rep = 0;
     document.addEventListener('keydown', e => {
       if (jam && $('#ventana').hidden && !e.ctrlKey && !e.metaKey && !e.altKey) { if (e.key === 'Escape') { finJam(); pintar(); return; } if (/^[a-zA-Zñ]$/.test(e.key)) { e.preventDefault(); if (!e.repeat) { letra(e.key.toLowerCase()); pintar(); } return; } if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); return; } }
+      if ($('#ventana').hidden && U.tecla(e)) return;
       if (arbolA && $('#ventana').hidden && (e.key === 'Escape' || e.key === 'c' || e.key === 'C')) { A.cerebro(); pintar(); return; } if (arbolA) return;
       if (DENTRO.abierto && $('#ventana').hidden && !e.ctrlKey && !e.metaKey && !e.altKey) { if (e.key === 'Escape' || e.key === 'd') A.dnivel(-1); else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && m.tocarD(DENTRO.en)) SONIDO.fx('tecla'); } else if (/^[1-3]$/.test(e.key)) A.dcompra(e.key - 1); else return; pintar(); return; }
       if (e.key === 'Escape') return cerrar(); if (!$('#ventana').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; SONIDO.abrir();

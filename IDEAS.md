@@ -4,8 +4,8 @@
 - [x] 2. Entrar en tus juegos: estudios dentro de estudios, cada nivel con peores gráficos (Game Boy, letras, un píxel)
 - [x] 3. La paloma directora: decide por ti; a veces acierta y nadie sabe por qué
 - [x] 4. Préstamos del futuro: tu yo de dentro de una hora te manda dinero y luego lo reclama
-- [ ] 5. Vender conceptos: el color azul, la gravedad, la letra E, los martes. Desaparecen hasta recomprarlos
-- [ ] 6. Juicio contra un gato, con cartas de pruebas
+- [x] 5. Vender conceptos: el color azul, la gravedad, la letra E, los martes. Desaparecen hasta recomprarlos
+- [x] 6. Juicio contra un gato, con cartas de pruebas
 - [x] 7. El botón que no hay que pulsar: cada vez peor y cada vez da más
 - [x] 8. El slop despierta: calmarlo o dejar que se coma la torre a cambio de premios
 - [x] 9. Huerto de prompts: plantar palabras y cruzarlas
@@ -13,7 +13,7 @@
 - [x] 11. Árbol de habilidades gigante: más de 100 nodos. Ramas Humo, Artesanía, Bugs, Los 500 y Caos
 - [ ] 12. Retos absurdos: sin ratón, números romanos, una sola IA
 - [ ] 13. Giro de género a mitad de partida
-- [ ] 14. Expediciones de becarios a internet profundo
+- [x] 14. Expediciones de becarios a internet profundo
 - [ ] 15. Fábrica de trozos: cintas que juntan arte, música y bugs
 - [ ] 16. Mascotas de escritorio que suben de nivel y se pelean
 - [ ] 17. Cromos de tus peores juegos

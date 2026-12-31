@@ -20,6 +20,8 @@ var UIRARO = u => {
     { id: 'dioses', n: 'Dioses', ic: 'ojo', hay: () => RARO.hayDioses(), av: E => E.altar.s.includes(null) && RARO.rezos() > 0, h: dioses },
     { id: 'paloma', n: 'La jefa', ic: 'palomas', hay: () => RARO.hayPaloma(), h: paloma }
   ];
+  const X = (window.UIEXTRA || []).map(f => f({ ...u, carta, bot, efe }));
+  X.forEach(x => L.push(...x.lista));
   function huerto(E) {
     const h = E.huerto, t = Math.max(0, Math.ceil((h.prox - E.t) / m.M.tiempo)), s = RARO.PL[semilla];
     return carta('huerto', S.img('setas', 54), 'Huerto de prompts', `Las palabras maduras dan su efecto. Si dos vecinas maduras se gustan, nace otra en un hueco. Crecen dentro de ${t} s.`,
@@ -44,6 +46,7 @@ var UIRARO = u => {
     return `<div class="rarezas">${L.map(r => r.hay(E) ? `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>` : `<span class="no">${S.img('candado', 22)}</span>`).join('')}</div>` + l.find(r => r.id === sel).h(E);
   }
   const acciones = {
+    ...Object.assign({}, ...X.map(x => x.acciones)),
     rareza(v) { sel = v; SONIDO.fx('tecla'); }, semilla(v) { semilla = v; SONIDO.fx('tecla'); }, trono(v) { trono = +v; SONIDO.fx('tecla'); },
     huerto(v, e) { const c = m.E.huerto.c[v]; if (!c) return RARO.plantar(+v, semilla) ? SONIDO.fx('compra') : no(); const r = RARO.cosechar(+v); SONIDO.fx(r.mad ? 'moneda' : 'bug'); if (r.c && e) flota(e.clientX, e.clientY - 14, '+' + eur(r.c)); if (r.nueva) { SONIDO.fx('logro'); brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } if (r.oro) brindis('La frase perfecta. Código un 25 % mayor, para siempre.', 'trofeo', 'largo'); },
     cosecharT() { let s = new Decimal(0); m.E.huerto.c.forEach((c, i) => { if (RARO.madura(c)) { const r = RARO.cosechar(i); if (r.c) s = s.add(r.c); if (r.nueva) brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } }); SONIDO.fx('moneda'); if (s.gt(0)) brindis('Cosecha: ' + eur(s), 'setas'); },
@@ -55,6 +58,7 @@ var UIRARO = u => {
     pedir() { RARO.pedir(); }, pagar() { if (!RARO.pagar()) no(); }, pasar() { RARO.pasar(); },
   };
   function evento(t, d) {
+    for (const x of X) x.evento(t, d);
     switch (t) {
       case 'rezo': SONIDO.fx('logro'); brindis(d.n + ' ha escuchado tu petición. Más o menos.', d.ic, 'largo'); break;
       case 'paloma': SONIDO.fx(d[1] ? 'mano' : 'aviso'); if (sel !== 'paloma') brindis(d[0], 'palomas'); break;
@@ -66,5 +70,5 @@ var UIRARO = u => {
       case 'paradoja': SONIDO.fx('pivotar'); brindis('No le has pagado, así que nunca te lo prestó. Paradoja número ' + d + '.', 'reloj', 'largo'); break;
     }
   }
-  return { panel, abiertas, acciones, evento, avisos: () => abiertas().filter(r => r.av && r.av(m.E)).length };
+  return { panel, abiertas, acciones, evento, pinta: () => X.forEach(x => x.pinta && x.pinta()), tecla: e => X.some(x => x.tecla && x.tecla(e)), avisos: () => abiertas().filter(r => r.av && r.av(m.E)).length };
 };

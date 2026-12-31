@@ -20,6 +20,9 @@ while (m.E.t < horas * 3600) {
   if (Math.random() < 0.1) while (E.tent.length) RARO.reventar(0); if (RARO.riesgo() < 0.05) RARO.pulsar(); if (E.pres && !E.pres.debe) RARO.pedir(); else if (E.pres && Math.random() < 0.05) RARO.pagar();
   if (RARO.hayHuerto() && (E.t | 0) % 20 === 0) E.huerto.c.forEach((c, i) => { if (RARO.madura(c) && Math.random() < 0.3) RARO.cosechar(i); else if (!c && Math.random() < 0.3) RARO.plantar(i, Object.keys(E.huerto.sem)[Math.floor(Math.random() * Object.keys(E.huerto.sem).length)]); });
   if (RARO.hayDioses() && E.altar.s.includes(null)) { RARO.sentar('algo', 0); RARO.sentar('wifi', 1); RARO.sentar('pestana', 2); } if (RARO.hayPaloma() && !E.paloma.on) RARO.ascender();
+  if (RARO.hayConceptos()) for (const c of RARO.CONCEPTOS) if (!RARO.vendido(c.id)) RARO.vender(c.id); else if (E.t - E.vend[c.id].t > 600) RARO.recomprar(c.id);
+  if (RARO.denunciar()) { while (E.jui.j.r < 5) RARO.presentar(E.jui.j.mano.slice().sort((a, b) => RARO.valor(b) - RARO.valorGato(b) - RARO.valor(a) + RARO.valorGato(a))[0]); if (RARO.veredicto()) RARO.guardarCarta(E.jui.premio[0]); }
+  if (RARO.hayExp()) { if (E.expe.bec.length < 3) RARO.fichar(); if (E.expe.v && E.expe.v.ev) RARO.atajo(1); const l = E.expe.bec.filter(RARO.libre); if (!E.expe.v && l.length) { let d = 0; for (let i = 0; i < 6; i++) if (RARO.destAb(i) && RARO.exito(i, l) > 0.55) d = i; RARO.partir(d, l.slice(0, 3).map(b => b.nom)); } }
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
