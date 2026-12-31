@@ -144,5 +144,5 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Decimocuarta lista
 
 - [x] 1. La pizarra de ideas: juntar dos conceptos para descubrir otro, 144 en total (Little Alchemy, Infinite Craft)
-- [ ] 2. La portería: revisar los papeles de quien quiere entrar, con normas absurdas que cambian cada día (Papers, Please)
-- [ ] 3. El 32 de diciembre: un día que se repite y del que solo te llevas lo aprendido
+- [x] 2. La portería: revisar los papeles de quien quiere entrar, con normas absurdas que cambian cada día (Papers, Please)
+- [x] 3. El 32 de diciembre: un día que se repite y del que solo te llevas lo aprendido

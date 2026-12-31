@@ -67,6 +67,8 @@ while (m.E.t < horas * 3600) {
   if (E.ab.dibujo && Math.random() < 0.004) RARO.DEL.dibujo.haz();
   if (E.ab.inver && Math.random() < 0.005) RARO.DEL.inver.haz();
   if (E.ab.pizarra && Math.random() < 0.3) RARO.DEL.pizarra.haz();
+  if (E.ab.porteria && Math.random() < 0.15) RARO.DEL.porteria.haz();
+  if (E.ab.dia32 && Math.random() < 0.05) { const Q = E.d32; if (Q.fin) RARO.otraDt(); const l = RARO.ACCDT.filter(a => (RARO.porqDt(a) || {}).si), f = l.find(a => a.F && !Q.f.includes(a.F)); RARO.hazDt((f || l[Math.floor(Math.random() * l.length)]).id); }
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }

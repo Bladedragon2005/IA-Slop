@@ -63,6 +63,8 @@ var SPR = (function () {
     iv_drago: '..y...y...../..yn.nn...../.nnnnnn...../nnknnnkn..../nnnnnnnn..../nrrrrrnnn.../.wnwnwnnn.o./..nnnnnnnoo./.yyyynnnnooo/yywyyynnn.oo/yyyyyynnnn../.yyyynnnnnn.',
     iv_madre: '...mmmmmm.../..mmmmmmmm../..mccccccm../..mkccckcm../..mccrrccm../....cccc..../..ttwwwwtt../.tttwwwwttt./.cttwiiwttc./..ttwwwwtt.b/..ttwwwwttbb/..ii....ii..',
     pizar: 'xxxxxxxxxxxx/xvvvvvvvvvvx/xvwvvvyyvvvx/xvwwvyvvyvvx/xvwvvyvvyvvx/xvvvvvyyvvvx/xviiivvwwwvx/xvivivvvvwvx/xviiivvwwwvx/xvvvvvvvvvvx/xxxxxxxxxxxx/.x..wwo...x.',
+    gorrap: '............/....bbbb..../..bbbbbbbb../.bbbbyybbbb./.bbbyyyybbb./.bbbbyybbbb./..bbbbbbbb../..dddddddd../.kkkkkkkkkk./kkkkkkkkkkkk/..kkkkkkkk../............',
+    hojad: '..g......g../.rrrrrrrrrr./.rrgrrrrgrr./.rrrrrrrrrr./.wwwwwwwwww./.wkkkwkkkww./.wwwkwwwkww./.wwkkwwkkww./.wwwkwkwwww./.wkkkwkkkww./.wwwwwwwggw./.wwwwwwwgg..',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',
