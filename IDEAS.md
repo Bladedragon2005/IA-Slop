@@ -96,3 +96,7 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. Cuatro sucesos más: falta una textura, manifestación de IAs, una aleta en la acera y atasco de papel
 - [x] 3. Directorio de la torre: buscador de rarezas (tecla B) y casillas fijas a mano
 - [x] 4. Fundar un país: población, ministerios, leyes, reconocimientos y una bandera pintada a mano que ondea en la azotea
+
+## Undécima lista
+
+- [x] 1. La clasificatoria: cinco contra cinco en tres calles, quince personajes propios, siete rangos y la Fotocopiadora Ancestral
