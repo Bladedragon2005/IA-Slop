@@ -42,3 +42,7 @@ La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar e
 - [break_infinity.js](https://github.com/Patashu/break_infinity.js) (MIT): números enormes, hechos para incrementales.
 - [lz-string](https://github.com/pieroxy/lz-string) (MIT): comprime la partida guardada.
 - Tipografías Jersey 10 y Jersey 15 (OFL).
+
+## Aspecto
+
+El aspecto por defecto es «Cuaderno» y se genera con `npm run estilo` (`herramientas/estilos/cuaderno.js` escribe `cuaderno.css`, con los marcos dibujados píxel a píxel). `herramientas/estilos/contraste.js partida.json` busca textos que se lean mal. Los aspectos oscuros siguen en Ajustes. La letra Pixelify Sans tiene licencia OFL.

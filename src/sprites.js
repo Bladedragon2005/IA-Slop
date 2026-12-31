@@ -97,6 +97,7 @@ var SPR = (function () {
     planetab: '............/....kkkk..../...koooyk.../..kooyooyk.k/..krooooyokk/..koooyookyk/.kkrrooookyk/kykkrroykyk./kyyykkkyyk../.kkyyyykk.../...kkkk...../............',
     galaxb: '............/...eee....../..e...xx..../.e..xxwwx.../.e.xwwxxwx../..xww..yxw../..wx.yy.wwx./..xwxx.wwx.e/...xwwwxx.e./....xxx..ee./......eee.../............',
     paqtic: '............/..kkkkkkkk../.koooyyoook./kooooyyooook/kkkkkyykkkkk/kookkkkkkook/kookrkkrkook/kookkrrkkook/kookrkkrkook/kookkkkkkook/kooooyyooook/.kkkkkkkkkk.',
+    pizarra: 'mmmmmmmmmmmm/mvvvvvvvvvvm/mvrrvvvvvwvm/mvrrvvvvwvvm/mvvvvwvwvvvm/mvvvvvwvvvvm/mvyyvwvwvbbm/mvyyvvvvvbbm/mvvvvvvvvvvm/mmmmmmmmmmmm/..m......m../..m......m..',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',

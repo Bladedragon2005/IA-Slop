@@ -5,6 +5,7 @@
   "description": "Incremental en pixel art sobre un estudio que crea juegos con IA",
   "scripts": {
     "librerias": "node herramientas/copiar-librerias.js",
+    "estilo": "node herramientas/estilos/cuaderno.js",
     "simular": "node herramientas/simular.js",
     "probar": "node pruebas/motor.js && node pruebas/navegador.js && node pruebas/mono.js 20"
   },
