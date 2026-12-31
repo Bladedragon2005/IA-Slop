@@ -41,6 +41,7 @@ var SPR = (function () {
     zapah: '............/............/.rrr......../.rrrr......./.rrrrw....../.rrrrrw...../.rrrrrrwr.../.rrrrrrrrrr./.rrrrrrrrrrr/wwwwwwwwwwww/.w.ww.ww.ww./............',
     imanh: '............/..rrr..rrr../.rrrr..rrrr./.rrr....rrr./.rrr....rrr./.rrr....rrr./.rrr....rrr./.rrrrrrrrrr./..rrrrrrrr../...rrrrrr.../............/............',
     hordai: 'wwwwww....../wggggwyyyyyy/wwggwwyooooy/wwwwwwykyyky/......yyyyyy/...kkk....../...kck.nnnn./...ttt.nknkn/...ttt.nnnnn/wwwk.k.n.n.n/wrrrrrr...../wwwwww......',
+    fotor: 'wwwwwwwwww../wgggggggggw./wgwwwwwwwgww/wgwkkwwkwgww/wgwkkkkkwgww/wgwwkwkkwgww/wgwkkkwwwgww/wgwwkwkwwgww/wgwwwwwwwgww/wgggggggggww/.wwwwwwwwwww/..wwwwwwwwww',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',
