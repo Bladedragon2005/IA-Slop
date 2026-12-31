@@ -359,6 +359,7 @@ var MOTOR = (function () {
     avisar('pivotar', s); return s;
   }
   function reiniciar(palabra) {
+    for (const o of EXT) if (o.cierra) o.cierra();
     const inv = {}; for (const n of F.id) if (E.inv[n.id] && M.guarda[n.x]) inv[n.id] = 1;
     const combos = M.memoria ? E.combos : {};
     Object.assign(E, empresa(), { inv, combos, suceso: null, t0: E.t, proxSuceso: E.t + 150, media: 0, mediaId: 0 });

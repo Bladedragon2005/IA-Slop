@@ -84,7 +84,7 @@ var UI = (function () {
     const bichos = Array.from({ length: Math.min(b, 8) }, (_, i) => `<i class="px s-bug bicho" style="width:22px;height:22px;left:${(i * 37 + (p.sem & 31)) % 72}%;top:${(i * 53 + (p.sem >> 5 & 31)) % 70}%"></i>`).join('');
     return `<div class="caja proy ${p.listo ? 'listo' : ''}" data-k="p${p.sem}"><button class="port" data-a="bug" data-v="${k}" data-tip="${b ? b + (b === 1 ? ' bug' : ' bugs') + '. Cada uno quita 1,5 de nota. Pincha para aplastarlos.' : 'Sin bugs. Qué raro.'}">${PORTADA.img(p, 88)}${bichos}</button>
       <div class="info"><div class="fila"><b class="tit">${esct(p.nom)}</b>${chapa(k, p)}</div><small>${m.GEN[p.g].n} · ${m.TEM[p.t].n} · ${m.nomAmb(p.a)}</small>${barra(f, p.listo ? 'ok' : 'cod')}
-      <div class="fila"><small>${p.listo ? 'Terminado' : c.gt(0) ? dur(Math.max(falta, (1 - f) * 2.5)) : 'Escribe código'}</small><small class="nota ${colNota(n)}" data-tip="Nota prevista, con un margen de 8 puntos.">nota ${Math.max(1, Math.min(100, n))}</small><small class="${b ? 'conbugs' : ''}">${b} ${b === 1 ? 'bug' : 'bugs'}</small></div>
+      <div class="fila"><small>${p.listo ? 'Listo' : c.gt(0) ? dur(Math.max(falta, (1 - f) * 2.5)) : 'Escribe código'}</small><small class="nota ${colNota(n)}" data-tip="Nota prevista, con un margen de 8 puntos.">nota ${Math.max(1, Math.min(100, n))}</small><small class="${b ? 'conbugs' : ''}">${b} ${b === 1 ? 'bug' : 'bugs'}</small></div>
       ${p.listo ? `<button class="boton prim" data-a="publicar" data-v="${k}">Publicar</button>` : ''}</div></div>`;
   }
   // ---------- el cerebro del fundador ----------
@@ -280,7 +280,8 @@ var UI = (function () {
       <label class="ctl"><input type="checkbox" ${aj.cien ? 'checked' : ''} data-c="cien"> Números en notación científica</label><label class="ctl"><input type="checkbox" ${aj.quieto ? 'checked' : ''} data-c="quieto"> Menos movimiento</label>
       <h3>Partida</h3><p class="texto">Se guarda sola en este dispositivo cada 10 segundos. Copia este texto para llevártela a otro sitio, o pega el tuyo y pulsa Cargar.</p><textarea id="partida" rows="3" spellcheck="false" aria-label="Texto de la partida">${LZString.compressToBase64(m.serializar())}</textarea>
       <div class="fila"><button class="boton" data-a="copiar">Copiar</button><button class="boton" data-a="cargar">Cargar</button><button class="boton malo" data-a="borrar">Borrar partida</button></div>
-      <h3>Teclas</h3><p class="texto">Espacio: escribir código. 1 a 8: pestañas. N: sorpréndeme. P: publicar. O: cobrar objetivo. M: comprar mejoras. Rueda o flechas sobre la torre: subir y bajar.</p>
+      <h3>El cartel de la azotea</h3><div class="fila"><input id="rotulo" maxlength="12" value="${esct(m.E.cartel.t)}" aria-label="Texto del cartel"><button class="boton" data-a="rotular">Poner</button></div><div class="neones">${RARO.NEON.map((c, i) => `<button style="background:${c}" data-a="neon" data-v="${i}" aria-label="Color ${i + 1}"></button>`).join('')}</div>
+      <h3>Teclas</h3><p class="texto">Espacio: escribir código. 1 a 0: pestañas. C: cerebro. U: mapa. D: la puerta. N: sorpréndeme. P: publicar. O: cobrar objetivo. M: comprar mejoras. Rueda o flechas sobre la torre: subir y bajar.</p>
       <button class="boton prim ancho" data-a="cerrar">Volver al juego</button>`);
   }
 
@@ -339,6 +340,7 @@ var UI = (function () {
     ajustes, cerrar, copiar() { const t = $('#partida'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => brindis('Partida copiada', 'codigo'), () => brindis('Selecciona el texto y cópialo con Ctrl+C', 'codigo')); },
     cargar() { try { m.cargar(LZString.decompressFromBase64($('#partida').value.trim())); cerrar(); guardar(); brindis('Partida cargada', 'codigo'); } catch (e) { brindis('Ese texto no es una partida válida', 'bug'); no(); } },
     borrar() { ventana('<h2>¿Borrar la partida?</h2><p>Se pierde todo, también el slop y los logros. No se puede deshacer.</p><div class="fila"><button class="boton malo" data-a="borrarya">Borrar todo</button><button class="boton prim" data-a="cerrar">No, volver</button></div>'); },
+    rotular() { const t = RARO.rotular($('#rotulo').value, m.E.cartel.c); $('#rotulo').value = t; SONIDO.fx('compra'); }, neon(v) { RARO.rotular($('#rotulo').value, +v); SONIDO.fx('tecla'); },
     borrarya() { m.empezar(); visto = {}; guardar(); cerrar(); intro(); }
   };
   function movilTab(v) { movil = v; if (v !== 'estudio') { tab = v; } }
@@ -369,8 +371,9 @@ var UI = (function () {
   });
 
   // ---------- arranque ----------
+  const tumbas = () => { const t = m.E.tum; return t.length ? `<h3>Aquí yacen tus empresas (${m.E.tumN})</h3><div class="tumbas">${t.slice(0, 9).map(q => `<div class="tumba" data-k="t${q.n}" data-tip="${esct(q.m ? `Su mejor juego: ${q.m} (${q.no}). ` : '')}${esct(RARO.EPI[q.e])}"><b>${esct(RARO.nombreE(q.n))}</b><small>Vivió ${dur(q.d)}</small><small>${num(q.j)} juegos</small><small>${eur(q.g)}</small></div>`).join('')}</div>` : ''; };
   function pintar() {
-    morph($('#cab'), cabecera()); morph($('#estudio'), estudio()); morph($('#escribir'), escribir()); morph($('#pests'), pestanas()); $('#panel').dataset.t = tab; morph($('#panel'), P[tab]()); morph($('#suceso'), suceso()); morph($('#resena'), resenaH());
+    morph($('#cab'), cabecera()); morph($('#estudio'), estudio()); morph($('#escribir'), escribir()); morph($('#pests'), pestanas()); $('#panel').dataset.t = tab; morph($('#panel'), P[tab]() + (tab === 'pivotar' ? tumbas() : '')); morph($('#suceso'), suceso()); morph($('#resena'), resenaH());
     if (m.E.bot.n !== malN) { malN = m.E.bot.n; estropear(); }
     { const d = $('#arbol'); d.hidden = !arbolA; if (arbolA) morph(d, arbolH()); }
     { const d = $('#dentro'), si = DENTRO.abierto && m.E.den; d.hidden = !si; if (si) DENTRO.pon(d, morph, num); }
