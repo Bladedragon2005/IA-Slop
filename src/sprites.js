@@ -2,6 +2,7 @@
 var PAL = { k: '#1b1526', w: '#fff8ec', g: '#a9b4bd', d: '#4d5866', r: '#f2545b', o: '#ff9a3d', y: '#ffdf6b', n: '#56c46a', t: '#22a39f', b: '#3f7fe0', s: '#a5e8ff', p: '#8656d1', l: '#cfb3ff', i: '#ff9cc7', m: '#94593a', c: '#f0b48a', e: '#5e3527', v: '#2f7d4a', x: '#b98363' };
 var SPR = (function () {
   const T = {
+    bolap: '............/....gggg..../..ggwwgggg../..gwwggggg../.gwwggggggd./.gwgggggggd./.ggggggggdd./.gggggggddd./..ggggdddd../..ggdddddd../....dddd..../............',
     maq87: '.gggggggggg./.gddddddddg./.gkkkkkkkkg./.gknnkkkkkg./.gkkkkkkkkg./.gknnnnkkkg./.gkkkkkkkkg./.gggggggrrg./...gggggg.../.gggggggggg./gwgwgwgwgwgg/gggggggggggg',
     disq: 'bbbbbbbbbbb./bbwwwwwwdwb./bbwwwwwwdwb./bbwwwwwwwwb./bbbbbbbbbbb./bbbbbbbbbbb./bwwwwwwwwwb./bwrrrrrrrwb./bwwwwwwwwwb./bwggggggwwb./bwwwwwwwwwb./............',
     lupaq: '...dddd...../..dssssd..../.dswsssssd../.dwsksskd.../.dsssssssd../.dsskkkssd../..dssssssd../...ddddddmm./........mmmm/.........mmm/..........mm/............',
