@@ -235,7 +235,7 @@ var MOTOR = (function () {
     const id = Math.pow(1 + p.a, 1.4) * Math.pow(nv / 50, 1.5) * M.idmul * ap.id;
     const nuevo = !(combo in E.combos), j = { nom: p.nom, g: p.g, t: p.t, a: p.a, nota, tot: R, resto: R, bugs: Math.floor(p.bugs), moda: moda > 1, sem: p.sem, fans, id, n: E.st.juegos + 1, nuevo, roba };
     E.combos[combo] = Math.max(E.combos[combo] || 0, nota);
-    E.fans += fans; E.id += id; E.notaExtra = 0; E.hype *= 0.8;
+    E.fans += fans; E.id += id; idJuegos += id; E.notaExtra = 0; E.hype *= 0.8;
     E.exp[p.g] = (E.exp[p.g] || 0) + 1;
     E.ultimas.push(combo); while (E.ultimas.length > ventana()) E.ultimas.shift();
     if (p.saga) { const s = E.sagas[p.saga]; s.n++; s.nota = nota; E.st.saga = Math.max(E.st.saga, s.n); if (nota < 45) { delete E.sagas[p.saga]; j.finSaga = 1; } }
@@ -414,7 +414,7 @@ var MOTOR = (function () {
   }
   const valorDe = id => E.bolsa && E.bolsa.find(v => v.id === id);
   function comprarValor(id, k) { const v = valorDe(id); if (!v) return false; let n = 0; while (n < k && v.n < TOPEACC && E.din.gte(accion(v).mul(1 + COMISION))) { E.din = E.din.sub(accion(v).mul(1 + COMISION)); v.c = (v.c * v.n + v.p) / (v.n + 1); v.n++; n++; } if (n) avisar('bolsa', { id, n }); return n; }
-  function venderValor(id) { const v = valorDe(id); if (!v || !v.n) return false; const c = accion(v).mul(v.n * (1 - COMISION)), g = v.p * (1 - COMISION) / (v.c * (1 + COMISION)); E.din = E.din.add(c); if (g > 1) { E.gan = E.gan.add(c.mul(1 - 1 / g)); E.st.pelotazos++; } if (g >= 2) E.st.dobles++; v.n = 0; v.c = 0; ganAntes = E.gan; avisar('bolsa', { id, n: 0, c, g }); return { c, g }; }
+  function venderValor(id) { const v = valorDe(id); if (!v || !v.n) return false; const c = accion(v).mul(v.n * (1 - COMISION)), g = v.p * (1 - COMISION) / (v.c * (1 + COMISION)); E.din = E.din.add(c); if (g > 1) { E.gan = E.gan.add(c.mul(1 - 1 / g)); E.st.pelotazos++; } if (g >= 2) E.st.dobles++; v.n = 0; v.c = 0; avisar('bolsa', { id, n: 0, c, g }); return { c, g }; }
 
   // ---------- reloj ----------
   function ingresar(c) { E.din = E.din.add(c); E.gan = E.gan.add(c); E.ganT = E.ganT.add(c); }
@@ -449,7 +449,7 @@ var MOTOR = (function () {
     if (k === 'ganado') return [E.ganT.gte(a) ? D(a) : E.ganT, D(a)];
     const n = r != null ? r : typeof s[k] === 'number' && k !== 'final' ? s[k] : null; return n == null || a <= 1 ? null : [Math.min(a, Math.floor(n)), a];
   }
-  let pasoB = 0, reloj1 = 0, reloj2 = 0, idAntes = 0, ganAntes = null;
+  let pasoB = 0, reloj1 = 0, reloj2 = 0, idJuegos = 0, vendido = D(0); // la media solo cuenta lo que dan los juegos: si contara los premios, que se miden en segundos de media, se alimentaría a sí misma
   function tic(dt) {
     dt *= M.tiempo;
     E.t += dt;
@@ -472,7 +472,7 @@ var MOTOR = (function () {
       const q = 1 - Math.exp(-dt / 14); let s = D(0), fin = false;
       for (const v of E.ventas) { let x = v.resto.mul(q); if (v.resto.lt(v.tot.mul(0.004))) { x = v.resto; v.fin = fin = true; } v.resto = v.resto.sub(x); s = s.add(x); }
       for (const o of EXT) if (o.ventas) s = o.ventas(s);
-      if (E.lugar === 'vaca') E.panza = E.panza.add(s); else ingresar(s); if (fin) E.ventas = E.ventas.filter(v => !v.fin);
+      vendido = vendido.add(s); if (E.lugar === 'vaca') E.panza = E.panza.add(s); else ingresar(s); if (fin) E.ventas = E.ventas.filter(v => !v.fin);
     }
     E.hype = Math.max(M.cla.trailer ? 40 : 0, E.hype - E.hype * dt / (50 * M.hype) - 0.05 * dt);
     if (M.cla.ruleta && E.t > E.proxRul) { E.proxRul = E.t + 60; const v = 0.5 * Math.pow(12, az()); E.buffs = E.buffs.filter(b => b.r !== 'rul'); E.buffs.push({ k: 'prod', x: Math.round(v * 10) / 10, fin: E.t + 60, n: 'La ruleta dice que sí', r: 'rul' }); }
@@ -484,9 +484,8 @@ var MOTOR = (function () {
     if (E.t > E.proxSuceso) { E.proxSuceso = E.t + 140 + az() * 120; if (!E.suceso && E.juegos > 2) { let s; do s = elige(F.sucesos).id; while (s === E.ultSuc); E.ultSuc = s; E.suceso = { id: s, fin: E.t + 75 }; avisar('suceso', E.suceso); } }
     if (E.t > E.proxGlobo) { E.proxGlobo = E.t + (90 + az() * 110) / M.globo; if (E.juegos > 1) avisar('globo'); }
     reloj1 += dt; if (reloj1 >= 1) {
-      if (ganAntes == null || ganAntes.gt(E.gan)) ganAntes = E.gan;
-      const r = E.gan.sub(ganAntes).div(reloj1).toNumber(); E.media += (r - E.media) * Math.min(1, reloj1 / 20); ganAntes = E.gan;
-      const ri = Math.max(0, E.id - idAntes) / reloj1; E.mediaId += (ri - E.mediaId) * Math.min(1, reloj1 / 60); idAntes = E.id;
+      const r = Math.min(1e300, vendido.div(reloj1).toNumber()); E.media += (r - E.media) * Math.min(1, reloj1 / 20); vendido = D(0);
+      const ri = idJuegos / reloj1; E.mediaId += (ri - E.mediaId) * Math.min(1, reloj1 / 60); idJuegos = 0;
       E.st.fansMax = Math.max(E.st.fansMax, E.fans); E.st.hypeMax = Math.max(E.st.hypeMax, E.hype);
       F.logros.forEach((l, i) => { if (!E.logros[i] && logro(l[2])) { E.logros[i] = 1; recalcular(); avisar('logro', l); } });
       reloj1 = 0;
@@ -537,9 +536,9 @@ var MOTOR = (function () {
     for (const o of EXT) if (o.revive) o.revive(e);
     if (e.den) for (const q of e.den.niv) { q.r = D(q.r); q.tot = D(q.tot); }
     if (e.suceso && e.suceso.fin === 'INF') e.suceso.fin = Infinity;
-    E = e; ganAntes = null; idAntes = E.id; recalcular();
+    E = e; vendido = D(0); idJuegos = 0; recalcular();
   }
-  function empezar() { E = nueva(); ganAntes = null; idAntes = 0; recalcular(); }
+  function empezar() { E = nueva(); vendido = D(0); idJuegos = 0; recalcular(); }
   empezar();
 
   return { extra, kit: { D, az: () => az(), avisar: (a, b) => avisar(a, b), ingresar, elige: l => elige(l), titular: (g, t) => titular(g, t) }, get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
