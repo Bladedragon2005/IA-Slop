@@ -166,3 +166,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 1. La videollamada: nueve cámaras con perros, gatos y bañeras, y mantener la seriedad hasta el final
 - [x] 2. El táper del fondo de la nevera: algo vive ahí dentro y crece con las reglas del juego de la vida
 - [x] 3. La conga de Navidad: una fila que crece por la oficina
+- [x] 4. El agujero: cavar bajo la torre, vender lo que sale y mejorar la máquina hasta cruzar el planeta (Motherload)
