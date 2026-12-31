@@ -350,9 +350,9 @@ var MOTOR = (function () {
   }
 
   // ---------- pivotar ----------
-  const UMBRAL = 1e13;
-  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 13)) * M.slopmul);
-  const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 13);
+  const UMBRAL = 3e12;
+  const slopGanado = () => E.gan.lt(UMBRAL) ? 0 : Math.floor(3 * Math.pow(10, 0.18 * (E.gan.log(10) - 12.5)) * M.slopmul);
+  const ganPara = n => Decimal.pow(10, Math.log10(n / M.slopmul / 3) / 0.18 + 12.5);
   function pivotar(palabra, soc) {
     const s = slopGanado(); if (s < 1) return false;
     const of = ofertaSocios().find(q => q.id === soc); reiniciar(palabra); E.socio = of ? of.id : null; E.slop += s; E.slopT += s; E.st.pivotes++; recalcular();

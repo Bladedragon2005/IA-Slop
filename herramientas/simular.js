@@ -40,6 +40,7 @@ while (m.E.t < horas * 3600) {
   if (RARO.hayExc()) { RARO.iniExc(); if (E.exc.p > 5 && Math.random() < 0.2) { const l = E.exc.t.map((t, i) => t > 0 ? i : -1).filter(i => i >= 0), b = l.filter(i => E.exc.v[i] >= 0); RARO.picar(Math.random() < 0.55 && b.length ? b[0] : l[Math.floor(Math.random() * l.length)]); } RARO.bajarCapa(); if (E.exc.p > 20) RARO.afilar(); }
   if (E.asa.s && Math.random() < 0.15) RARO.arengar(Math.floor(Math.random() * 500), 0);
   if (RARO.hayCri() && Math.random() < 1 / 30) { const l = E.cri.l.slice().sort((a, b) => RARO.sumaG(b) - RARO.sumaG(a)), c = l.find(RARO.cumpleC); if (l.length < 3) RARO.adoptar(); else if (c && l.length > 2) RARO.entregarC(c.k); else if (l.length >= RARO.sitios()) RARO.soltarC(l[l.length - 1].k); if (l.length > 1) RARO.cruzar(l[0].k, l[1].k); }
+  if (RARO.hayGue() && Math.random() < 0.12) RARO.DEL.guerra.haz(E);
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
