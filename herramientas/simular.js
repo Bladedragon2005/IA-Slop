@@ -49,6 +49,7 @@ while (m.E.t < horas * 3600) {
   if (RARO.hayMat() && Math.random() < 0.15) RARO.DEL.matri.haz(E); if (RARO.hayCap() && Math.random() < 0.1) RARO.DEL.captcha.haz(E);
   if (RARO.hayCena() && Math.random() < 0.02) RARO.DEL.cena.haz(E);
   if (RARO.hayPasi() && Math.random() < 0.0015) { const p = E.pasi; p.n++; p.car += 5; if (Math.random() < 1 / (1 + p.max)) p.max++; m.recalcular(); }
+  if (RARO.hayPais()) { RARO.fundar(); if (Math.random() < 0.3) RARO.DEL.pais.haz(E); if (Math.random() < 0.01) RARO.votaP(Math.floor(Math.random() * 8)); }
   if (RARO.hayDfs() && Math.random() < 0.3) RARO.DEL.defensa.haz(E);
   if (RARO.hayGue() && Math.random() < 0.12) RARO.DEL.guerra.haz(E);
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
