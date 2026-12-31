@@ -85,3 +85,5 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 
 - [x] 1. Fusiones y adquisiciones: empresas que caen en una caja y se fusionan (Suika)
 - [x] 2. Karaoke del viernes: seis canciones a cuatro teclas
+- [x] 3. El juego de dentro: ocho estudios, cada uno en la pantalla del anterior
+- [x] 4. Demuestra que eres un robot: la prueba de las nueve casillas, al revés
