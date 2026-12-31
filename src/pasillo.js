@@ -2,7 +2,7 @@
 (() => {
   const m = MOTOR, { az, D, ingresar } = m.kit, R = RARO, E = () => m.E, P = () => E().pasi; let r = null;
   R.PISOS = ['Oficina', 'Archivo', 'Mantenimiento', 'La moqueta antigua', 'Donde guardan las sillas', 'Un piso que no sale en el botón'];
-  R.hayPasi = () => E().st.juegos >= 460 && E().st.pivotes >= 3; R.multPasi = () => 1 + 0.12 * Math.min(25, P().max); R.enPasi = () => r;
+  R.hayPasi = () => E().st.juegos >= 260 && E().st.pivotes >= 2; R.multPasi = () => 1 + 0.12 * Math.min(25, P().max); R.enPasi = () => r;
   const lab = n => { const g = Array.from({ length: n }, () => Array(n).fill(1)), pila = [[1, 1]]; g[1][1] = 0; while (pila.length) { const [x, y] = pila[pila.length - 1], op = [[2, 0], [-2, 0], [0, 2], [0, -2]].filter(([a, b]) => g[y + b] && g[y + b][x + a] === 1 && x + a > 0 && y + b > 0 && x + a < n - 1 && y + b < n - 1); if (!op.length) { pila.pop(); continue; } const [a, b] = op[Math.floor(az() * op.length)]; g[y + b / 2][x + a / 2] = 0; g[y + b][x + a] = 0; pila.push([x + a, y + b]); }
     for (let k = 0; k < n; k++) { const x = 1 + Math.floor(az() * (n - 2)), y = 1 + Math.floor(az() * (n - 2)); if ((x + y) % 2) g[y][x] = 0; } return g; }; // unos cuantos huecos para que haya más de un camino
   R.distP = (g, x, y) => { const n = g.length, d = Array.from({ length: n }, () => Array(n).fill(-1)), c = [[x, y]]; d[y][x] = 0; for (let i = 0; i < c.length; i++) { const [a, b] = c[i]; for (const [p, q] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (g[b + q] && g[b + q][a + p] === 0 && d[b + q][a + p] < 0) { d[b + q][a + p] = d[b][a] + 1; c.push([a + p, b + q]); } } return d; };
