@@ -41,7 +41,7 @@ UIEXTRA.push(u => {
   const manda = i => { const g = R.enLiga(); if (!g || g.f !== 'juega' || m.E.dele.liga || i === 3 && !g.dr.v) return no(); R.mandaL(i); SONIDO.fx('tecla'); pintar(); };
   addEventListener('pointerdown', e => { if (e.target.id !== 'mapal') return; const r = e.target.getBoundingClientRect(), X = (e.clientX - r.left - 4) / (r.width - 8) * W, Y = (e.clientY - r.top - 4) / (r.height - 8) * H, g = R.enLiga(); if (!g || g.f !== 'juega') return; let b = -1, d = 24; for (let c = 0; c < 3; c++) for (let k = 0; k <= 40; k++) { const p = via(c, k / 20 - 1), q = Math.hypot(p[0] - X, p[1] - Y); if (q < d) { d = q; b = c; } } if (Math.hypot(FOSO[0] - X, FOSO[1] - Y) < 15) b = 3; if (b >= 0) manda(b); });
   const nueva = () => { R.cierraL(); if (!R.buscaL()) return no(); pos = {}; bur = []; hoja = []; avi = ''; SONIDO.fx('aviso'); };
-  return { lista: [{ id: 'liga', n: 'Clasificatoria', ic: 'liga', hay: () => R.hayLiga(), av: E => !E.liga.n && !R.enLiga(), h: liga }],
+  return { lista: [{ id: 'liga', n: 'La liga', ic: 'liga', hay: () => R.hayLiga(), av: E => !E.liga.n && !R.enLiga(), h: liga }],
     tecla: e => { const g = R.enLiga(), i = '1234'.indexOf(e.key); if (i < 0 || !e.key || e.ctrlKey || e.metaKey || e.altKey || !g || g.f !== 'juega' || !$q('#mapal') || /INPUT|TEXTAREA/.test(e.target.tagName)) return false; e.preventDefault(); manda(i); return true; },
     acciones: { ligB: nueva, ligC(id) { R.cogeL(id) ? SONIDO.fx('tecla') : no(); }, ligS() { R.eligeSolo(); SONIDO.fx('tecla'); }, ligE() { if (!R.empiezaL()) return no(); pos = {}; SONIDO.fx('compra'); setTimeout(() => { const v = $q('#mapal'); if (v) v.scrollIntoView({ block: 'nearest' }); }, 260); }, ligM(i) { manda(+i); }, ligX() { R.cierraL(); SONIDO.fx('tecla'); } } };
 });

@@ -105,3 +105,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 4. Carrera de sillas de oficina cuesta abajo, en 3D de recreativa, con seis tramos: del pasillo a la Luna y al arcoíris
 - [x] 5. La tele de la torre: ocho canales absurdos en directo, un momento que pillar en cada uno y un canal 0
 - [x] 6. El arenero: arena que cae con quince materias, nueve por descubrir, y grifos para montar máquinas de hacer oro
+- [x] 7. Trece hilos nuevos en el corcho, que cruzan todo lo de esta noche
