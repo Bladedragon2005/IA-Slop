@@ -192,7 +192,7 @@ var MOTOR = (function () {
     if (!generos().some(x => x.id === g) || !temas().some(x => x.id === t)) return false;
     if (vetado('tema', t) || vetado('linea', k)) return false;
     a = Math.max(0, Math.min(E.amb, a == null ? E.ambSel : a));
-    E.lineas[k] = { g, t, a, nom: saga ? saga.nom + ' ' + romano(saga.n + 1) : titular(g, t), saga: saga ? saga.id : null, req: reqAmb(a).mul(E.palabra === 'metaverso' ? 8 : 1), hecho: D(0), bugs: 0, sal: 0, tot: Math.round((5 + 2.2 * a) * (0.7 + az() * 0.6)), listo: 0, esp: 0, sem: Math.floor(az() * 1e9) };
+    E.lineas[k] = { g, t, a, nom: saga ? saga.nom + ' ' + romano(saga.n + 1) : EXT.reduce((n, o) => o.nombra ? o.nombra(n, g, t) : n, titular(g, t)), saga: saga ? saga.id : null, req: reqAmb(a).mul(E.palabra === 'metaverso' ? 8 : 1), hecho: D(0), bugs: 0, sal: 0, tot: Math.round((5 + 2.2 * a) * (0.7 + az() * 0.6)), listo: 0, esp: 0, sem: Math.floor(az() * 1e9) };
     if (M.cla.humo) ingresar(D(E.media).mul(5)); avisar('crear', { k, p: E.lineas[k] }); return true;
   }
   function avanzar(p, c) { // mete código en un proyecto; devuelve si acaba de terminar

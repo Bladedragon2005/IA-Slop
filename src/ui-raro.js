@@ -61,7 +61,7 @@ var UIRARO = u => {
     pedir() { RARO.pedir(); }, pagar() { if (!RARO.pagar()) no(); }, pasar() { RARO.pasar(); },
   };
   function evento(t, d) {
-    for (const x of X) x.evento(t, d);
+    for (const x of X) x.evento && x.evento(t, d);
     switch (t) {
       case 'abre': { const q = L.find(x => x.id === d); if (q) { SONIDO.fx('trofeo'); brindis('Nuevo en ' + (q.z ? 'el Sótano' : 'Raro') + ': ' + q.n, q.ic, 'largo nuevo', d); } break; }
       case 'rezo': SONIDO.fx('logro'); brindis(d.n + ' ha escuchado tu petición. Más o menos.', d.ic, 'largo'); break;

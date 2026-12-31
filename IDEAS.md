@@ -34,3 +34,15 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 8. La vaca de las seis horas: una pulsación, y a esperar (Cow Clicker)
 - [x] 9. Convertir el universo en videojuegos: primero los clips, luego la Luna (Universal Paperclips)
 - [x] 10. El chip que madura: uno cada muchas horas, y sube de nivel una IA (los terrones de Cookie Clicker)
+
+## Tercera lista: más cosas raras
+
+- [x] 1. Delegar: cuando has hecho algo muchas veces, alguien lo hace por ti
+- [x] 2. El chat de la empresa, con preguntas que se contestan
+- [x] 3. Cementerio de empresas: cada pivote deja una lápida
+- [x] 4. El cartel de la azotea dice lo que tú quieras
+- [x] 5. Doce sucesos que se ven en la torre y se tocan (ovni, gato gigante, patos, piano, eclipse, otra torre...)
+- [x] 6. Una IA de verdad: aprende de las frases que escribes y puede poner nombre a tus juegos
+- [x] 7. Radio Moqueta: compones un compás, descubres doce estilos y puede ser la música del juego
+- [x] 8. Pescar en el wifi: veinte especies y cuatro aguas
+- [x] 9. El ascensor que no tiene fondo: abrir puertas, leer carteles y saber cuándo subir

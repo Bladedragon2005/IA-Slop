@@ -22,7 +22,8 @@ var SONIDO = (function () {
   function musica() {
     if (!ac || vM <= 0 || ac.state !== 'running') { if (ac) prox = ac.currentTime + 0.1; return; }
     if (prox < ac.currentTime - 0.5) prox = ac.currentTime + 0.1;
-    while (prox < ac.currentTime + 0.5) {
+    while (pat && prox < ac.currentTime + 0.25) { const s = paso % 16; suena(gM, prox, s, pat); cola.push([prox, s]); if (cola.length > 9) cola.shift(); paso++; prox += 0.14; }
+    while (!pat && prox < ac.currentTime + 0.5) {
       const b = Math.floor(paso / 16) % 4, s = paso % 16, L = SITIO[clima.lug] || NADA, r = PROG[prog][b][0] + L.tr, q = L.min ? 'm' : PROG[prog][b][1], ac3 = q === 'M' ? [0, 4, 7, 12] : [0, 3, 7, 12], t = prox + (s & 1 ? 0.02 : 0);
       const z = clima.noche > 0.5, alto = clima.alto, col = q === 'M' ? [0, 2, 4, 7, 9, 12] : [0, 3, 5, 7, 10, 12]; if (paso % 64 === 0) motivo = Array.from({ length: 16 }, (_, i) => az() < (i % 4 === 0 ? 0.75 : i & 1 ? 0.22 : 0.45) ? Math.floor(az() * 6) : -1);
       if (s % 8 === 0 || s === 6 || (s === 11 && !z)) nota(gM, 'triangle', r - 12 + (s === 11 ? 7 : 0), t, 0.32, 0.32);
@@ -34,6 +35,10 @@ var SONIDO = (function () {
       paso++; prox += (z ? 0.18 : 0.155) * L.v; if (paso % 128 === 0) prog = Math.floor(az() * 4);
     }
   }
+  // la radio: patrón de 6 pistas por 16 pasos
+  let pat = null, cola = []; const BAJO = [36, 36, 43, 41], PIANO = [60, 64, 67, 71, 67, 64, 62, 65], PITO = [84, 83, 79, 76, 79, 81, 88, 86];
+  function una(g, t, i, s) { if (i === 0) nota(g, 'sine', 50, t, 0.16, 0.6, 28); else if (i === 1) ruido(g, t, 0.12, 0.3, 1700); else if (i === 2) ruido(g, t, 0.04, 0.12, 7000); else if (i === 3) nota(g, 'triangle', BAJO[s >> 2], t, 0.24, 0.4); else if (i === 4) { const n = PIANO[s >> 1]; nota(g, 'triangle', n, t, 0.35, 0.16); nota(g, 'triangle', n + 7, t, 0.3, 0.08); } else nota(g, 'square', PITO[s >> 1], t, 0.15, 0.05); }
+  function suena(g, t, s, p) { p.forEach((f, i) => { if (f[s]) una(g, t, i, s); }); }
   const ult = {};
   function fx(k, a) {
     if (!ac || vE <= 0 || ac.state !== 'running') return; const t = ac.currentTime, min = { tecla: 0.03, compra: 0.05, publicar: 0.6, bug: 0.03 }[k] || 0.08; if (t - (ult[k] || -9) < min) return; ult[k] = t;
@@ -65,5 +70,5 @@ var SONIDO = (function () {
   }
   function vol(a, b) { vM = a; vE = b; if (gM) { gM.gain.value = a * a * 1.2; gE.gain.value = b * b * 1.4; } }
   setInterval(musica, 120);
-  return { clima(n, a, l) { clima.noche = n; clima.alto = a; clima.lug = l; }, abrir, fx, vol, dormir(b) { if (ac) b ? ac.suspend() : ac.resume(); } };
+  return { clima(n, a, l) { clima.noche = n; clima.alto = a; clima.lug = l; }, abrir, fx, vol, patron(p) { if (!!p !== !!pat && ac) { prox = ac.currentTime + 0.1; paso = 0; cola = []; } pat = p; }, pasoR() { if (!ac || !pat) return -1; let q = -1; for (const [t, s] of cola) if (t <= ac.currentTime) q = s; return q; }, prueba(i, s, p) { if (ac && ac.state === 'running' && p[i][s] && !pat) una(gE, ac.currentTime, i, s); }, dormir(b) { if (ac) b ? ac.suspend() : ac.resume(); } };
 })();

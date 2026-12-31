@@ -17,6 +17,8 @@ Más adelante: gente que sube de nivel, encargos con condiciones, reformas de pl
 
 En el sótano hay una vitrina con 16 objetos raros por encontrar, y cada cierto rato se abre una game jam de escribir a contrarreloj.
 
+Las pestañas Raro y Sótano se van abriendo de una en una, con casi treinta juegos dentro del juego: un huerto de prompts, juicios contra gatos, una radio donde compones la música, una IA de verdad que aprende de lo que le escribes, pesca en el wifi, un ascensor sin fondo... La lista entera está en `IDEAS.md`, con destripes.
+
 La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar en otro sitio.
 
 ## Código
@@ -29,6 +31,9 @@ La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar e
 | `src/escena.js` | La torre |
 | `src/sonido.js` | Música y efectos sintetizados |
 | `src/ui.js` | Interfaz, teclas y guardado |
+| `src/raro*.js`, `sotano*.js`, `oficina.js`, `taller.js`, `sucesos.js` | Las rarezas. Cada una se enchufa al motor con `MOTOR.extra` |
+| `src/ui-*.js` | Sus paneles |
+| `src/apertura.js` | En qué orden se abren |
 
 `npm run simular` juega solo durante horas y dice cuándo llega a cada cosa: sirve para ajustar la economía. `npm run probar` hace las pruebas, incluido un "mono" que pulsa botones al azar.
 
