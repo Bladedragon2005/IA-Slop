@@ -134,7 +134,7 @@ var ESCENA = (function () {
     }
     if (n && mano) { const i = mano.i, fi = Math.floor(i / 25), cx = p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1) + ((p.cw - 10) >> 1), cy = p.Y + 1 + fi * 8 - 3, b = Math.floor(t * 5) & 1; halo(cx + 5, cy + 2, 26, '#ffe27a', 0.5); persona500(x, i, p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1), cy, p.cw); R('#1b1526', cx + 9, cy - 5 - b, 4, 13); R(PIEL[Math.floor(az(i + 77) * 5)], cx + 10, cy - 4 - b, 2, 11); caja(cx - 1, cy - 14 - b, 9, 11, '#ffe27a'); R('#1b1526', cx + 3, cy - 12 - b, 1, 4); R('#1b1526', cx + 3, cy - 7 - b, 1, 1); }
     for (let i = 0; i < 4; i++) lampara(X + w * (i + 0.5) / 4, Y, v ? '#fff0c0' : '#bfe6ff', 0.09, 46);
-    const cart = v ? 'COOPERATIVA DE LOS 500' : 'RED NEURONAL. NO ABRIR', a = anc(cart), cx = X + (w - a >> 1); caja(cx - 7, Y + 3, a + 14, 13, v ? '#2f7d4a' : '#d8434d'); txt(cart, cx, Y + 7, '#fff8ec');
+    const cart = m.E.pue && m.E.pue.f ? 'SOMOS 501. PASEN' : v ? 'COOPERATIVA DE LOS 500' : 'RED NEURONAL. NO ABRIR', a = anc(cart), cx = X + (w - a >> 1); caja(cx - 7, Y + 3, a + 14, 13, v ? '#2f7d4a' : '#d8434d'); txt(cart, cx, Y + 7, '#fff8ec');
     if (raton && raton.p500 != null && n) { const i = raton.p500, fi = Math.floor(i / 25), cx = p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1) + ((p.cw - 10) >> 1), cy = p.Y + 1 + fi * 8; persona500(x, i, p.X + (i % 25) * p.cw + (fi & 1 ? 1 : -1), cy - 3, p.cw); x.strokeStyle = '#ffe27a'; x.lineWidth = 1; x.strokeRect(cx - 0.5, cy - 4.5, 11, 13); }
   }
 
