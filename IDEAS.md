@@ -132,4 +132,5 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. El reactor de café: tablero de piezas que dan energía y calor (a lo Reactor Incremental), con explosiones en cadena
 - [x] 3. La telenovela de la oficina: capítulos con giros que eliges tú
 - [x] 4. El becario programable: niveles sin fin que salen de un programa que ya funciona (a lo RoboZZle)
-- [ ] 5. El plató de la sección Imposible: un hotel de ventanas donde duermen los bugs
+- [x] 5. Superviviente del lunes: hordas de correos, armas de oficina que se transforman (a lo Vampire Survivors)
+- [ ] 6. El plató de la sección Imposible: un hotel de ventanas donde duermen los bugs
