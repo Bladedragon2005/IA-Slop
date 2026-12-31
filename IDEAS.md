@@ -140,3 +140,9 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 10. El rincón del dibujo: tus personajes a píxeles viven en la acera y protagonizan portadas
 - [x] 11. Modo foto de la torre: tecla F, cuatro marcos, pie y pegatinas
 - [x] 12. La ronda de inversión: combate de cartas contra inversores, con 38 cartas, 15 amuletos y 14 rivales (Slay the Spire)
+
+## Decimocuarta lista
+
+- [x] 1. La pizarra de ideas: juntar dos conceptos para descubrir otro, 144 en total (Little Alchemy, Infinite Craft)
+- [ ] 2. La portería: revisar los papeles de quien quiere entrar, con normas absurdas que cambian cada día (Papers, Please)
+- [ ] 3. El 32 de diciembre: un día que se repite y del que solo te llevas lo aprendido
