@@ -61,3 +61,8 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 4. Un segundo sótano dibujado, con un cuartito por máquina
 - [x] 5. Aspectos del panel que se ganan jugando, foto de la torre, expediente y aviso de lo que te espera
 - [x] 6. Guerra de bromas con la empresa de enfrente: ocho rivales, cada uno con su punto débil, y el edificio encoge
+
+## Sexta lista
+
+- [x] 1. Soporte técnico: el test de Turing al revés. Hay personas detrás y tienen que parecer un robot
+- [x] 2. Subasta de arte dudoso: contar dedos, pujar contra tres personajes y colgar un museo
