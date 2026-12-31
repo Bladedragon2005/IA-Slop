@@ -1,0 +1,14 @@
+// El otro lado: un mundo al revés donde 500 IAs fingen ser personas y hay que quitar juegos hasta que no quede ninguno
+(() => {
+  const m = MOTOR, { avisar } = m.kit, R = RARO, E = () => m.E;
+  // quién ayuda a quitar juegos: nombre, texto, icono
+  R.REV = [['Alguien que duda', '¿Hacía falta este juego?', 'gente'], ['Una siesta', 'Mientras duermes no publicas', 'cafe'], ['Un «¿y si no?»', 'Dicho en voz alta en una reunión', 'chatbot'], ['Un domingo', 'Entero. Sin portátil', 'reloj'], ['Una abuela', '¿No tenéis ya bastantes?', 'jubilados'], ['Un corte de luz', 'De los de antes, con velas', 'bombilla'], ['Sentido común', 'Muy escaso. Viene en frasco', 'cerebro'], ['El silencio', 'Shhh', 'luna']].map((q, i) => ({ i, n: q[0], d: q[1], ic: q[2], c: 12 * Math.pow(11, i) * (i > 3 ? Math.pow(1.5, i - 3) : 1), p: 0.4 * Math.pow(7.6, i) }));
+  const V = () => E().rev; R.hayRev = () => E().st.tapas >= 3 || E().rev.v > 0; R.iniJ = v => Math.pow(10, 6 + 1.3 * Math.min(60, v)); R.multRev = () => Math.pow(1.4, Math.min(40, V().v)); R.dobR = n => n < 10 ? 0 : n < 25 ? 1 : n < 50 ? 2 : 3 + Math.floor((n - 50) / 50); R.sigDob = n => n < 10 ? 10 : n < 25 ? 25 : (Math.floor(n / 50) + 1) * 50;
+  R.costeRev = i => R.REV[i].c * Math.pow(1.15, V().n[i]); R.prodRev = i => R.REV[i].p * V().n[i] * Math.pow(2, R.dobR(V().n[i])) * Math.pow(3, V().v); R.totRev = () => R.REV.reduce((a, q) => a + R.prodRev(q.i), 0); R.clicRev = () => Math.pow(3, V().v) + R.totRev() * 0.05;
+  R.restar = q => { const r = V(); if (r.fin) return 0; const d = Math.min(r.j, q); r.j -= d; r.s += d; if (r.j < 1) { r.j = 0; r.fin = 1; avisar('silencio', r.v + 1); } return d; };
+  R.quitarJ = () => { V().cl++; return R.restar(R.clicRev()); }; R.llamarRev = i => { const r = V(), c = R.costeRev(i); if (!R.REV[i] || r.fin || r.s < c) return false; r.s -= c; r.n[i]++; return true; };
+  R.volverE = () => { const r = V(); if (!r.fin) return false; r.v++; r.j = R.iniJ(r.v); r.s = 0; r.n = r.n.map(() => 0); r.fin = 0; r.t = E().t; m.recalcular(); return true; };
+  const pasa = s => { const r = V(); if (!r.fin) R.restar(R.totRev() * s); };
+  m.extra({ nueva: () => ({ rev: { j: 1e6, s: 0, n: Array(8).fill(0), v: 0, fin: 0, cl: 0, t: 0 } }), efectos(ap) { if (V().v) { ap(['prod', R.multRev()]); ap(['venta', R.multRev()]); } }, tic(dt) { if (V().cl) pasa(dt); }, fuera(s) { if (V().cl) pasa(s); } });
+  const d = { id: 'reves', n: 'Que tu reflejo se encargue del otro lado', de: 'silencios', uso: e => e.rev.v, meta: 2, haz: () => { if (V().fin) return void R.volverE(); if (!V().cl || !V().n[0]) for (let i = 0; i < 10; i++) R.quitarJ(); for (let k = 0; k < 12; k++) { let b = -1, bv = 1e99; for (const q of R.REV) { const c = R.costeRev(q.i), v = c / (q.p * Math.pow(2, R.dobR(V().n[q.i]))); if (c <= V().s && v < bv) { bv = v; b = q.i; } } if (b < 0) break; R.llamarRev(b); } } }; R.DELEGA.push(d); R.DEL.reves = d;
+})();
