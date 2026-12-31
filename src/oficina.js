@@ -4,6 +4,10 @@
 
   // ---------- delegar ---------- cuando has hecho algo muchas veces, alguien ya se lo sabe
   R.DELEGA = [
+    { id: 'mejoras', n: 'Que las mejoras se compren solas', de: 'mejoras compradas', uso: e => e.st.nmej || 0, meta: 60, haz: () => { let n = 0; for (const q of DATOS.mejoras.filter(m.mejVisible).sort((a, b) => a.c - b.c)) if (n < 4 && m.comprarMejora(q.id)) n++; } },
+    { id: 'inventos', n: 'Que alguien elija la I+D', de: 'investigaciones', uso: e => e.st.ninv || 0, meta: 70, haz: () => { let n = 0; for (const q of DATOS.id.filter(m.invDisp).sort((a, b) => a.c - b.c)) if (n < 3 && m.investigar(q.id)) n++; } },
+    { id: 'reformas', n: 'Repetir las reformas de siempre', de: 'reformas', uso: e => e.st.reformas, meta: 12, haz: e => { for (const q of DATOS.ias) if (m.reformable(q.id)) m.reformar(q.id, (e.refU[q.id] || 1) - 1); } },
+    { id: 'arbolslop', n: 'Que alguien gaste el slop', de: 'mejoras de slop', uso: e => e.st.nslo || 0, meta: 45, haz: () => { const q = DATOS.slop.filter(m.slDisp).sort((a, b) => a.c - b.c)[0]; if (q) m.comprarSlop(q.id); } },
     { id: 'huerto', n: 'Que riegue y coseche otra persona', de: 'cosechas', uso: e => e.st.cosechas || 0, meta: 40, haz: e => { e.huerto.c.forEach((c, i) => { if (c && R.madura(c) && (R.PL[c.p].mala || !e.huerto.sem[c.p] || c.e >= R.PL[c.p].t * 4 + 7)) { const p = c.p, r = R.cosechar(i); if (r && !R.PL[p].mala) R.plantar(i, p); } }); } },
     { id: 'slop', n: 'Que alguien lleve un alfiler', de: 'tentáculos', uso: e => e.st.tent || 0, meta: 25, haz: e => { if (e.tent.length >= Math.max(2, R.maxTent() - 1)) while (R.reventar(0) && e.tent.length); } },
     { id: 'exped', n: 'Que salgan solos al mejor sitio', de: 'expediciones', uso: e => e.st.exped || 0, meta: 8, haz: e => { if (e.expe.v) { if (e.expe.v.ev) R.atajo(e.expe.v.p > 0.75); return; } const l = e.expe.bec.filter(R.libre).sort((a, b) => R.nivBec(b) - R.nivBec(a)).slice(0, 3); if (l.length < Math.min(3, e.expe.bec.length)) return; let d = 0; for (let i = 0; i < 6; i++) if (R.destAb(i) && R.exito(i, l) >= 0.6) d = i; R.partir(d, l.map(b => b.nom)); } },
@@ -15,7 +19,7 @@
     { id: 'universo', n: 'Que la IA reparta la confianza', de: 'etapas', uso: e => e.uni.tot, meta: 3, haz: e => { while (R.ascenderU()); const U = e.uni; for (let i = 0; i < 9 && U.a[0] + U.a[1] + U.a[2] < R.confianza(); i++) R.confiar(U.e > 0 && U.e < 4 && U.a[2] < 3 ? 2 : U.a[0] <= U.a[1] ? 0 : 1, 1); } }];
   R.DEL = {}; R.DELEGA.forEach(d => R.DEL[d.id] = d); R.puedeDel = id => R.DEL[id] && R.DEL[id].uso(E()) >= R.DEL[id].meta;
   R.delegar = id => { if (!R.puedeDel(id)) return false; E().dele[id] = E().dele[id] ? 0 : 1; return true; };
-  let td = 0; m.extra({ nueva: () => ({ dele: {} }), tic(dt) { td += dt; if (td < 2) return; td = 0; for (const d of R.DELEGA) if (E().dele[d.id]) d.haz(E()); } });
+  let td = 0; m.extra({ nueva: () => ({ dele: {}, refU: {} }), tic(dt) { td += dt; if (td < 2) return; td = 0; for (const d of R.DELEGA) if (E().dele[d.id]) d.haz(E()); } });
 
   // ---------- el chat de la empresa ----------
   const G = ['Priya', 'Arjun', 'Íñigo', 'Kavya', 'Rohan', 'Meera', 'Vikram', 'Ananya', 'Tu abuela', 'La yaya', 'Borja del Chaleco', 'Paloma', 'Chatbot n.º 7'];

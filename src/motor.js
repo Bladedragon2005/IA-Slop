@@ -160,11 +160,11 @@ var MOTOR = (function () {
     }
   }
   const mejVisible = m => E.palabra !== 'minimalista' && !E.mej[m.id] && cumple(m.v);
-  function comprarMejora(id) { const m = MEJ[id]; if (!mejVisible(m) || E.din.lt(m.c)) return false; E.din = E.din.sub(m.c); E.mej[id] = 1; recalcular(); avisar('mejora', m); return true; }
+  function comprarMejora(id) { const m = MEJ[id]; if (!mejVisible(m) || E.din.lt(m.c)) return false; E.din = E.din.sub(m.c); E.mej[id] = 1; E.st.nmej = (E.st.nmej || 0) + 1; recalcular(); avisar('mejora', m); return true; }
   const invDisp = n => !E.inv[n.id] && (n.req || []).every(r => E.inv[r]);
-  function investigar(id) { const n = INV[id]; if (!invDisp(n) || E.id < n.c) return false; E.id -= n.c; E.inv[id] = 1; recalcular(); avisar('id', n); return true; }
+  function investigar(id) { const n = INV[id]; if (!invDisp(n) || E.id < n.c) return false; E.id -= n.c; E.inv[id] = 1; E.st.ninv = (E.st.ninv || 0) + 1; recalcular(); avisar('id', n); return true; }
   const slDisp = n => !E.sl[n.id] && (n.req || []).every(r => E.sl[r]);
-  function comprarSlop(id) { const n = SL[id]; if (!slDisp(n) || E.slop < n.c) return false; E.slop -= n.c; E.sl[id] = 1; recalcular(); if (id === 's_semilla') E.din = E.din.add(M.inicio); avisar('slop', n); return true; }
+  function comprarSlop(id) { const n = SL[id]; if (!slDisp(n) || E.slop < n.c) return false; E.slop -= n.c; E.sl[id] = 1; E.st.nslo = (E.st.nslo || 0) + 1; recalcular(); if (id === 's_semilla') E.din = E.din.add(M.inicio); avisar('slop', n); return true; }
 
   const costeChi = n => n.inf ? Math.round(n.c * Math.pow(n.inf, E.ch[n.id] || 0)) : n.c, chDisp = n => (n.inf || !E.ch[n.id]) && (n.req || []).every(r => E.ch[r]);
   function comprarChispa(id) { const n = CHI[id]; if (!chDisp(n) || E.chis < costeChi(n)) return false; E.chis -= costeChi(n); E.ch[id] = (E.ch[id] || 0) + 1; recalcular(); if (id === 'c_memoria') despertar(); if (id === 'c_firma') { E.st.final = 1; avisar('final'); } avisar('slop', n); return true; }
@@ -387,7 +387,7 @@ var MOTOR = (function () {
 
   // ---------- reformas ----------
   const reformable = id => !E.ref[id] && (E.ia[id] || 0) >= F.REFORMA;
-  function reformar(id, i) { if (!reformable(id) || !F.reformas[id][i]) return false; E.ref[id] = i + 1; E.st.reformas++; recalcular(); avisar('reforma', { id, r: F.reformas[id][i] }); return true; }
+  function reformar(id, i) { if (!reformable(id) || !F.reformas[id][i]) return false; E.ref[id] = i + 1; if (E.refU) E.refU[id] = i + 1; E.st.reformas++; recalcular(); avisar('reforma', { id, r: F.reformas[id][i] }); return true; }
   // ---------- encargos ----------
   const hayEncargos = () => E.st.juegos >= 10;
   const encaja = (e, j) => (!e.g || e.g === j.g) && (!e.t || e.t === j.t);
