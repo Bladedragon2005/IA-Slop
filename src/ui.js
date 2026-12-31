@@ -110,7 +110,7 @@ var UI = (function () {
   function lugarH() {
     const E = m.E, l = m.lugar(), v = E.viaje; if (v) return `<div class="caja lugar" data-k="lugar"><img src="${ESCENA.postal(v.a || 'casa')}" alt=""><div><small>La torre va andando a</small><b>${v.a ? F.lugares.find(q => q.id === v.a).n : 'casa'}</b>${barra(1 - (v.fin - E.t) / (m.VIAJE * m.M.tiempo), 'salto')}</div></div>`;
     if (!l) return `<button class="caja lugar" data-k="lugar" data-a="mapa" data-tip="La torre tiene patas. Puede ir a sitios (tecla U)."><img src="${ESCENA.postal('casa')}" alt=""><div><small>La torre está en casa</small><b>Mudarse</b></div></button>`;
-    const q = m.postal(l.id), me = m.metaPostal(l), extra = l.id === 'vaca' ? `En el estómago: ${eur(E.panza)}. Muge en ${Math.max(0, Math.ceil(E.proxMuu - E.t))} s` : l.id === 'lunes' ? (m.enReunion() ? 'En una reunión' : `Reunión en ${Math.max(0, Math.ceil(38 - E.reu))} s`) : '';
+    const q = m.postal(l.id), me = m.metaPostal(l), extra = l.id === 'vaca' ? `En el estómago: ${eur(E.panza)}. Muge en ${Math.max(0, Math.ceil(E.proxMuu - E.t))} s` : l.id === 'lunes' ? (m.enReunion() ? 'En una reunión' : `Reunión en ${Math.max(0, Math.ceil(38 - E.reu))} s`) : RARO.infoLugar(l.id);
     return `<button class="caja lugar" data-k="lugar" data-a="mapa" data-tip="${esct(l.r)} Pulsa para mudarte (tecla U)."><img src="${ESCENA.postal(l.id)}" alt=""><div><small>La torre está en</small><b>${l.n} <span class="estr">${rango(l, q.n)}</span></b>${extra ? `<small class="efec">${extra}</small>` : ''}${q.n < F.NIVELPOS ? `${barra(q.p / me, 'salto')}<small>${l.meta}: ${num(q.p)} de ${num(me)}</small>` : '<small>Postal completa</small>'}</div></button>`;
   }
   function estudio() {

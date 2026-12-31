@@ -87,3 +87,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. Karaoke del viernes: seis canciones a cuatro teclas
 - [x] 3. El juego de dentro: ocho estudios, cada uno en la pantalla del anterior
 - [x] 4. Demuestra que eres un robot: la prueba de las nueve casillas, al revés
+- [x] 5. Cuatro sitios más para la torre: la Nevera, un cuadro muy caro, el sueño de un becario y la Luna de queso

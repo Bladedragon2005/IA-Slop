@@ -301,7 +301,11 @@ DATOS.lugares = [
   { id: 'mar', n: 'El Fondo del Mar', abre: 3, d: 'Los servidores se enfrían solos. Los becarios también.', r: 'Los peces se apuntan a todo: fans ×6 e I+D ×2. Bajo el agua se teclea a la mitad.', ef: [['fans', 6], ['idmul', 2], ['prod', 0.5]], meta: 'Publica juegos', base: 20, p: 'I+D +20 % por nivel', pr: ['idmul', 1.2] },
   { id: 'y1492', n: 'El año 1492', abre: 5, d: 'Un señor con barba pregunta si vais hacia la India. Los 500 se miran.', r: 'No hay enchufes: las IAs rinden el 10 %. Cada pulsación tuya escribe lo de 5 segundos.', ef: [['prod', 0.1], ['clicpct', 5]], meta: 'Pulsa teclas', base: 200, p: 'Código +20 % por nivel', pr: ['prod', 1.2] },
   { id: 'lunes', n: 'El Lunes', abre: 8, d: 'No es un día. Es un sitio, y tiene moqueta.', r: 'El tiempo corre el doble. Cada poco hay una reunión y nadie escribe hasta que acaba.', ef: [['tiempo', 2]], meta: 'Sobrevive a reuniones', base: 8, p: 'Código +25 % por nivel', pr: ['prod', 1.25] },
-  { id: 'palomo', n: 'Planeta Paloma', abre: 12, d: 'Aquí las personas viven en los tejados y dan un poco de asco.', r: 'De cada cuatro juegos, una paloma gigante se lleva uno y lo vende a ×8. Los demás venden un 40 % menos.', ef: [['venta', 0.6]], meta: 'Que se lleven juegos', base: 6, p: 'Fans y ventas +20 % por nivel', pr: ['venta', 1.2], pr2: ['fans', 1.2] }
+  { id: 'palomo', n: 'Planeta Paloma', abre: 12, d: 'Aquí las personas viven en los tejados y dan un poco de asco.', r: 'De cada cuatro juegos, una paloma gigante se lleva uno y lo vende a ×8. Los demás venden un 40 % menos.', ef: [['venta', 0.6]], meta: 'Que se lleven juegos', base: 6, p: 'Fans y ventas +20 % por nivel', pr: ['venta', 1.2], pr2: ['fans', 1.2] },
+  { id: 'nevera', n: 'La Nevera', abre: 16, d: 'Alguien ha puesto un pósit en la torre: «NO TOCAR. ES DE MARISOL».', r: 'Con la puerta cerrada no se ve nada y se escribe a la mitad. Cada medio minuto alguien la abre 10 segundos para mirar: código ×8.', ef: [], meta: 'Que abran la puerta', base: 8, p: 'Código +25 % por nivel', pr: ['prod', 1.25] },
+  { id: 'cuadro', n: 'Un cuadro muy caro', abre: 20, d: 'Óleo sobre lienzo. La torre no estaba en el original. Nadie se ha dado cuenta.', r: 'Aquí solo gustan las obras maestras: con 85 de nota o más se vende a ×8. Lo demás, a la cuarta parte.', ef: [['nota', 6]], meta: 'Publica juegos con 85 o más', base: 12, p: '+1 de nota y ventas +15 % por nivel', pr: ['venta', 1.15], pr2: ['nota', 1] },
+  { id: 'sueno', n: 'El sueño de un becario', abre: 25, d: 'Se ha dormido encima del teclado. La torre va en pijama por dentro.', r: 'Cada 45 segundos el sueño cambia y con él lo que se multiplica. Nunca se repite dos veces seguidas.', ef: [], meta: 'Cambia de sueño', base: 8, p: 'Fans e I+D +20 % por nivel', pr: ['fans', 1.2], pr2: ['idmul', 1.2] },
+  { id: 'queso', n: 'La Luna de queso', abre: 30, d: 'La NASA lo sabía. La NASA tiene hambre.', r: 'Hay tan poca gravedad que el hype no baja nunca. Las IAs flotan y cuestan un 30 % más de encontrar.', ef: [['precio', 1.3]], meta: 'Lanza campañas', base: 8, p: 'Ventas +25 % por nivel', pr: ['venta', 1.25] }
 ];
 DATOS.palabras = [
   { id: 'blockchain', n: 'Blockchain', ic: 'dinero', d: 'Cada juego vende entre ×0,05 y ×2,5, a suertes.', p: 'Ventas ×1,6 por nivel', meta: 1e11, ef: ['venta', 1.6] },
@@ -520,6 +524,10 @@ DATOS.logros = [
   ['Tortugas hasta abajo', 'Llega al último estudio de dentro.', ['rar', 'capas', 8]],
   ['No soy humano', 'Supera 5 pruebas de robot seguidas.', ['rar', 'robotz', 5]],
   ['Certificado de máquina', 'Supera 20 pruebas de robot seguidas.', ['rar', 'robotz', 20]],
+  ['Lo de Marisol', 'Consigue la postal de la Nevera.', ['rar', 'pnevera', 1]],
+  ['Robo de guante blanco', 'Consigue la postal del cuadro.', ['rar', 'pcuadro', 1]],
+  ['Cinco minutos más', 'Consigue la postal del sueño.', ['rar', 'psueno', 1]],
+  ['Un pequeño queso', 'Consigue la postal de la Luna.', ['rar', 'pqueso', 1]],
   ['Bip', 'Resuelve 10 chats de soporte sin que te pillen.', ['rar', 'soporte', 10]],
   ['Test de Turing al revés', 'Encadena 8 chats seguidos pareciendo un robot.', ['rar', 'sopra', 8]],
   ['Mecenas', 'Compra 12 cuadros en la subasta.', ['rar', 'cuadros', 12]],

@@ -18,7 +18,7 @@ var SONIDO = (function () {
   }
   const PROG = [[[48, 'M'], [45, 'm'], [53, 'M'], [55, 'M']], [[50, 'm'], [55, 'M'], [48, 'M'], [45, 'm']], [[53, 'M'], [52, 'm'], [50, 'm'], [55, 'M']], [[45, 'm'], [53, 'M'], [48, 'M'], [52, 'm']]];
   // cada sitio tiene su manera de tocar: v tempo, tr tono, mel timbre de la melodía, bat batería, min todo en menor, inv melodía boca abajo, fija siempre la misma nota
-  const SITIO = { excel: { v: 1.12, tr: 0, mel: 'square', bat: 0, fija: 1 }, grieta: { v: 0.86, tr: -3, mel: 'sawtooth', bat: 1, min: 1 }, lunes: { v: 1.4, tr: -5, mel: 'triangle', bat: 0, min: 1 }, mar: { v: 1.2, tr: 2, mel: 'triangle', bat: 0, ola: 1 }, palomo: { v: 0.92, tr: 5, mel: 'square', bat: 1, corta: 1 }, reves: { v: 1, tr: -2, mel: 'square', bat: 1, inv: 1 }, vaca: { v: 1.3, tr: -7, mel: 'sawtooth', bat: 1 } }, NADA = { v: 1, tr: 0, bat: 1 };
+  const SITIO = { nevera: { v: 1.15, tr: 4, mel: 'triangle', bat: 0, corta: 1 }, cuadro: { v: 1.25, tr: 0, mel: 'triangle', bat: 0 }, sueno: { v: 1.45, tr: 7, mel: 'triangle', bat: 0, inv: 1 }, queso: { v: 1.35, tr: -5, mel: 'triangle', bat: 0, ola: 1 }, excel: { v: 1.12, tr: 0, mel: 'square', bat: 0, fija: 1 }, grieta: { v: 0.86, tr: -3, mel: 'sawtooth', bat: 1, min: 1 }, lunes: { v: 1.4, tr: -5, mel: 'triangle', bat: 0, min: 1 }, mar: { v: 1.2, tr: 2, mel: 'triangle', bat: 0, ola: 1 }, palomo: { v: 0.92, tr: 5, mel: 'square', bat: 1, corta: 1 }, reves: { v: 1, tr: -2, mel: 'square', bat: 1, inv: 1 }, vaca: { v: 1.3, tr: -7, mel: 'sawtooth', bat: 1 } }, NADA = { v: 1, tr: 0, bat: 1 };
   function musica() {
     if (!ac || vM <= 0 || ac.state !== 'running') { if (ac) prox = ac.currentTime + 0.1; return; }
     if (prox < ac.currentTime - 0.5) prox = ac.currentTime + 0.1;
