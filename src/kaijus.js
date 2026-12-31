@@ -42,5 +42,6 @@ var KAIJUS = (function () {
     // vidas
     const bar = (X, w, v, c, n, der) => { q(K, X - 1, 5, w + 2, 7); q('#4a2030', X, 6, w, 5); const k = Math.round(w * Math.max(0, v)); q(c, der ? X + w - k : X, 6, k, 5); q('rgba(255,255,255,.35)', der ? X + w - k : X, 6, k, 1); LETRA.poner(x, n, der ? X + w - LETRA.ancho(n) : X, 15, '#fff8ec'); }; bar(6, 96, e.vp, '#56c46a', Math.ceil(g.p) + '/' + g.pmx, 0); bar(138, 96, e.vh, '#f2545b', Math.ceil(g.h) + '/' + g.mx, 1); if (g.mio > 0) { q('#a5e8ff', 6, 12, Math.min(96, 96 * g.mio / g.pmx), 2); } for (let i = 0; i < 6; i++) { q(K, 46 + i * 7, 15, 6, 6); q(i < Math.floor(g.cal) ? ['#ffdf6b', '#ffc050', '#ff9a3d', '#ff7a4a', '#f2545b', '#ff3050'][i] : '#3a3560', 47 + i * 7, 16, 4, 4); }
     for (const n of e.nums) { x.globalAlpha = Math.min(1, n.t * 2.5); x.save(); x.translate(Math.round(n.x), Math.round(n.y - (1 - n.t) * 18)); x.scale(2, 2); LETRA.poner(x, n.s, 1, 1, K); LETRA.poner(x, n.s, 0, 0, n.c); x.restore(); x.globalAlpha = 1; } x.restore(); }
-  return { escena, W, H };
+  const bicho = (c, k, X, Y, t, ab) => { const o = x; x = c; BI[k.id](Math.round(X), Math.round(Y), k.c, t, ab); x = o; };
+  return { escena, bicho, W, H };
 })();
