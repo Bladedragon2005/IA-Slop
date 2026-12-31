@@ -66,3 +66,7 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 
 - [x] 1. Soporte técnico: el test de Turing al revés. Hay personas detrás y tienen que parecer un robot
 - [x] 2. Subasta de arte dudoso: contar dedos, pujar contra tres personajes y colgar un museo
+
+## Séptima lista
+
+- [x] 1. Reunión con inversores: jugadas de cartas con diapositivas, veinte asesores y jefes con manías (Balatro)

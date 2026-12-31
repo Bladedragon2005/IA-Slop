@@ -2,6 +2,7 @@
 var PAL = { k: '#1b1526', w: '#fff8ec', g: '#a9b4bd', d: '#4d5866', r: '#f2545b', o: '#ff9a3d', y: '#ffdf6b', n: '#56c46a', t: '#22a39f', b: '#3f7fe0', s: '#a5e8ff', p: '#8656d1', l: '#cfb3ff', i: '#ff9cc7', m: '#94593a', c: '#f0b48a', e: '#5e3527', v: '#2f7d4a', x: '#b98363' };
 var SPR = (function () {
   const T = {
+    diapo: 'gggggggggggg/gwwwwwwwwwwg/gwwwwwwwrwwg/gwwwwwwrwwwg/gwwbwwrwwwwg/gwwbwrwwpwwg/gwwbwwywpwwg/gwwbwwywpwwg/gwwwwwwwwwwg/gggggggggggg/.....dd...../...dd..dd...',
     cascos: '...dddddd.../..dggggggd../.dg......gd./.d........d./rrr......rrr/rrr......rrr/rrr......rrr/rrr......rrr/.d........../..dd......../....ddkk..../......kk....',
     retrato: 'oooooooooooo/oyyyyyyyyyyo/oybbbmmbbbyo/oybbmmmmbbyo/oybbwwwwbbyo/oybbwkwkbwyo/oybbwwwwwwyo/oybbbwwbwwyo/oybrrrrrrryo/oybrrrrrrbyo/oyyyyyyyyyyo/oooooooooooo',
     pico: '..gggggg..../gggddddgg.../gd....mmdg../.....mm.gdg./....mm...gd./...mm....gd./..mm......d./.mm........./mm........../m.........../............/............',
