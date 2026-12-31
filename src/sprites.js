@@ -2,6 +2,7 @@
 var PAL = { k: '#1b1526', w: '#fff8ec', g: '#a9b4bd', d: '#4d5866', r: '#f2545b', o: '#ff9a3d', y: '#ffdf6b', n: '#56c46a', t: '#22a39f', b: '#3f7fe0', s: '#a5e8ff', p: '#8656d1', l: '#cfb3ff', i: '#ff9cc7', m: '#94593a', c: '#f0b48a', e: '#5e3527', v: '#2f7d4a', x: '#b98363' };
 var SPR = (function () {
   const T = {
+    lupaq: '...dddd...../..dssssd..../.dswsssssd../.dwsksskd.../.dsssssssd../.dsskkkssd../..dssssssd../...ddddddmm./........mmmm/.........mmm/..........mm/............',
     hojax: 'vvvvvvvvvvvv/vwwwvvvvvvvv/vvvvvvvvvvvv/gwwwgwwwgwww/gwnwgwwwgwow/gggggggggggg/gwwwgwnwgwww/gwwwgwnwgwww/gggggggggggg/gwowgwwwgwnw/gwwwgwwwgwnw/gggggggggggg',
     arenero: '....pp....../...pppp...../....yy....../....yy...oo./....yy...oo./mmmmmmmmmmmm/mbbbbybbbbbm/mbbbyyybbpbm/mbbyyyyyppbm/myyyyyyypppm/mmmmmmmmmmmm/mm........mm',
     tele: '..d......d../...d....d.../....d..d..../mmmmmmmmmmmm/msssssssmyym/mswwssssmmmm/mswsssssmoom/msssssssmmmm/mssssssbmddm/mmmmmmmmmmmm/..m......m../.mm......mm.',
@@ -203,7 +204,7 @@ var SPR = (function () {
   const img = (id, t, cl) => `<i class="px ${cl || ''}" style="width:${t || 28}px;height:${t || 28}px;background-image:url(${url(id)})"></i>`;
   // Los géneros 'granja' y la IA 'granja' comparten id: la IA usa granja_ia
   const ia = id => id === 'granja' ? 'granja_ia' : id;
-  return { T, lienzo, fino, url, img, ia, persona };
+  return { T, cara, lienzo, fino, url, img, ia, persona };
 })();
 
 // Letra diminuta de 3×5 para los carteles del edificio

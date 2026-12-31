@@ -18,10 +18,8 @@ var ESCENA = (function () {
   function caja(X, Y, w, h, c) { R(osc(c, 0.75), X, Y, w, h); R(c, X + 1, Y + 1, w - 2, h - 2); R(cla(c, 0.3), X + 1, Y + 1, w - 2, 1); R(osc(c, 0.25), X + 1, Y + h - 2, w - 2, 1); R(osc(c, 0.25), X + w - 2, Y + 2, 1, h - 3); }
 
   // ---------- nombres de los 500 ----------
-  const NOM = 'Priya Arjun Kavya Rohan Meera Vikram Ananya Sanjay Lakshmi Karthik Divya Rahul Sneha Aditya Pooja Nikhil Ishita Varun Shreya Manoj Deepa Suresh Nandini Ashwin Ritu Gautam Tara Harish Leela Imran Farah Joseph Asha Dinesh Rekha Naveen Anjali Prakash Sunita Kiran'.split(' ');
-  const APE = 'Rao Iyer Sharma Nair Reddy Gupta Menon Das Patel Hegde Bose Khan Shetty Pillai Joshi Kulkarni Banerjee Thomas Verma Gowda'.split(' ');
   const HACE = ['está arreglando un bug que hizo otra persona', 'escribe «Como modelo de lenguaje…» de memoria', 'ha optimizado el motor de físicas antes del té', 'finge un 3 % de alucinaciones para que cuele', 'dibuja manos. Con cinco dedos, por fin', 'contesta cuarenta chats a la vez', 'compila y estira la espalda', 'escribe la banda sonora con dos dedos', 'explica al cliente qué es un botón', 'ha encontrado un punto y coma que faltaba desde 2009', 'prepara su propio juego en la hora de comer', 'revisa el código del de al lado', 'traduce «hazlo más épico» a requisitos', 'tarda a propósito: iba demasiado rápido para ser una IA', 'le ha puesto nombre al servidor: Ramesh', 'está en tres reuniones y en ninguna'];
-  const persona = i => ({ n: NOM[Math.floor(az(i * 7 + 1) * NOM.length)] + ' ' + APE[Math.floor(az(i * 13 + 5) * APE.length)], h: HACE[Math.floor((az(i * 3 + 2) + Math.floor(t / 9) * 0.137) % 1 * HACE.length)] });
+  const persona = i => ({ n: RARO.nomQn(i), h: HACE[Math.floor((az(i * 3 + 2) + Math.floor(t / 9) * 0.137) % 1 * HACE.length)] });
 
   // ---------- cielo con día, tarde y noche ----------
   const ALT = [0, 170, 420, 720, 980, 1300];

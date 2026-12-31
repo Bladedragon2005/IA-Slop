@@ -107,3 +107,7 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 6. El arenero: arena que cae con quince materias, nueve por descubrir, y grifos para montar máquinas de hacer oro
 - [x] 7. Trece hilos nuevos en el corcho, que cruzan todo lo de esta noche
 - [x] 8. Que viene la jefa: modo disimulo, el juego entero dentro de una hoja de cálculo que funciona
+
+## Duodécima lista
+
+- [x] 1. ¿Quién ha sido?: un quién es quién con las 500 caras de la planta 0, y conocer a cada persona
