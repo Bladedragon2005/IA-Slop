@@ -68,6 +68,8 @@ var SPR = (function () {
     salida: 'vvvvvvvvvvvv/vnnnnnnnnnnv/vnwwnnnnnnnv/vnwwnnnwwwnv/vnnwwwnwnwnv/vnwnwwnwnwnv/vnnnwwnwnwnv/vnnwnnwwnwnv/vnwnnnnwnwnv/vnnnnnnwwwnv/vnnnnnnnnnnv/vvvvvvvvvvvv',
     candap: '....gggg..../...g....g.../...g....g.../.yyyyyyyyyy./.yyyyyyyyyy./.yykkkkkkyy./.yykwkwkkyy./.yykkkkkkyy./.yyyyyyyyyy./.oyyyyyyyyo./.oooooooooo./............',
     orgai: '....rrrr..../....rrrr..../.....kk...../..kkkkkkkk../..k..kk..k../.bbb.bb.nnn./.bbb.bb.nnn./..k..kk..k../..k..kk..k../.yy.yyyy.yy./.yy.yyyy.yy./............',
+    microo: '......gggg../.....gdgdgg./.....dgdgdg./.....gdgdgg./.....dgdgdg./....rrgggg../...krr....../..kkk......./.kkk......../.kk........./............/............',
+    caballx: '....w..w..../...wwwwww.../..wwkwwwww../.wwwwwwwwww./wwwwwwwwww../wkwwwwwwww../.www.wwwww../....wwwwww../...wwwwww.../..ggggggggg./..wwwwwwwww./.ggggggggggg',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',
