@@ -103,3 +103,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. El armatoste: veinte planos para que una bola tarde lo más posible en pulsar «Publicar» (Rube Goldberg)
 - [x] 3. La torre se levanta: un robot gigante llevado por votación contra ocho monstruos que vuelven más grandes
 - [x] 4. Carrera de sillas de oficina cuesta abajo, en 3D de recreativa, con seis tramos: del pasillo a la Luna y al arcoíris
+- [x] 5. La tele de la torre: ocho canales absurdos en directo, un momento que pillar en cada uno y un canal 0

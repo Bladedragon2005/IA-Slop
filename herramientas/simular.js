@@ -49,6 +49,7 @@ while (m.E.t < horas * 3600) {
   if (RARO.hayMat() && Math.random() < 0.15) RARO.DEL.matri.haz(E); if (RARO.hayCap() && Math.random() < 0.1) RARO.DEL.captcha.haz(E);
   if (RARO.hayArma() && Math.random() < 0.002 && E.arma.n < 20 && Math.random() < 6 / (6 + E.arma.n)) { E.arma.n++; m.recalcular(); }
   if (RARO.haySil() && Math.random() < 0.0015) { E.sil.n++; if (Math.random() < 5 / (5 + E.sil.max)) E.sil.max++; m.recalcular(); }
+  if (RARO.hayTel()) { if (!E.tel.on || Math.random() < 0.002) RARO.zapa(Math.floor(Math.random() * 9)); if (Math.random() < 0.02) RARO.pillaT(); }
   if (RARO.hayRobo() && Math.random() < 0.12) RARO.DEL.robo.haz(E);
   if (RARO.hayLiga() && Math.random() < 0.25) RARO.DEL.liga.haz(E);
   if (RARO.hayCena() && Math.random() < 0.02) RARO.DEL.cena.haz(E);
