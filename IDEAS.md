@@ -128,7 +128,7 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 
 ## Decimotercera lista
 
-- [x] 1. Dieciséis cuartitos nuevos en el segundo sótano, ya son 32
+- [x] 1. Veinticuatro cuartitos nuevos en el segundo sótano, ya son 40
 - [x] 2. El reactor de café: tablero de piezas que dan energía y calor (a lo Reactor Incremental), con explosiones en cadena
 - [x] 3. La telenovela de la oficina: capítulos con giros que eliges tú
 - [x] 4. El becario programable: niveles sin fin que salen de un programa que ya funciona (a lo RoboZZle)
