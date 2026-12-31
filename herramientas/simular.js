@@ -51,6 +51,7 @@ while (m.E.t < horas * 3600) {
   if (RARO.haySil() && Math.random() < 0.0015) { E.sil.n++; if (Math.random() < 5 / (5 + E.sil.max)) E.sil.max++; m.recalcular(); }
   if (RARO.hayTel()) { if (!E.tel.on || Math.random() < 0.002) RARO.zapa(Math.floor(Math.random() * 9)); if (Math.random() < 0.02) RARO.pillaT(); }
   if (RARO.hayAre() && Math.random() < 0.002) { const k = 7 + Math.floor(Math.random() * 9); if (Math.random() < 0.6) E.are.d[k] = 1; E.are.r = Math.min(150, E.are.r + 8); m.recalcular(); }
+  if (E.ab.jefa && RARO.tocaJef()) { RARO.vieneJ(); const b = Math.random() < 0.7; while (RARO.enJef()) RARO.pasoJ(0.5, b); }
   if (RARO.hayRobo() && Math.random() < 0.12) RARO.DEL.robo.haz(E);
   if (RARO.hayLiga() && Math.random() < 0.25) RARO.DEL.liga.haz(E);
   if (RARO.hayCena() && Math.random() < 0.02) RARO.DEL.cena.haz(E);
