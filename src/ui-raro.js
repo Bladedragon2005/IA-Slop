@@ -45,10 +45,11 @@ var UIRARO = u => {
   RARO.fichas = () => L.filter(r => r.hay(m.E));
   function panel(z = 'raro') {
     const E = m.E, T = zona(z), l = abiertas(z); if (!l.length) return '<p class="texto">Aquí todavía no pasa nada raro.</p>'; if (!l.some(r => r.id === sels[z])) sels[z] = l[l.length - 1].id; sel = sels[z]; if (E.ab[sel] === 1) E.ab[sel] = 2;
-    return `<div class="rarezas">${l.map(r => `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''} ${E.ab[r.id] === 1 ? 'nuevo' : ''}" data-k="${r.id}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>`).join('')}${l.length < T.length ? `<span class="no" data-tip="Quedan ${T.length - l.length} por descubrir">${S.img('candado', 22)}<span>${T.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E) + delega(E, sel);
+    const mini = l.length > 10 && !u.aj.nombres; return `${l.length > 10 ? `<div class="fila cabr"><small>${z === 'raro' ? 'Rarezas' : 'Máquinas'} abiertas: ${l.length}</small><button class="mini2" data-a="nombres">${mini ? 'Ver nombres' : 'Solo dibujos'}</button></div>` : ''}<div class="rarezas ${mini ? 'peques' : ''}">${l.map(r => `<button ${mini ? `data-tip="${r.n}" aria-label="${r.n}"` : ''} class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''} ${E.ab[r.id] === 1 ? 'nuevo' : ''}" data-k="${r.id}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>`).join('')}${l.length < T.length ? `<span class="no" data-tip="Quedan ${T.length - l.length} por descubrir">${S.img('candado', 22)}<span>${T.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E) + delega(E, sel);
   }
   const acciones = {
     ...Object.assign({}, ...X.map(x => x.acciones)),
+    nombres() { u.aj.nombres ^= 1; SONIDO.fx('tecla'); },
     delegar(v) { if (RARO.delegar(v)) SONIDO.fx('tecla'); else no(); },
     ir(v) { const q = L.find(x => x.id === v); if (!q) return; sels[q.z || 'raro'] = v; u.irTab(q.z || 'raro'); },
     rareza(v) { sels[L.find(q => q.id === v).z || 'raro'] = sel = v; SONIDO.fx('tecla'); }, semilla(v) { semilla = v; SONIDO.fx('tecla'); }, trono(v) { trono = +v; SONIDO.fx('tecla'); },
@@ -61,6 +62,8 @@ var UIRARO = u => {
     granboton() { const r = RARO.pulsar(); if (!r) return no(); if (r.pum != null) return; SONIDO.fx('mal'); brindis(r.mal, 'bug', 'largo'); estropear(); },
     pedir() { RARO.pedir(); }, pagar() { if (!RARO.pagar()) no(); }, pasar() { RARO.pasar(); },
   };
+  // lo que pide atención, para la columna izquierda
+  const espera = () => { const l = L.filter(r => r.hay(m.E) && (r.av && r.av(m.E) || m.E.ab[r.id] === 1)); return l.length ? `<div class="caja espera" data-k="espera"><small>Te esperan</small><div>${l.slice(0, 9).map(r => `<button data-k="${r.id}" data-a="ir" data-v="${r.id}" class="${m.E.ab[r.id] === 1 ? 'nuevo' : ''}" data-tip="${r.n}" aria-label="${r.n}">${S.img(r.ic, 28)}</button>`).join('')}</div></div>` : ''; };
   function evento(t, d) {
     for (const x of X) x.evento && x.evento(t, d);
     switch (t) {
@@ -75,5 +78,5 @@ var UIRARO = u => {
       case 'paradoja': SONIDO.fx('pivotar'); brindis('No le has pagado, así que nunca te lo prestó. Paradoja número ' + d + '.', 'reloj', 'largo'); break;
     }
   }
-  return { panel, abiertas, acciones, evento, pinta: () => X.forEach(x => x.pinta && x.pinta()), tecla: e => X.some(x => x.tecla && x.tecla(e)), avisos: z => abiertas(z).filter(r => r.av && r.av(m.E)).length };
+  return { panel, espera, abiertas, acciones, evento, pinta: () => X.forEach(x => x.pinta && x.pinta()), tecla: e => X.some(x => x.tecla && x.tecla(e)), avisos: z => abiertas(z).filter(r => r.av && r.av(m.E)).length };
 };

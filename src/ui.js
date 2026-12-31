@@ -104,7 +104,7 @@ var UI = (function () {
     const p = m.E.pres, s = dur((p.fin - m.E.t) / m.M.tiempo); return p.debe ? `<div class="caja pres" data-k="pres"><small>Le debes a tu yo del futuro. Quedan ${s}</small><b>${eur(p.debe)}</b><button class="boton prim" data-a="pagar" ${m.E.din.gte(p.debe) ? '' : 'disabled'}>Devolvérselo</button></div>`
       : `<div class="caja pres" data-k="pres"><small>Carta de tu yo de dentro de un rato (${s})</small><b>«Toma ${eur(m.E.media * 600)}. En 7 minutos me devuelves la mitad más. Sé dónde vives»</b><div class="fila"><button class="boton prim" data-a="pedir">Aceptar</button><button class="boton" data-a="pasar">No me fío de mí</button></div></div>`;
   }
-  const U = UIRARO({ pestana: () => tab, irTab: v => { movilTab('ias'); A.tab(v); }, filtro: f => filtroT = f, romanos: f => romF = f, ola: f => { cerrar(); SONIDO.fx('ola'); ESCENA.ola(false, () => { f(); pintar(); }); }, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
+  const U = UIRARO({ pestana: () => tab, irTab: v => { movilTab('ias'); A.tab(v); }, filtro: f => filtroT = f, romanos: f => romF = f, ola: f => { cerrar(); SONIDO.fx('ola'); ESCENA.ola(false, () => { f(); pintar(); }); }, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), aj, $ });
   // ---------- mudanzas ----------
   const rango = (l, n) => l.rangos ? l.rangos[n] : n ? '■'.repeat(n) + '□'.repeat(F.NIVELPOS - n) : '';
   function lugarH() {
@@ -117,6 +117,7 @@ var UI = (function () {
     const E = m.E, libre = E.lineas.findIndex(p => !p), auto = m.M.auto.crear && E.aut.crear;
     let h = '';
     const ob = m.objetivo(); if (ob) { const ok = m.logro(ob[1]), av = !ok && m.avance(ob[1]); h += `<button class="caja objetivo ${ok ? 'ok' : ''}" data-k="obj" data-a="objetivo" ${ok ? '' : 'disabled'}>${S.img('diana', 32)}<span><small>${ok ? '¡Conseguido! Pulsa para cobrar' : 'Objetivo'}</small><b>${ob[0]}${av ? ` <small>${num(av[0])} de ${num(av[1])}</small>` : ''}</b><small class="prem">Premio: ${premioT(ob[2])}</small></span></button>`; }
+    h += U.espera();
     E.lineas.forEach((p, k) => { if (p) h += proyecto(p, k); else if (k === libre && !auto) h += mesa(k); else h += `<div class="caja vacio" data-k="v${k}">Equipo ${k + 1}: libre</div>`; });
     { const t = m.E.tent.length; if (t && E.tent.reduce((a, v) => a.add(v.c), new Decimal(0)).gt(E.media * 90)) h += `<button class="caja lugar" data-k="tent" data-a="tab" data-v="raro">${S.img('slop', 40)}<div><small>El slop está comiendo</small><b>Revienta sus tentáculos</b></div></button>`; }
     if (E.pres) h += presH();
