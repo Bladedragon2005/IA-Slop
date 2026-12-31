@@ -82,6 +82,7 @@ var SPR = (function () {
     reliquia: '............/...yyyyyy.../..y......y../..y.ssss.y../...sswsss.../...swssss.../...ssssps.../....sspp..../....yyyy..../...yoooy..../..yyoooyyy../............',
     gota: '............/.....ss...../.....ss...../....sbbs..../....sbbb..../...sbbbbb.../..sbwbbbbb../..sbwbbbbb../..sbbwbbbb../..bbbbbbbb../...bbbbbb.../............',
     maletin: '............/....eeee..../...e....e.../.mmmmmmmmmm./.mxxxxxxxxm./.mxxxxxxxxm./.mmmmyymmmm./.mmmmyymmmm./.mxxxxxxxxm./.mxxxxxxxxm./.eeeeeeeeee./............',
+    engranaje: '....dddd..../.dd.dggd.dd./.dgddggddgd./..dggggggd../dddggddggddd/dgggdkkdgggd/dgggdkkdgggd/dddggddggddd/..dggggggd../.dgddggddgd./.dd.dggd.dd./....dddd....',
     boton: '............/............/...rrrrrr.../..rwwrrrrr../..rwrrrrrr../..rrrrrrrr../..mrrrrrrm../.kmmmmmmmmk./.kggggggggk./.kddddddddk./.kkkkkkkkkk./............',
     brote: '............/............/............/............/...n....n.../...nn..nn.../....nnnn..../.....nn...../.....vv...../....evve..../...eeeeee.../............',
     tentaculo: '......pp..../....ppppp.../...pplllpp../...pwwlpp../...pkwllp.../....pllp..../...pllpp..../..plllp...../..pllpp...../.pplllpp..../.pllllllp.../pplllllllpp.',

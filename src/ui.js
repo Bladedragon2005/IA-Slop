@@ -7,8 +7,9 @@ var UI = (function () {
 
   // ---------- números ----------
   const SUF = ['', ' mil', ' M', ' mil M', ' B', ' mil B', ' T', ' mil T', ' C', ' mil C', ' Q', ' mil Q'];
+  let romF = null;
   function num(v, dec) {
-    v = v instanceof Decimal ? v : new Decimal(v); if (v.lt(0)) return '−' + num(v.neg());
+    v = v instanceof Decimal ? v : new Decimal(v); if (romF) return romF(v); if (v.lt(0)) return '−' + num(v.neg());
     if (v.lt(1000)) { const n = v.toNumber(); return n.toLocaleString('es-ES', { maximumFractionDigits: dec != null ? dec : n < 10 ? 1 : 0 }); }
     const e = Math.floor(v.e / 3); if (aj.cien || e >= SUF.length) return v.m.toFixed(2).replace('.', ',') + 'e' + v.e;
     if (v.lt(100000)) return Math.floor(v.toNumber()).toLocaleString('es-ES', { useGrouping: true });
@@ -20,7 +21,7 @@ var UI = (function () {
   const tarda = c => { const f = m.E.din.gte(c) ? 0 : new Decimal(c).sub(m.E.din).div(Math.max(1e-9, m.E.media)).toNumber(); return f ? 'Lo tendrás en ' + dur(f) : ''; };
 
   // ---------- morph ----------
-  let filtroT = null; const filtrado = h => { const p = document.body.classList; return filtroT && (p.contains('sin-e') || p.contains('sin-siete')) ? h.replace(/(^|>)([^<>]+)/g, (a, b, c) => b + filtroT(c)) : h; };
+  let filtroT = null; const filtrado = h => { const p = document.body.classList; return filtroT && (p.contains('sin-e') || p.contains('sin-siete') || p.contains('reto-vocales')) ? h.replace(/(^|>)([^<>]+)/g, (a, b, c) => b + filtroT(c)) : h; };
   function morph(el, html) {
     html = filtrado(html); if (el._h === html) return; el._h = html; html = html.replace(/™(?=[^<>]*<)/g, '<sup>TM</sup>'); const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
   }
@@ -103,7 +104,7 @@ var UI = (function () {
     const p = m.E.pres, s = dur((p.fin - m.E.t) / m.M.tiempo); return p.debe ? `<div class="caja pres" data-k="pres"><small>Le debes a tu yo del futuro. Quedan ${s}</small><b>${eur(p.debe)}</b><button class="boton prim" data-a="pagar" ${m.E.din.gte(p.debe) ? '' : 'disabled'}>Devolvérselo</button></div>`
       : `<div class="caja pres" data-k="pres"><small>Carta de tu yo de dentro de un rato (${s})</small><b>«Toma ${eur(m.E.media * 600)}. En 7 minutos me devuelves la mitad más. Sé dónde vives»</b><div class="fila"><button class="boton prim" data-a="pedir">Aceptar</button><button class="boton" data-a="pasar">No me fío de mí</button></div></div>`;
   }
-  const U = UIRARO({ filtro: f => filtroT = f, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
+  const U = UIRARO({ filtro: f => filtroT = f, romanos: f => romF = f, ola: f => { cerrar(); SONIDO.fx('ola'); ESCENA.ola(false, () => { f(); pintar(); }); }, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
   // ---------- mudanzas ----------
   const rango = (l, n) => l.rangos ? l.rangos[n] : n ? '■'.repeat(n) + '□'.repeat(F.NIVELPOS - n) : '';
   function lugarH() {

@@ -9,6 +9,7 @@ var MOTOR = (function () {
   const elige = l => l[Math.floor(az() * l.length)];
 
   const EXT = []; // las rarezas de raro.js se enchufan aquí
+  const vetado = (t, v) => EXT.some(o => o.impide && o.impide(t, v)); // los retos cierran cosas
   function extra(o) { EXT.push(o); for (const k of ['nueva', 'empresa']) if (o[k]) { const v = o[k](); for (const q in v) if (!(q in E)) E[q] = v[q]; } recalcular(); }
   const deExtras = k => Object.assign({}, ...EXT.map(o => o[k] ? o[k]() : {}));
   function empresa() { // lo que se pierde al pivotar
@@ -139,7 +140,7 @@ var MOTOR = (function () {
     return Math.min(k, tope(id));
   }
   const tope = id => E.palabra === 'sostenible' ? Math.max(0, 40 - (E.ia[id] || 0)) : 1e9;
-  function visibleIA(id) { const k = F.ias.findIndex(i => i.id === id); return k === 0 || (E.ia[id] || 0) > 0 || (E.ia[F.ias[k - 1].id] || 0) > 0; }
+  function visibleIA(id) { if (vetado('ia', id)) return false; const k = F.ias.findIndex(i => i.id === id); return k === 0 || (E.ia[id] || 0) > 0 || (E.ia[F.ias[k - 1].id] || 0) > 0; }
   function comprarIA(id, k) {
     k = k === 'max' ? maxIA(id) : k; k = Math.min(k, tope(id)); if (!(k > 0) || !visibleIA(id)) return false;
     const c = precioIA(id, k); if (E.din.lt(c)) return false;
@@ -188,6 +189,7 @@ var MOTOR = (function () {
   function crear(k, g, t, a, saga) {
     if (k >= E.lineas.length || E.lineas[k]) return false;
     if (!generos().some(x => x.id === g) || !temas().some(x => x.id === t)) return false;
+    if (vetado('tema', t) || vetado('linea', k)) return false;
     a = Math.max(0, Math.min(E.amb, a == null ? E.ambSel : a));
     E.lineas[k] = { g, t, a, nom: saga ? saga.nom + ' ' + romano(saga.n + 1) : titular(g, t), saga: saga ? saga.id : null, req: reqAmb(a).mul(E.palabra === 'metaverso' ? 8 : 1), hecho: D(0), bugs: 0, sal: 0, tot: Math.round((5 + 2.2 * a) * (0.7 + az() * 0.6)), listo: 0, esp: 0, sem: Math.floor(az() * 1e9) };
     if (M.cla.humo) ingresar(D(E.media).mul(5)); avisar('crear', { k, p: E.lineas[k] }); return true;
@@ -536,7 +538,7 @@ var MOTOR = (function () {
   empezar();
 
   return { extra, kit: { D, az: () => az(), avisar: (a, b) => avisar(a, b), ingresar, elige: l => elige(l), titular: (g, t) => titular(g, t) }, get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
-    empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
+    vetado, reiniciar, empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
     generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, lugar, postal, postales, abierto, metaPostal, mudar, rematar, dentroHay, empujeD, multD, costeD, prodD, clicD, puertaD, HAB, habNivel, habXp, habPuntos, habCerrada, habDisp, aprender, olvidar, tocarD, comprarD, bajarD, enReunion, notaVenta, VIAJE, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, avance, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();
