@@ -63,6 +63,7 @@ while (m.E.t < horas * 3600) {
   if (E.ab.horda && Math.random() < 0.0025) RARO.DEL.horda.haz();
   if (E.ab.fotos && Math.random() < 0.004) RARO.DEL.fotos.haz();
   if (E.ab.hotel && Math.random() < 0.05) RARO.DEL.hotel.haz();
+  if (E.ab.fachada && Math.random() < 0.004) RARO.DEL.fachada.haz();
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }

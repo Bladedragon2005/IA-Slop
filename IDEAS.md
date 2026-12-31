@@ -135,3 +135,5 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 5. Superviviente del lunes: hordas de correos, armas de oficina que se transforman (a lo Vampire Survivors)
 - [x] 6. Fotocopias borradas: 72 nonogramas hechos con los dibujos del propio juego
 - [x] 7. El Hotel Bicho: huéspedes con manías que se afectan entre vecinos, obras y reseñas
+- [x] 8. Por la fachada: subir la torre por fuera a saltos, de la oficina a la barra de menús (a lo Doodle Jump)
+- [x] 9. Nueve hilos más en el corcho y veinte noticias que hablan de lo que haces en las rarezas

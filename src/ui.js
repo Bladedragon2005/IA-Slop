@@ -250,7 +250,7 @@ var UI = (function () {
   }
   let tick = null, tFin = 0; const ultN = [];
   function noticia() {
-    if (performance.now() < tFin) return; const l = m.E.ia.propia && Math.random() < 0.4 ? F.noticias500 : F.noticias.concat(m.E.hist.length ? ['Crítica: «' + m.E.hist[0].nom + '» se lleva un ' + m.E.hist[0].nota + ' sobre 100.'] : []); let n; do n = l[Math.floor(Math.random() * l.length)]; while (ultN.includes(n)); ultN.push(n); if (ultN.length > 6) ultN.shift();
+    if (performance.now() < tFin) return; let l = m.E.ia.propia && Math.random() < 0.4 ? F.noticias500 : F.noticias.concat(m.E.hist.length ? ['Crítica: «' + m.E.hist[0].nom + '» se lleva un ' + m.E.hist[0].nota + ' sobre 100.'] : []); if (Math.random() < 0.3) { const o = RARO.notiRaro(); if (o.length > 2) l = o; } let n; let vu = 0; do n = l[Math.floor(Math.random() * l.length)]; while (ultN.includes(n) && vu++ < 20); ultN.push(n); if (ultN.length > 6) ultN.shift();
     tick.textContent = n; tick.style.animation = 'none'; void tick.offsetWidth; tick.style.animation = ''; tFin = performance.now() + 13000;
   }
   function flota(x, y, t, cl) { if (aj.quieto) return; const d = document.createElement('span'); d.className = 'flota ' + (cl || ''); d.textContent = t; d.style.left = x + 'px'; d.style.top = y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 800); }

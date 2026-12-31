@@ -44,6 +44,7 @@ var SPR = (function () {
     fotor: 'wwwwwwwwww../wgggggggggw./wgwwwwwwwgww/wgwkkwwkwgww/wgwkkkkkwgww/wgwwkwkkwgww/wgwkkkwwwgww/wgwwkwkwwgww/wgwwwwwwwgww/wgggggggggww/.wwwwwwwwwww/..wwwwwwwwww',
     hotelb: '............/.kkkkkkkkkk./.krwrwrwrwk./.kkkkkkkkkk./.kpypypypyk./.kppppppppk./.kpypypypyk./.kppppppppk./.kpypmmpypk./.kpppmmpppk./.kpppmmpppk./kkkkkkkkkkkk',
     gemel: '............/.k...k....../..k.k..k..k./.vvvvv..kk../vwvwvv.nnnn./vkvkvvnwnwnn/vvvvvvnknknn/.vvvv.nnnnnn/.k..k..nnnn./k....k.k..k./......k....k/............',
+    fachi: 'ss..yyyy..ss/ss.yyyyyy.ss/ss.ckckcc.ss/so.cccccc.os/s.o.oooo.o.s/s..oooooo..s/s..oooooo..s/gggg.kk.gggg/ggggkk..gggg/dddd....dddd/ss.ss..ss.ss/ss.ss..ss.ss',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',
