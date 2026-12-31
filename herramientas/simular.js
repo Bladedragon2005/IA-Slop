@@ -83,6 +83,7 @@ while (m.E.t < horas * 3600) {
   if (E.ab.poker && Math.random() < 0.004 && E.pkr.x < 14) { E.pkr.x++; m.recalcular(); }
   if (E.ab.tactica && Math.random() < 0.004 && E.tft.x < 12) { E.tft.x++; m.recalcular(); }
   if (E.ab.cascara) { if (!E.egg.a) RARO.sacaEg(); else RARO.nidoEg(['juego', 'ias', 'raro', 'papeles'][Math.floor(E.t / 35) % 4], 0.25); }
+  if (E.ab.cabalgata && RARO.esperaCb() <= 0 && Math.random() < 0.01) RARO.desfilaCb(['El huevo', 'La tele', 'Pinball', 'El armatoste', 'La jefa'].map((n, i) => ({ id: 'z' + i, n, ic: 'huevo', c: i })));
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }

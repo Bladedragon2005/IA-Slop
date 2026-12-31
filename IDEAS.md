@@ -177,3 +177,5 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Decimonovena lista
 
 - [x] 1. Otros universos: tres puertas, 26 leyes que se combinan, empresa en pausa y constantes para siempre
+- [x] 2. Delegar también mejoras, I+D, reformas y slop
+- [x] 3. La cabalgata: cien rarezas abiertas, cinco carrozas y un jurado muy suyo

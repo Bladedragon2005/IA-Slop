@@ -17,7 +17,7 @@ Más adelante: gente que sube de nivel, encargos con condiciones, reformas de pl
 
 En el sótano hay una vitrina con 16 objetos raros por encontrar, y cada cierto rato se abre una game jam de escribir a contrarreloj.
 
-Las pestañas Raro y Sótano se van abriendo de una en una, con 99 rarezas y juegos dentro del juego: un huerto de prompts, juicios contra gatos, una radio donde compones la música, una IA de verdad que aprende de lo que le escribes, pesca en el wifi, un ascensor sin fondo... La lista entera está en `IDEAS.md`, con destripes.
+Las pestañas Raro y Sótano se van abriendo de una en una, con 100 rarezas y juegos dentro del juego: un huerto de prompts, juicios contra gatos, una radio donde compones la música, una IA de verdad que aprende de lo que le escribes, pesca en el wifi, un ascensor sin fondo... La lista entera está en `IDEAS.md`, con destripes.
 
 La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar en otro sitio.
 
@@ -31,7 +31,7 @@ La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar e
 | `src/escena.js` | La torre |
 | `src/sonido.js` | Música y efectos sintetizados |
 | `src/ui.js` | Interfaz, teclas y guardado |
-| `src/raro*.js`, `sotano*.js`, `oficina.js`, `taller.js`, `sucesos.js`, `ocio.js`, `quinta.js`, `guerra.js`, `sexta.js`, `septima.js`, `prompt.js`, `reves.js`, `octava.js`, `novena.js`, `decima.js`, `cena.js`, `liga.js`, `arma.js`, `robo.js`, `sillas.js`, `tele.js`, `arena.js`, `jefa.js`, `quien.js`, `consola.js`, `pinball.js`, `trastero.js`, `tubos.js`, `palmares.js`, `cielo.js`, `golf.js`, `lentes.js`, `pila.js`, `escala.js`, `uvas.js`, `impresora.js`, `calidad.js`, `reactor.js`, `novela.js`, `becario.js`, `horda.js`, `fotos.js`, `hotel.js`, `fachada.js`, `dibujo.js`, `inversion.js`, `alquimia.js`, `porteria.js`, `bucle.js`, `evacua.js`, `oficio2.js`, `ajedrez.js`, `concurso.js`, `motin.js`, `comic.js`, `llamada.js`, `taper.js`, `conga.js`, `hoyo.js`, `poker.js`, `tactica.js`, `cascara.js`, `portal.js`, `kaijus.js`, `viajes.js`, `pasillo.js`, `pais.js`, `diario.js` | Las rarezas. Cada una se enchufa al motor con `MOTOR.extra` |
+| `src/raro*.js`, `sotano*.js`, `oficina.js`, `taller.js`, `sucesos.js`, `ocio.js`, `quinta.js`, `guerra.js`, `sexta.js`, `septima.js`, `prompt.js`, `reves.js`, `octava.js`, `novena.js`, `decima.js`, `cena.js`, `liga.js`, `arma.js`, `robo.js`, `sillas.js`, `tele.js`, `arena.js`, `jefa.js`, `quien.js`, `consola.js`, `pinball.js`, `trastero.js`, `tubos.js`, `palmares.js`, `cielo.js`, `golf.js`, `lentes.js`, `pila.js`, `escala.js`, `uvas.js`, `impresora.js`, `calidad.js`, `reactor.js`, `novela.js`, `becario.js`, `horda.js`, `fotos.js`, `hotel.js`, `fachada.js`, `dibujo.js`, `inversion.js`, `alquimia.js`, `porteria.js`, `bucle.js`, `evacua.js`, `oficio2.js`, `ajedrez.js`, `concurso.js`, `motin.js`, `comic.js`, `llamada.js`, `taper.js`, `conga.js`, `hoyo.js`, `poker.js`, `tactica.js`, `cascara.js`, `portal.js`, `cabalgata.js`, `kaijus.js`, `viajes.js`, `pasillo.js`, `pais.js`, `diario.js` | Las rarezas. Cada una se enchufa al motor con `MOTOR.extra` |
 | `src/ui-*.js` | Sus paneles |
 | `src/apertura.js` | En qué orden se abren |
 
