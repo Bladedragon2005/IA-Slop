@@ -159,4 +159,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Decimosexta lista
 
 - [x] 1. El motín de la interfaz: ocho piezas de la pantalla que se rebelan; se negocia por turnos y se esquiva con el puntero (Undertale)
-- [ ] 2. El cómic de la empresa: viñetas dibujadas con lo que ha pasado en tu partida
+- [x] 2. El cómic de la empresa: viñetas dibujadas con lo que ha pasado en tu partida
