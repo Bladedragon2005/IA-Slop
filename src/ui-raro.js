@@ -1,7 +1,7 @@
 // Panel «Raro»: una casilla por rareza y, debajo, la que esté elegida. Recibe de ui.js las herramientas que necesita
 var UIRARO = u => {
   const { num, eur, dur, barra, pct, esct, presH, lugarH, SONIDO, no, flota, brindis, ventana, cerrar, estropear, pintar, $ } = u, m = MOTOR, F = DATOS, S = SPR;
-  let sel = null, semilla = 'haz', trono = 0; const vistas = {};
+  let sel = null, semilla = 'haz', trono = 0, panT = -1e9; const vistas = {};
   const carta = (k, ic, t, d, c) => `<div class="caja raro" data-k="${k}"><div class="fila rcab">${ic}<div><b>${t}</b><small>${d}</small></div></div>${c}</div>`;
   const bot = (a, t, si, v, tip, cl) => `<button class="boton ${cl || ''}" data-a="${a}" ${v != null ? `data-v="${v}"` : ''} ${si ? '' : 'disabled'} ${tip ? `data-tip="${esct(tip)}"` : ''}>${t}</button>`;
   const NOMEF = { prod: 'código', venta: 'ventas', fans: 'fans', idmul: 'I+D', hype: 'duración del hype', bugs: 'bugs', clic: 'por pulsación', nota: 'nota', precio: 'precio de las IAs', tiempo: 'velocidad del tiempo' };
@@ -43,7 +43,7 @@ var UIRARO = u => {
   const abiertas = () => L.filter(r => r.hay(m.E));
   function panel() {
     const E = m.E, l = abiertas(); if (!l.length) return '<p class="texto">Aquí todavía no pasa nada raro.</p>'; if (!l.some(r => r.id === sel)) sel = l[l.length - 1].id; vistas[sel] = 1;
-    return `<div class="rarezas">${L.map(r => r.hay(E) ? `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>` : `<span class="no">${S.img('candado', 22)}</span>`).join('')}</div>` + l.find(r => r.id === sel).h(E);
+    return `<div class="rarezas">${L.map(r => r.hay(E) ? `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>` : '').join('')}${l.length < L.length ? `<span class="no" data-tip="Quedan ${L.length - l.length} por descubrir">${S.img('candado', 22)}<span>${L.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E);
   }
   const acciones = {
     ...Object.assign({}, ...X.map(x => x.acciones)),
@@ -51,7 +51,7 @@ var UIRARO = u => {
     huerto(v, e) { const c = m.E.huerto.c[v]; if (!c) return RARO.plantar(+v, semilla) ? SONIDO.fx('compra') : no(); const r = RARO.cosechar(+v); SONIDO.fx(r.mad ? 'moneda' : 'bug'); if (r.c && e) flota(e.clientX, e.clientY - 14, '+' + eur(r.c)); if (r.nueva) { SONIDO.fx('logro'); brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } if (r.oro) brindis('La frase perfecta. Código un 25 % mayor, para siempre.', 'trofeo', 'largo'); },
     cosecharT() { let s = new Decimal(0); m.E.huerto.c.forEach((c, i) => { if (RARO.madura(c)) { const r = RARO.cosechar(i); if (r.c) s = s.add(r.c); if (r.nueva) brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } }); SONIDO.fx('moneda'); if (s.gt(0)) brindis('Cosecha: ' + eur(s), 'setas'); },
     plantarT() { let n = 0; m.E.huerto.c.forEach((c, i) => { if (!c && RARO.plantar(i, semilla)) n++; }); n ? SONIDO.fx('compra') : no(); },
-    sentar(v) { if (!RARO.sentar(v, trono)) no(); }, ascender() { if (RARO.ascender()) SONIDO.fx('salto'); }, pan() { RARO.pan() ? SONIDO.fx('compra') : no(); },
+    sentar(v) { if (!RARO.sentar(v, trono)) no(); }, ascender() { if (m.E.paloma.on && performance.now() - panT < 8000) RARO.sombra('paloma'); if (RARO.ascender()) SONIDO.fx('salto'); }, pan() { if (RARO.pan()) { panT = performance.now(); SONIDO.fx('compra'); } else no(); },
     reventar(v, e) { const r = RARO.reventar(+v); if (!r) return; SONIDO.fx(r.c ? 'moneda' : 'bug'); if (e) flota(e.clientX, e.clientY - 14, r.c ? '+' + eur(r.c) : '¡chof!', r.c ? '' : 'rojo'); },
     cebar() { if (RARO.cebar()) SONIDO.fx('compra'); else no(); }, calmar() { if (!RARO.calmar()) no(); },
     granboton() { const r = RARO.pulsar(); if (!r) return no(); if (r.pum != null) return; SONIDO.fx('mal'); brindis(r.mal, 'bug', 'largo'); estropear(); },

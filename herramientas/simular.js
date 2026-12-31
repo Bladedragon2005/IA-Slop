@@ -23,6 +23,9 @@ while (m.E.t < horas * 3600) {
   if (RARO.hayConceptos()) for (const c of RARO.CONCEPTOS) if (!RARO.vendido(c.id)) RARO.vender(c.id); else if (E.t - E.vend[c.id].t > 600) RARO.recomprar(c.id);
   if (RARO.denunciar()) { while (E.jui.j.r < 5) RARO.presentar(E.jui.j.mano.slice().sort((a, b) => RARO.valor(b) - RARO.valorGato(b) - RARO.valor(a) + RARO.valorGato(a))[0]); if (RARO.veredicto()) RARO.guardarCarta(E.jui.premio[0]); }
   if (RARO.hayExp()) { if (E.expe.bec.length < 3) RARO.fichar(); if (E.expe.v && E.expe.v.ev) RARO.atajo(1); const l = E.expe.bec.filter(RARO.libre); if (!E.expe.v && l.length) { let d = 0; for (let i = 0; i < 6; i++) if (RARO.destAb(i) && RARO.exito(i, l) > 0.55) d = i; RARO.partir(d, l.slice(0, 3).map(b => b.nom)); } }
+  if (RARO.hayFab() && !globalThis.fabOk && E.media && E.din.gt(RARO.costePieza('h') * 6)) { globalThis.fabOk = 1; for (const [i, k, d] of [[1, 'c', 1], [9, 'c', 1], [17, 'm', 0], [18, 'c', 0], [33, 'c', 0], [34, 'c', 0], [35, 'c', 3], [27, 'c', 3], [19, 'm', 0], [21, 'h', 0]]) { if (E.fab.g[i]) RARO.poner(i, 'x'); RARO.poner(i, k, d); } }
+  if (RARO.hayGiro() && RARO.esperaGiro() <= 0) { RARO.girar('rpg'); for (let i = 0; i < 80 && E.giro.j; i++) { const j = E.giro.j; RARO.turno(j.triple ? 'humo' : j.yo < 25 && j.cafe ? 'cafe' : j.int === 'escudo' ? 'becario' : 'codigo'); } }
+  if (E.mas.fav) { RARO.mimar(E.mas.fav); if ((E.t | 0) % 30 === 0) RARO.comer(E.mas.fav); if ((E.t | 0) % 60 === 0) RARO.pelear(E.mas.fav); } while (E.cro.s) RARO.abrirSobre(); if ((E.t | 0) % 300 === 0) RARO.comprarSobre();
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
