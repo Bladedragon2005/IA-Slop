@@ -150,5 +150,5 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Decimoquinta lista
 
 - [x] 1. El simulacro: gente que anda en línea recta y doce edificios de los que sacarla repartiendo oficios (Lemmings)
-- [ ] 2. La contraseña de Paloma: palabras de cinco letras en seis intentos (Wordle)
-- [ ] 3. El organigrama: juntar cargos iguales hasta lo más alto (2048)
+- [x] 2. La contraseña de Paloma: palabras de cinco letras en seis intentos (Wordle)
+- [x] 3. El organigrama: juntar cargos iguales hasta lo más alto (2048)
