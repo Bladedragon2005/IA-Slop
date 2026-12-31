@@ -514,6 +514,7 @@ var MOTOR = (function () {
     const tope = M.noche ? 86400 : 28800, f = M.noche ? 1 : 0.5, s = Math.min(seg, tope);
     if (s < 60 || !E.media) return null;
     const din = D(E.media).mul(s * f), id = E.mediaId * s * f * (M.auto.publicar ? 1 : 0.2);
+    for (const o of EXT) if (o.fuera) o.fuera(s * f);
     ingresar(din); E.id += id; E.sos = Math.min(E.sos, 85);
     return { seg: s, din, id };
   }

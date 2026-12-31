@@ -40,14 +40,14 @@ var UIRARO = u => {
     return carta('paloma', S.img('palomas', 54), p.on ? `La directora, nivel ${RARO.nivPal()}` : 'Una paloma con currículum', p.on ? `Decide algo cada 45 segundos. Mientras mande, código ×${num(RARO.multPal(), 2)}.` : 'Dice que ha dirigido tres plazas. Nadie se atreve a comprobarlo.',
       `${p.on ? `<small>Próxima decisión en ${Math.max(0, Math.ceil(p.prox - E.t))} s. ${p.pan ? `Lleva ${p.pan} ${p.pan === 1 ? 'miga' : 'migas'}: acertará.` : 'Sin pan, decide lo que le sale.'}</small>` : ''}<div class="fila">${bot('ascender', p.on ? 'Que se tome un descanso' : 'Hacerla directora', true, null, null, p.on ? '' : 'prim')}${p.on ? bot('pan', `Darle pan (${num(c)} I+D)`, p.pan < 3 && E.id >= c) : ''}</div>${p.log.length ? `<div class="actas">${p.log.map((l, i) => `<p class="${l[1] ? '' : 'pega'}">${i ? '' : '<b>'}${l[0]}${i ? '' : '</b>'}</p>`).join('')}</div>` : ''}`);
   }
-  const abiertas = () => L.filter(r => r.hay(m.E));
-  function panel() {
-    const E = m.E, l = abiertas(); if (!l.length) return '<p class="texto">Aquí todavía no pasa nada raro.</p>'; if (!l.some(r => r.id === sel)) sel = l[l.length - 1].id; vistas[sel] = 1;
-    return `<div class="rarezas">${L.map(r => r.hay(E) ? `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>` : '').join('')}${l.length < L.length ? `<span class="no" data-tip="Quedan ${L.length - l.length} por descubrir">${S.img('candado', 22)}<span>${L.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E);
+  const sels = {}, zona = z => L.filter(r => (r.z || 'raro') === z), abiertas = (z = 'raro') => zona(z).filter(r => r.hay(m.E));
+  function panel(z = 'raro') {
+    const E = m.E, T = zona(z), l = abiertas(z); if (!l.length) return '<p class="texto">Aquí todavía no pasa nada raro.</p>'; if (!l.some(r => r.id === sels[z])) sels[z] = l[l.length - 1].id; sel = sels[z]; vistas[sel] = 1;
+    return `<div class="rarezas">${l.map(r => `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''}" data-k="${r.id}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>`).join('')}${l.length < T.length ? `<span class="no" data-tip="Quedan ${T.length - l.length} por descubrir">${S.img('candado', 22)}<span>${T.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E);
   }
   const acciones = {
     ...Object.assign({}, ...X.map(x => x.acciones)),
-    rareza(v) { sel = v; SONIDO.fx('tecla'); }, semilla(v) { semilla = v; SONIDO.fx('tecla'); }, trono(v) { trono = +v; SONIDO.fx('tecla'); },
+    rareza(v) { sels[L.find(q => q.id === v).z || 'raro'] = sel = v; SONIDO.fx('tecla'); }, semilla(v) { semilla = v; SONIDO.fx('tecla'); }, trono(v) { trono = +v; SONIDO.fx('tecla'); },
     huerto(v, e) { const c = m.E.huerto.c[v]; if (!c) return RARO.plantar(+v, semilla) ? SONIDO.fx('compra') : no(); const r = RARO.cosechar(+v); SONIDO.fx(r.mad ? 'moneda' : 'bug'); if (r.c && e) flota(e.clientX, e.clientY - 14, '+' + eur(r.c)); if (r.nueva) { SONIDO.fx('logro'); brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } if (r.oro) brindis('La frase perfecta. Código un 25 % mayor, para siempre.', 'trofeo', 'largo'); },
     cosecharT() { let s = new Decimal(0); m.E.huerto.c.forEach((c, i) => { if (RARO.madura(c)) { const r = RARO.cosechar(i); if (r.c) s = s.add(r.c); if (r.nueva) brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } }); SONIDO.fx('moneda'); if (s.gt(0)) brindis('Cosecha: ' + eur(s), 'setas'); },
     plantarT() { let n = 0; m.E.huerto.c.forEach((c, i) => { if (!c && RARO.plantar(i, semilla)) n++; }); n ? SONIDO.fx('compra') : no(); },
@@ -70,5 +70,5 @@ var UIRARO = u => {
       case 'paradoja': SONIDO.fx('pivotar'); brindis('No le has pagado, así que nunca te lo prestó. Paradoja número ' + d + '.', 'reloj', 'largo'); break;
     }
   }
-  return { panel, abiertas, acciones, evento, pinta: () => X.forEach(x => x.pinta && x.pinta()), tecla: e => X.some(x => x.tecla && x.tecla(e)), avisos: () => abiertas().filter(r => r.av && r.av(m.E)).length };
+  return { panel, abiertas, acciones, evento, pinta: () => X.forEach(x => x.pinta && x.pinta()), tecla: e => X.some(x => x.tecla && x.tecla(e)), avisos: z => abiertas(z).filter(r => r.av && r.av(m.E)).length };
 };

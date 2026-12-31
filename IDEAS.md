@@ -20,5 +20,17 @@
 - [x] 18. Logros en la sombra por hacer cosas ridículas
 - [x] 19. Final secreto: quién está jugando contigo
 
-## Después
-- [ ] Buscar los incrementales más famosos, sacar otra lista con sus mecánicas más conocidas (variedad y profundidad) y hacerla
+## Segunda lista: lo mejor de otros incrementales, a nuestra manera
+
+Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
+
+- [x] 1. Grimorio de atajos: Ctrl+Z, Alt+F4 y compañía son hechizos con maná y pueden salir mal (Cookie Clicker)
+- [x] 2. Cadena de mando: jefes que contratan jefes que contratan jefes (Antimatter Dimensions)
+- [x] 3. Oficios: hacer café, dormir la siesta, fingir. Suben de nivel solos, también con el juego cerrado (Melvor Idle, NGU Idle)
+- [x] 4. El lunes que se repite: planificas el día y el bucle empieza otra vez, pero tú te acuerdas (Idle Loops)
+- [x] 5. Los gatos del desván: una aldea con estaciones, comida y trabajos (Kittens Game)
+- [x] 6. El sótano a oscuras: una hoguera de cables y un mapa de letras (A Dark Room, Candy Box)
+- [x] 7. El héroe que juega solo: solo miras (Progress Quest)
+- [x] 8. La vaca de las seis horas: una pulsación, y a esperar (Cow Clicker)
+- [x] 9. Convertir el universo en videojuegos: primero los clips, luego la Luna (Universal Paperclips)
+- [x] 10. El chip que madura: uno cada muchas horas, y sube de nivel una IA (los terrones de Cookie Clicker)

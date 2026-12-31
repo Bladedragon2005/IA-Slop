@@ -104,7 +104,7 @@ var UI = (function () {
     const p = m.E.pres, s = dur((p.fin - m.E.t) / m.M.tiempo); return p.debe ? `<div class="caja pres" data-k="pres"><small>Le debes a tu yo del futuro. Quedan ${s}</small><b>${eur(p.debe)}</b><button class="boton prim" data-a="pagar" ${m.E.din.gte(p.debe) ? '' : 'disabled'}>Devolvérselo</button></div>`
       : `<div class="caja pres" data-k="pres"><small>Carta de tu yo de dentro de un rato (${s})</small><b>«Toma ${eur(m.E.media * 600)}. En 7 minutos me devuelves la mitad más. Sé dónde vives»</b><div class="fila"><button class="boton prim" data-a="pedir">Aceptar</button><button class="boton" data-a="pasar">No me fío de mí</button></div></div>`;
   }
-  const U = UIRARO({ filtro: f => filtroT = f, romanos: f => romF = f, ola: f => { cerrar(); SONIDO.fx('ola'); ESCENA.ola(false, () => { f(); pintar(); }); }, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
+  const U = UIRARO({ pestana: () => tab, filtro: f => filtroT = f, romanos: f => romF = f, ola: f => { cerrar(); SONIDO.fx('ola'); ESCENA.ola(false, () => { f(); pintar(); }); }, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
   // ---------- mudanzas ----------
   const rango = (l, n) => l.rangos ? l.rangos[n] : n ? '■'.repeat(n) + '□'.repeat(F.NIVELPOS - n) : '';
   function lugarH() {
@@ -131,7 +131,7 @@ var UI = (function () {
   const escribir = () => `<button class="boton teclear" data-a="teclear" data-tip="También con la barra espaciadora">${S.img('codigo', 40)}<span><b>Escribir código</b><small>+${num(m.clic())} por pulsación</small></span></button>`;
 
   // ---------- pestañas ----------
-  const TABS = [['ias', 'IAs', 'chatbot'], ['mejoras', 'Mejoras', 'mejora'], ['id', 'I+D', 'id'], ['gente', 'Gente', 'gente'], ['marketing', 'Negocio', 'megafono'], ['catalogo', 'Catálogo', 'catalogo'], ['logros', 'Logros', 'trofeo'], ['pivotar', 'Pivotar', 'slop'], ['raro', 'Raro', 'cerebro_i']];
+  const TABS = [['ias', 'IAs', 'chatbot'], ['mejoras', 'Mejoras', 'mejora'], ['id', 'I+D', 'id'], ['gente', 'Gente', 'gente'], ['marketing', 'Negocio', 'megafono'], ['catalogo', 'Catálogo', 'catalogo'], ['logros', 'Logros', 'trofeo'], ['pivotar', 'Pivotar', 'slop'], ['raro', 'Raro', 'cerebro_i'], ['sotano', 'Sótano', 'arcade']];
   function avisoTab(t) {
     const E = m.E; switch (t) {
       case 'mejoras': return F.mejoras.filter(u => m.mejVisible(u) && E.din.gte(u.c)).length;
@@ -139,19 +139,20 @@ var UI = (function () {
       case 'ias': return F.ias.filter(a => m.reformable(a.id)).length;
       case 'marketing': return m.M.auto.marketing && E.aut.marketing ? 0 : F.campanas.filter(c => m.cumple(c.v) && (E.rec[c.id] || 0) <= E.t).length;
       case 'pivotar': return (m.slopGanado() > 0 && m.slopGanado() >= E.slopT * 0.5 ? 1 : 0) + F.slop.filter(n => m.slDisp(n) && E.slop >= n.c).length + F.chispas.filter(n => m.chDisp(n) && E.chis >= m.costeChi(n)).length;
+      case 'sotano': { const n = U.abiertas('sotano').length; return U.avisos('sotano') + Math.max(0, n - (visto.sotano || 0)); }
       case 'raro': return U.avisos() + (rarezas() - (visto.raro || 0) > 0 ? rarezas() - (visto.raro || 0) : 0);
       case 'gente': return Object.keys(E.gente).length - (visto.gente || 0);
       case 'logros': return Object.keys(E.logros).length - (visto.logros || 0);
     } return 0;
   }
   const rarezas = () => U.abiertas().length;
-  const visibleTab = t => t === 'raro' ? rarezas() > 0 : t === 'pivotar' ? m.E.st.pivotes || m.E.gan.gte(1e8) : t === 'gente' ? Object.keys(m.E.gente).length : t === 'mejoras' || t === 'ias' ? true : m.E.st.juegos > 0;
+  const visibleTab = t => t === 'raro' ? rarezas() > 0 : t === 'sotano' ? RARO.haySotano() : t === 'pivotar' ? m.E.st.pivotes || m.E.gan.gte(1e8) : t === 'gente' ? Object.keys(m.E.gente).length : t === 'mejoras' || t === 'ias' ? true : m.E.st.juegos > 0;
   const pestanas = () => TABS.map(([id, n, ic], i) => { const v = visibleTab(id), a = v ? avisoTab(id) : 0; return `<button class="pest ${tab === id ? 'si' : ''}" data-a="tab" data-v="${id}" ${v ? '' : 'disabled'} data-tip="${v ? n + ' (tecla ' + (i + 1) + ')' : 'Todavía no'}">${S.img(v ? ic : 'candado', 30)}<span>${v ? n : '???'}</span>${a > 0 ? `<em>${a > 99 ? '99' : a}</em>` : ''}</button>`; }).join('');
   const inter = (k, n) => m.M.auto[k] ? `<button class="inter ${m.E.aut[k] ? 'si' : ''}" data-a="auto" data-v="${k}" aria-pressed="${!!m.E.aut[k]}"><i></i>${n}</button>` : '';
   const cuantos = id => { const n = m.E.ia[id] || 0; return lote === 'max' ? Math.max(1, m.maxIA(id)) : lote === 'salto' ? (m.proxSalto(n) || n + 100) - n : lote; };
   const premioT = ([k, n]) => k === 'min' ? num(n, 1) + ' min de ingresos' : k === 'idmin' ? 'I+D de ' + num(n, 1) + ' min' : k === 'dinero' ? eur(n) : k === 'hype' ? '+' + n + ' de hype' : n + ' I+D';
   const P = {
-    raro: U.panel,
+    raro: () => U.panel('raro'), sotano: () => U.panel('sotano'),
     ias() {
       const E = m.E, tot = m.cps(), g = m.multGlobal(); let h = `<div class="lote"><span>Comprar</span>${[[1, '×1'], [10, '×10'], ['salto', 'Salto'], ['max', 'Máx']].map(([v, n]) => `<button class="boton mini ${lote === v ? 'si' : ''}" data-a="lote" data-v="${v}" ${v === 'salto' ? 'data-tip="Hasta el próximo salto, que duplica esa IA"' : ''}>${n}</button>`).join('')}${inter('comprar', 'Comprar solo')}</div>`;
       let enigma = 0;
@@ -307,7 +308,7 @@ var UI = (function () {
     crear(v) { if (m.crear(+v, form.g, form.t)) { SONIDO.fx('compra'); form.g = form.t = null; } else no(); },
     sorpresa(v) { const k = v != null ? +v : m.E.lineas.findIndex(p => !p); if (k < 0) return; const [g, t] = m.combosBuenas(); if (m.crear(k, g, t)) SONIDO.fx('compra'); },
     publicar(v) { m.publicar(+v); }, bug(v, e) { if (m.aplastar(+v)) { SONIDO.fx('bug'); if (e) flota(e.clientX, e.clientY - 10, '¡chof!', 'rojo'); } },
-    tab(v) { tab = v; $('#panel').scrollTop = 0; if (v === 'raro') visto.raro = rarezas(); if (v === 'gente') visto.gente = Object.keys(m.E.gente).length; if (v === 'logros' && Object.keys(m.E.vit).length) ESCENA.sotano(); if (v === 'logros') visto.logros = Object.keys(m.E.logros).length; if (document.body.dataset.movil) movil = v; }, lote(v) { lote = v === '1' || v === '10' ? +v : v; },
+    tab(v) { tab = v; $('#panel').scrollTop = 0; if (v === 'raro') visto.raro = rarezas(); if (v === 'sotano') visto.sotano = U.abiertas('sotano').length; if (v === 'gente') visto.gente = Object.keys(m.E.gente).length; if (v === 'logros' && Object.keys(m.E.vit).length) ESCENA.sotano(); if (v === 'logros') visto.logros = Object.keys(m.E.logros).length; if (document.body.dataset.movil) movil = v; }, lote(v) { lote = v === '1' || v === '10' ? +v : v; },
     ia(v) { if (!m.comprarIA(v, cuantos(v))) no(); }, mejora(v) { if (!m.comprarMejora(v)) no(); }, mejtodas() { let n = 0; for (const u of F.mejoras.filter(m.mejVisible).sort((a, b) => a.c - b.c)) if (m.comprarMejora(u.id)) n++; if (!n) no(); },
     nodo(v) { if (idSel === v || m.E.id >= m.INV[v].c) { if (m.investigar(v)) { idSel = v; return; } } idSel = v; }, inv(v) { if (m.investigar(v)) idSel = null; else no(); }, slop(v) { if (!m.comprarSlop(v)) no(); }, auto(v) { m.E.aut[v] = m.E.aut[v] ? 0 : 1; SONIDO.fx('tecla'); },
     campana(v) { if (!m.campana(v)) no(); }, combos() { abiertos.combos = !abiertos.combos; },
@@ -396,7 +397,7 @@ var UI = (function () {
       if (DENTRO.abierto && $('#ventana').hidden && !e.ctrlKey && !e.metaKey && !e.altKey) { if (e.key === 'Escape' || e.key === 'd') A.dnivel(-1); else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && m.tocarD(DENTRO.en)) SONIDO.fx('tecla'); } else if (/^[1-3]$/.test(e.key)) A.dcompra(e.key - 1); else return; pintar(); return; }
       if (e.key === 'Escape') return cerrar(); if (!$('#ventana').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; SONIDO.abrir();
       if (e.code === 'Space') { e.preventDefault(); if (e.repeat && performance.now() - rep < 110) return; rep = performance.now(); A.teclear(); $('.teclear').classList.add('pulsado'); setTimeout(() => $('.teclear').classList.remove('pulsado'), 70); }
-      else if (/^[1-9]$/.test(e.key)) { const t = TABS[e.key - 1][0]; if (visibleTab(t)) A.tab(t); } else if (e.key === 'n' || e.key === 'N') A.sorpresa(); else if (e.key === 'p' || e.key === 'P') m.E.lineas.forEach((p, k) => p && p.listo && m.publicar(k)); else if (e.key === 'o' || e.key === 'O') A.objetivo(); else if (e.key === 'u' || e.key === 'U') A.mapa(); else if (e.key === 'd' || e.key === 'D') A.dentro(); else if ((e.key === 'c' || e.key === 'C') && m.E.habX > 12) A.cerebro(); else if (e.key === 'm' || e.key === 'M') A.mejtodas(); else if (e.key === 'ArrowUp') { e.preventDefault(); ESCENA.desplazar(40); } else if (e.key === 'ArrowDown') { e.preventDefault(); ESCENA.desplazar(-40); } else return; pintar();
+      else if (/^[0-9]$/.test(e.key)) { const t = TABS[(+e.key + 9) % 10][0]; if (visibleTab(t)) A.tab(t); } else if (e.key === 'n' || e.key === 'N') A.sorpresa(); else if (e.key === 'p' || e.key === 'P') m.E.lineas.forEach((p, k) => p && p.listo && m.publicar(k)); else if (e.key === 'o' || e.key === 'O') A.objetivo(); else if (e.key === 'u' || e.key === 'U') A.mapa(); else if (e.key === 'd' || e.key === 'D') A.dentro(); else if ((e.key === 'c' || e.key === 'C') && m.E.habX > 12) A.cerebro(); else if (e.key === 'm' || e.key === 'M') A.mejtodas(); else if (e.key === 'ArrowUp') { e.preventDefault(); ESCENA.desplazar(40); } else if (e.key === 'ArrowDown') { e.preventDefault(); ESCENA.desplazar(-40); } else return; pintar();
     });
     document.addEventListener('keyup', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA/.test(e.target.tagName) && $('#ventana').hidden) e.preventDefault(); });
     cv.addEventListener('wheel', e => { e.preventDefault(); ESCENA.desplazar(-e.deltaY / ESCENA.esc * 0.6); }, { passive: false });

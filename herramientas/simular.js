@@ -26,6 +26,8 @@ while (m.E.t < horas * 3600) {
   if (RARO.hayFab() && !globalThis.fabOk && E.media && E.din.gt(RARO.costePieza('h') * 6)) { globalThis.fabOk = 1; for (const [i, k, d] of [[1, 'c', 1], [9, 'c', 1], [17, 'm', 0], [18, 'c', 0], [33, 'c', 0], [34, 'c', 0], [35, 'c', 3], [27, 'c', 3], [19, 'm', 0], [21, 'h', 0]]) { if (E.fab.g[i]) RARO.poner(i, 'x'); RARO.poner(i, k, d); } }
   if (RARO.hayGiro() && RARO.esperaGiro() <= 0) { RARO.girar('rpg'); for (let i = 0; i < 80 && E.giro.j; i++) { const j = E.giro.j; RARO.turno(j.triple ? 'humo' : j.yo < 25 && j.cafe ? 'cafe' : j.int === 'escudo' ? 'becario' : 'codigo'); } }
   if (E.mas.fav) { RARO.mimar(E.mas.fav); if ((E.t | 0) % 30 === 0) RARO.comer(E.mas.fav); if ((E.t | 0) % 60 === 0) RARO.pelear(E.mas.fav); } while (E.cro.s) RARO.abrirSobre(); if ((E.t | 0) % 300 === 0) RARO.comprarSobre();
+  if (RARO.haySotano()) { if (E.grim.m > 58) RARO.lanzar(RARO.ATAJOS[Math.floor(Math.random() * 6)].id); for (let k = 7; k >= 0; k--) RARO.subir(k); RARO.reestructurar(); if (E.ofi.a.length < RARO.cupo()) RARO.entrenar(RARO.OFICIOS[Math.floor(Math.random() * 8)].id); RARO.pulsarVaca();
+    if (RARO.hayUni()) { if (RARO.ascenderU()) RARO.confiar(E.uni.a[0] <= E.uni.a[1] ? 0 : 1, 1); RARO.otroUni(); } if (RARO.hayGatos()) { const G = E.gat; for (const e of ['sol', 'rasca', 'casa', 'desp']) RARO.construir(e); G.of = {}; while (RARO.asigG() < G.n) RARO.mandar(G.rat < RARO.capR() * 0.5 && RARO.netoR() < 1 || RARO.netoR() < -0.4 ? 'caza' : (G.of.caja || 0) <= (G.of.lana || 0) * 2 ? 'caja' : 'lana', 1); } }
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);
