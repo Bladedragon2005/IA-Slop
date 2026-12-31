@@ -172,4 +172,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 
 - [x] 1. Póker de tarjetas de visita: manos, 32 sellos, tienda y quince reuniones (Balatro)
 - [x] 2. Batalla automática de equipos sobre un tablero (Teamfight Tactics)
-- [ ] 3. El huevo: rueda por la propia pantalla del juego y hay que cuidarlo hasta que se abra
+- [x] 3. El huevo: rueda por la propia pantalla del juego y hay que cuidarlo hasta que se abra
