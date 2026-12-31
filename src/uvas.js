@@ -1,0 +1,17 @@
+// Las campanadas: cuatro cuartos que engañan y doce campanadas con doce uvas, no todas uvas
+(() => {
+  const m = MOTOR, { az } = m.kit, R = RARO, E = () => m.E, U = () => E().uva; let g = null;
+  // sprite, nombre, si se come
+  R.COSUV = [['uva1', 'Una uva', 1], ['uva2', 'Una uva pelada', 1], ['uva3', 'Una uva negra', 1], ['aceit', 'Una aceituna', 0], ['canica', 'Una canica', 0], ['uvaia', 'Una uva hecha con IA', 0], ['ojouv', 'Un ojo de peluche', 0]];
+  R.hayUv = () => E().st.juegos >= 150; R.enUv = () => g; R.ESPUV = 240; R.faltaUv = () => Math.max(0, U().s - E().t);
+  R.multUv = () => 1 + 0.03 * U().rec + 0.06 * Math.min(10, U().red); R.fiesta = () => { if (!R.hayUv()) return false; if (E().t < U().fu) return true; const d = new Date(), a = d.getMonth(), b = d.getDate(), h = d.getHours(); return a === 11 && b === 31 && h >= 20 || a === 0 && b === 1 && h < 6; };
+  const baraja = () => { const l = [0, 1, 2, 0, 1, 2, 0, 1].slice(0, 7 + Math.floor(az() * 2)); while (l.length < 12) l.push(3 + Math.floor(az() * 4)); for (let i = 11; i > 0; i--) { const j = Math.floor(az() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } if (l[0] > 2) { const j = l.findIndex(k => k < 3); [l[0], l[j]] = [l[j], l[0]]; } return l; };
+  R.abreUv = () => { if (g && !g.fin || !R.hayUv() || R.faltaUv() > 0) return false; let t = 3; const c = []; for (let i = 0; i < 4; i++) { c.push({ t, q: 1 }); t += 1.15; } t += 1.1; for (let i = 0; i < 12; i++) { c.push({ t, i }); t += 2.1 - i * 0.075; } g = { t: 0, c, p: 0, l: baraja(), r: Array(12).fill(null), i: -1, cu: 0, acaba: t, fin: 0, f: 0 }; return true; };
+  // qué cuenta: comer lo que es uva y apartar lo que no
+  R.pasoUv = dt => { const o = []; if (!g || g.fin) return o; g.t += dt; while (g.p < g.c.length && g.t >= g.c[g.p].t) { const c = g.c[g.p++]; if (c.q) { g.cu++; o.push({ t: 'cuarto', n: g.cu }); continue; } if (g.i >= 0 && g.r[g.i] == null) { g.r[g.i] = 0; o.push({ t: 'tarde' }); } g.i = c.i; o.push({ t: 'campana', n: c.i + 1 }); } if (g.t >= g.acaba) { if (g.r[11] == null) g.r[11] = 0; acaba(); o.push({ t: 'fin' }); } return o; };
+  R.haceUv = come => { if (!g || g.fin) return null; if (g.i < 0) { if (!come || g.t < 2.5) return null; g.f++; return { t: 'cuartos' }; } if (g.r[g.i] != null) return null; const k = g.l[g.i], ok = !!come === !!R.COSUV[k][2]; g.r[g.i] = ok ? 1 : 0; return { t: ok ? 'bien' : 'mal', k, come }; };
+  R.notaUv = () => g ? Math.max(0, g.r.filter(v => v === 1).length - g.f) : 0;
+  function acaba() { g.fin = 1; const n = R.notaUv(); g.n = n; g.nu = n > U().rec; U().n++; U().rec = Math.max(U().rec, n); if (n === 12) U().red++; U().s = E().t + R.ESPUV; U().f = E().t + n * 25; U().m = 1 + n / 8; U().fu = E().t + 120; g.id = E().mediaId * n * 12; E().id += g.id; m.recalcular(); }
+  const d = { id: 'uvas', n: 'Que las coma quien no mastica', de: 'campanadas', uso: e => e.uva.n, meta: 8, haz: () => { if (!R.abreUv()) return; const p = 0.6 + az() * 0.35; let k = 0; while (!g.fin && k++ < 900) { R.pasoUv(0.1); if (g.i >= 0 && g.r[g.i] == null && az() < 0.3) R.haceUv(az() < p ? R.COSUV[g.l[g.i]][2] : 1 - R.COSUV[g.l[g.i]][2]); } } }; R.DELEGA.push(d); R.DEL[d.id] = d;
+  m.extra({ nueva: () => (g = null, { uva: { n: 0, rec: 0, red: 0, s: 0, f: 0, m: 1, fu: 0 } }), tic() { if (U().f && E().t > U().f) { U().f = 0; m.recalcular(); } }, efectos(ap) { if (!U().n) return; const x = R.multUv(); ap(['venta', x]); ap(['fans', x]); if (U().f > E().t) { ap(['prod', U().m]); ap(['venta', U().m]); } } });
+})();

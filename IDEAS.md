@@ -122,3 +122,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 10. Las gafas raras: ocho pares que cambian cómo se ve la torre, con 24 escondidos que solo se ven con ellas
 - [x] 11. La pila de servidores: soltarlos uno encima de otro desde el tejado hasta salirse del mapa
 - [x] 12. El telescopio al revés: quince tamaños, del quark a la partida de otra persona, y vuelta a empezar
+- [x] 13. Las campanadas: cuartos que engañan, doce uvas que a veces no lo son y fuegos artificiales sobre la torre
