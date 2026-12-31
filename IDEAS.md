@@ -114,3 +114,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. La máquina del 87: una consola de verdad con carpetas, claves, módem, una serpiente y doce disquetes
 - [x] 3. El pinball de la torre: física propia a 240 pasos por segundo, ascensor, multibola y Paloma
 - [x] 4. El trastero: encajar muebles en 9 por 9, con grúa y con gatos que se cambian de sitio
+- [x] 5. Ocho cuartitos más en el segundo sótano y gente conocida que saluda en la planta 0
