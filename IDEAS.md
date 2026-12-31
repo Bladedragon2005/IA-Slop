@@ -124,3 +124,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 12. El telescopio al revés: quince tamaños, del quark a la partida de otra persona, y vuelta a empezar
 - [x] 13. Las campanadas: cuartos que engañan, doce uvas que a veces no lo son y fuegos artificiales sobre la torre
 - [x] 14. La impresora: doce síntomas, doce remedios sin lógica, un manual que se rellena y notas pegadas que arreglan solas
+- [x] 15. Control de calidad: doce minijuegos de segundos, uno por género, con la portada, el tema y los bugs de tus juegos
