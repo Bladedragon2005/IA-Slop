@@ -89,3 +89,7 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 4. Demuestra que eres un robot: la prueba de las nueve casillas, al revés
 - [x] 5. Cuatro sitios más para la torre: la Nevera, un cuadro muy caro, el sueño de un becario y la Luna de queso
 - [x] 6. La cena de empresa: sentar a ocho personas con manías
+
+## Décima lista
+
+- [x] 1. El pasillo B: laberintos en primera persona por debajo del sótano
