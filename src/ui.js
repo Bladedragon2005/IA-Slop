@@ -62,10 +62,10 @@ var UI = (function () {
 
   // ---------- estudio (columna izquierda) ----------
   const colNota = n => n >= 80 ? 'genial' : n >= 55 ? 'bien' : n >= 30 ? 'flojo' : 'horror';
-  function chipG(g) { const mo = m.E.moda && m.E.moda.g === g.id; return `<button class="ficha ${form.g === g.id ? 'si' : ''} ${mo ? 'moda' : ''}" data-a="fg" data-v="${g.id}" data-tip="${g.n}${mo ? ' (de moda)' : ''}. ${m.E.exp[g.id] || 0} publicados.">${S.img(g.id, 34)}<span>${g.n}</span></button>`; }
+  function chipG(g) { const mo = m.E.moda && m.E.moda.g === g.id; return `<button class="ficha ${form.g === g.id ? 'si' : ''} ${mo ? 'moda' : ''}" data-a="fg" data-v="${g.id}" data-tip="${g.n}${mo ? ' (de moda)' : ''}. ${m.E.exp[g.id] || 0} publicados.">${S.img(g.id, 34)}<span class="${g.n.length > 8 ? 'ap' : ''}">${g.n}</span></button>`; }
   function chipT(t) {
     const mo = m.E.moda && m.E.moda.t === t.id, c = form.g && m.E.combos[form.g + '_' + t.id], sabe = form.g && c != null, a = sabe ? m.afin(form.g, t.id) : -1;
-    return `<button class="ficha ${form.t === t.id ? 'si' : ''} ${mo ? 'moda' : ''}" data-a="ft" data-v="${t.id}" data-tip="${t.n}${mo ? ' (de moda)' : ''}. ${sabe ? ['Combina fatal', 'Combina regular', 'Combina bien', 'Combina de maravilla'][a] + ' con ' + m.GEN[form.g].n + '. Mejor nota: ' + c : form.g ? 'Combinación sin probar.' : ''}">${S.img(t.id, 34)}<span>${t.n}</span>${sabe ? `<em class="af a${a}"></em>` : ''}</button>`;
+    return `<button class="ficha ${form.t === t.id ? 'si' : ''} ${mo ? 'moda' : ''}" data-a="ft" data-v="${t.id}" data-tip="${t.n}${mo ? ' (de moda)' : ''}. ${sabe ? ['Combina fatal', 'Combina regular', 'Combina bien', 'Combina de maravilla'][a] + ' con ' + m.GEN[form.g].n + '. Mejor nota: ' + c : form.g ? 'Combinación sin probar.' : ''}">${S.img(t.id, 34)}<span class="${t.n.length > 8 ? 'ap' : ''}">${t.n}</span>${sabe ? `<em class="af a${a}"></em>` : ''}</button>`;
   }
   function selAmb() {
     const E = m.E, a = E.ambSel, c = m.cps(), seg = m.reqAmb(a).div(Decimal.max(c, 1)).toNumber();
@@ -83,8 +83,8 @@ var UI = (function () {
     const f = p.hecho.div(p.req).toNumber(), n = Math.round(m.prevista(p)), b = Math.floor(p.bugs), c = m.cps(), falta = p.req.sub(p.hecho).div(Decimal.max(c, 0.01)).toNumber() / m.aporta(k, p).vel / m.M.tiempo;
     const bichos = Array.from({ length: Math.min(b, 8) }, (_, i) => `<i class="px s-bug bicho" style="width:22px;height:22px;left:${(i * 37 + (p.sem & 31)) % 72}%;top:${(i * 53 + (p.sem >> 5 & 31)) % 70}%"></i>`).join('');
     return `<div class="caja proy ${p.listo ? 'listo' : ''}" data-k="p${p.sem}"><button class="port" data-a="bug" data-v="${k}" data-tip="${b ? b + (b === 1 ? ' bug' : ' bugs') + '. Cada uno quita 1,5 de nota. Pincha para aplastarlos.' : 'Sin bugs. Qué raro.'}">${PORTADA.img(p, 88)}${bichos}</button>
-      <div class="info"><div class="fila"><b class="tit">${esct(p.nom)}</b>${chapa(k, p)}</div><small>${m.GEN[p.g].n} · ${m.TEM[p.t].n} · ${m.nomAmb(p.a)}</small>${barra(f, p.listo ? 'ok' : 'cod')}
-      <div class="fila"><small>${p.listo ? 'Listo' : c.gt(0) ? dur(Math.max(falta, (1 - f) * 2.5)) : 'Escribe código'}</small><small class="nota ${colNota(n)}" data-tip="Nota prevista, con un margen de 8 puntos.">nota ${Math.max(1, Math.min(100, n))}</small><small class="${b ? 'conbugs' : ''}">${b} ${b === 1 ? 'bug' : 'bugs'}</small></div>
+      <div class="info"><div class="fila"><b class="tit ${m.E.lineas.length < 4 ? 'dos' : ''}">${esct(p.nom)}</b>${chapa(k, p)}</div><small>${m.GEN[p.g].n} · ${m.TEM[p.t].n} · ${m.nomAmb(p.a)}</small>${barra(f, p.listo ? 'ok' : 'cod')}
+      <div class="fila"><small>${p.listo ? 'Listo' : c.gt(0) ? dur(Math.max(falta, (1 - f) * 2.5)) : `${num(p.hecho)} de ${num(p.req)}`}</small><small class="nota ${colNota(n)}" data-tip="Nota prevista, con un margen de 8 puntos.">nota ${Math.max(1, Math.min(100, n))}</small><small class="${b ? 'conbugs' : ''}">${b} ${b === 1 ? 'bug' : 'bugs'}</small></div>
       ${p.listo ? `<button class="boton prim" data-a="publicar" data-v="${k}">Publicar</button>` : ''}</div></div>`;
   }
   // ---------- el cerebro del fundador ----------
