@@ -74,6 +74,7 @@ while (m.E.t < horas * 3600) {
   if (E.ab.organi && Math.random() < 0.3) { if (!E.org.c.length || E.org.f || !RARO.botOg()) RARO.nuevoOg(); }
   if (E.ab.concurso && Math.random() < 0.2) RARO.DEL.concurso.haz();
   if (E.ab.ajedrez && Math.random() < 0.003 && E.ajd.v < 8) { E.ajd.v++; m.recalcular(); }
+  if (E.ab.motin && Math.random() < 0.004 && E.mtn.v < 9) { E.mtn.v++; m.recalcular(); }
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }
