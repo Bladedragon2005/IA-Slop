@@ -13,7 +13,7 @@ var UI = (function () {
     if (v.lt(1000)) { const n = v.toNumber(); return n.toLocaleString('es-ES', { maximumFractionDigits: dec != null ? dec : n < 10 ? 1 : 0 }); }
     const e = Math.floor(v.e / 3); if (aj.cien || e >= SUF.length) return v.m.toFixed(2).replace('.', ',') + 'e' + v.e;
     if (v.lt(100000)) return Math.floor(v.toNumber()).toLocaleString('es-ES', { useGrouping: true });
-    const n = v.m * Math.pow(10, v.e % 3); return (Math.floor(n * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: n < 100 ? 1 : 0, maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 }) + SUF[e];
+    const n = v.m * Math.pow(10, v.e % 3); return (Math.floor(n * (n < 10 ? 100 : n < 100 ? 10 : 1) + 1e-9) / (n < 10 ? 100 : n < 100 ? 10 : 1)).toLocaleString('es-ES', { minimumFractionDigits: n < 100 ? 1 : 0, maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 }) + SUF[e];
   }
   const pct = f => f > 0 && f < 0.01 ? '&lt;1 %' : Math.round(f * 100) + ' %';
   const eur = v => num(v) + ' €';

@@ -4,7 +4,7 @@ UIEXTRA.push(u => {
   // ---------- corcho ----------
   let de = null, dicho = null, soplo = null; const hz = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 9973; return h / 9973; };
   function corcho(E) {
-    const l = R.fichas().filter(f => f.id !== 'corcho'), C = E.cor, n = R.nHilos(), fil = Math.ceil(l.length / 5), H = fil * 82 + 16, pos = {}; l.forEach((f, i) => { pos[f.id] = [(i % 5 + 0.5) * 20 + (hz(f.id) - 0.5) * 6, ((Math.floor(i / 5) + 0.5) * 82 + 8 + (hz(f.id + 'y') - 0.5) * 20) / H * 100]; });
+    const l = R.fichas().filter(f => f.id !== 'corcho'), C = E.cor, n = R.nHilos(), fil = Math.ceil(l.length / 5), H = fil * 82 + 16, pos = {}; l.forEach((f, i) => { pos[f.id] = [(i % 5 + 0.5) * 18.4 + 4 + (hz(f.id) - 0.5) * 6, ((Math.floor(i / 5) + 0.5) * 82 + 8 + (hz(f.id + 'y') - 0.5) * 20) / H * 100]; });
     const hs = R.HILOS.map((h, i) => C.h[i] && pos[h[0]] && pos[h[1]] ? `<line x1="${pos[h[0]][0]}" y1="${pos[h[0]][1]}" x2="${pos[h[1]][0]}" y2="${pos[h[1]][1]}"></line>` : '').join('');
     return carta('corcho', S.img('corcho', 54), 'El corcho', `Aquí hay cosas que tienen que ver entre sí. Elige dos y únelas. Conexiones: ${n} de ${R.HILOS.length}.`,
       `<div class="corchera" style="height:${H}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${hs}</svg>${l.map(f => `<button data-k="${f.id}" data-a="chincheta" data-v="${f.id}" class="${de === f.id ? 'si' : ''} ${soplo === f.id ? 'soplo' : ''}" style="left:${pos[f.id][0]}%;top:${pos[f.id][1]}%;--g:${Math.round((hz(f.id + 'g') - 0.5) * 12)}deg">${S.img(f.ic, 30)}<span>${f.n}</span></button>`).join('')}</div>
