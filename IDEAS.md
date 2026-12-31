@@ -123,3 +123,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 11. La pila de servidores: soltarlos uno encima de otro desde el tejado hasta salirse del mapa
 - [x] 12. El telescopio al revés: quince tamaños, del quark a la partida de otra persona, y vuelta a empezar
 - [x] 13. Las campanadas: cuartos que engañan, doce uvas que a veces no lo son y fuegos artificiales sobre la torre
+- [x] 14. La impresora: doce síntomas, doce remedios sin lógica, un manual que se rellena y notas pegadas que arreglan solas
