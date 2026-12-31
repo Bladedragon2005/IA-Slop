@@ -329,8 +329,8 @@ DATOS.chispas = [
   { id: 'c_precio', n: 'Economía de escala', d: 'Cada IA encarece la siguiente un 13 % en vez de un 15 %.', c: 26, ef: ['crec', 0.02], req: ['c_venta'] },
   { id: 'c_linea', n: 'Sexto equipo', d: 'Un equipo más.', c: 42, ef: ['linea', 1], req: ['c_gente'] },
   { id: 'c_reto', n: 'Dos palabras de moda', d: 'Los premios de las palabras de moda cuentan el doble de niveles.', c: 60, ef: ['doblereto', 1], req: ['c_precio'] },
-  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 600, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
-  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 800, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
+  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 1100, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
+  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 1500, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
 ];
 // Lo que dice tu gente cuando pasea por la torre
 DATOS.frases = {
@@ -480,7 +480,7 @@ DATOS.logros = [
   ['Adiós a todo', 'Convierte ocho etapas del universo.', ['rar', 'uni', 8]],
   ['Compromiso', 'Pulsa la vaca 3 veces.', ['rar', 'vaca', 3]],
   ['Tecnología punta', 'Suelda 5 chips.', ['rar', 'chips', 5]],
-  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 48]],
+  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 49]],
   ['Lo he visto con mis ojos', 'Resuelve 6 sucesos distintos.', ['rar', 'sucesos', 6]],
   ['Álbum completo', 'Resuelve los 19 sucesos.', ['rar', 'sucesos', 19]],
   ['Aprendizaje automático', 'Que la IA de verdad sepa 150 palabras.', ['rar', 'palabras', 150]],
@@ -528,6 +528,8 @@ DATOS.logros = [
   ['Robo de guante blanco', 'Consigue la postal del cuadro.', ['rar', 'pcuadro', 1]],
   ['Cinco minutos más', 'Consigue la postal del sueño.', ['rar', 'psueno', 1]],
   ['Un pequeño queso', 'Consigue la postal de la Luna.', ['rar', 'pqueso', 1]],
+  ['Protocolo', 'Consigue una cena de empresa perfecta.', ['rar', 'cenas', 1]],
+  ['Diplomacia', 'Consigue 12 cenas de empresa perfectas.', ['rar', 'cenas', 12]],
   ['Bip', 'Resuelve 10 chats de soporte sin que te pillen.', ['rar', 'soporte', 10]],
   ['Test de Turing al revés', 'Encadena 8 chats seguidos pareciendo un robot.', ['rar', 'sopra', 8]],
   ['Mecenas', 'Compra 12 cuadros en la subasta.', ['rar', 'cuadros', 12]],

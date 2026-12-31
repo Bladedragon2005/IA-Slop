@@ -221,7 +221,7 @@ var MOTOR = (function () {
   const secreto = () => !E.verdad && (E.ia.propia || 0) > 0;
   // de dónde sale cada cosa, para explicarlo en la cabecera
   const cuentas = () => ({
-    codigo: [['mejoras e I+D', M.prod], ['logros', M.logros], ['slop', M.slop], ['equipo', M.gente], ['chispas', M.chispa], ['el juego de dentro', multD()], ['efectos', buff('prod')]],
+    codigo: [['mejoras e I+D', M.prod], ['logros', M.logros], ['slop', M.slop], ['equipo', M.gente], ['chispas', M.chispa], ['tus juegos por dentro', multD()], ['efectos', buff('prod')]],
     ventas: [['mejoras e I+D', M.venta], ['fans', multFans()], ['fama', M.fama], ['trofeos', M.trofeo], ['hype', 1 + E.hype / 50], ['secreto a salvo', secreto() ? 1.3 : 1], ['efectos', buff('venta')]] });
   const multVenta = () => M.venta * M.fama * M.trofeo * multFans() * (1 + E.hype / 50) * (secreto() ? 1.3 : 1) * buff('venta');
   const notaVenta = n => E.lugar === 'reves' ? 101 - n : E.lugar === 'excel' ? Math.min(80, Math.max(10, Math.round(n / 10) * 10)) : n; // lo que opina cada sitio

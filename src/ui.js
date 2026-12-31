@@ -17,7 +17,7 @@ var UI = (function () {
   }
   const pct = f => f > 0 && f < 0.01 ? '&lt;1 %' : Math.round(f * 100) + ' %';
   const eur = v => num(v) + ' €';
-  function dur(s) { s = Math.max(0, Math.ceil(s)); if (!isFinite(s) || s > 8.64e6) return 'una eternidad'; if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min ' + (s % 60 ? s % 60 + ' s' : ''); return Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; }
+  function dur(s) { s = Math.max(0, Math.ceil(s)); if (!isFinite(s) || s > 8.64e6) return 'una eternidad'; if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min' + (s % 60 ? ' ' + s % 60 + ' s' : ''); return Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; }
   const tarda = c => { const f = m.E.din.gte(c) ? 0 : new Decimal(c).sub(m.E.din).div(Math.max(1e-9, m.E.media)).toNumber(); return f ? 'Lo tendrás en ' + dur(f) : ''; };
 
   // ---------- morph ----------

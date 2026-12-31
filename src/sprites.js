@@ -2,6 +2,7 @@
 var PAL = { k: '#1b1526', w: '#fff8ec', g: '#a9b4bd', d: '#4d5866', r: '#f2545b', o: '#ff9a3d', y: '#ffdf6b', n: '#56c46a', t: '#22a39f', b: '#3f7fe0', s: '#a5e8ff', p: '#8656d1', l: '#cfb3ff', i: '#ff9cc7', m: '#94593a', c: '#f0b48a', e: '#5e3527', v: '#2f7d4a', x: '#b98363' };
 var SPR = (function () {
   const T = {
+    cena: '....yyyy..../...y....y.../..gggggggg../.gwwwwwwwwg./.gwwrrrrwwg./gwwrooorrwwg/gwwrrooorwwg/gwwwrrrrwwwg/.gwwwwwwwwg./.gggggggggg./...dddddd.../............',
     matri: 'gggggggggggg/gkkkkkkkkkkg/gkttttttttkg/gktkkkkkktkg/gktksssskkkg/gktksrrsktkg/gktkssssktkg/gktkkkkkktkg/gkttttttttkg/gkkkkkkkkkkg/gggggggggggg/...dddddd...',
     captcha: 'gggggggggggg/gwwwwwwwwwwg/gwddddwwwwwg/gwdwwdwwwnng/gwdwwdwwnnwg/gwdwwdwnnwwg/gwddddnnwwwg/gwnnwnnwwwwg/gwwnnnwwwwwg/gwwwnwwwbbwg/gwwwwwwwwwwg/gggggggggggg',
     fusion: '............/..yyyy....../.yyyyyy...../.ykyyky.bbb./.yyyyyybbbbb/.yykkyybkbkb/..yyyy.bbbbb/...rr..bkkkb/..rrrr..bbb./.rkrrkr...../.rrrrrr...../..rrrr......',
