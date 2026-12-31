@@ -70,3 +70,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Séptima lista
 
 - [x] 1. Reunión con inversores: jugadas de cartas con diapositivas, veinte asesores y jefes con manías (Balatro)
+- [x] 2. El prompt maestro: una frase con presupuesto de tokens, 24 trozos y 18 combinaciones escondidas

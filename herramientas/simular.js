@@ -43,6 +43,7 @@ while (m.E.t < horas * 3600) {
   if (RARO.haySop() && Math.random() < 0.15) RARO.DEL.soporte.haz(E);
   if (RARO.haySub() && Math.random() < 0.25) RARO.DEL.subasta.haz(E);
   if (RARO.hayPok() && Math.random() < 0.3) RARO.DEL.reunion.haz(E);
+  if (RARO.hayPrm() && Math.random() < 0.02) { const l = [], a = RARO.TROZOS.slice(0, RARO.nTrozos()).sort(() => Math.random() - 0.5); for (const t of a) if (RARO.costePrm(l) + t.c <= RARO.tokens()) l.push(t.id); RARO.mandarPrm(l); }
   if (RARO.hayGue() && Math.random() < 0.12) RARO.DEL.guerra.haz(E);
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
