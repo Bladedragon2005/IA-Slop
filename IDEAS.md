@@ -139,4 +139,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 9. Nueve hilos más en el corcho y veinte noticias que hablan de lo que haces en las rarezas
 - [x] 10. El rincón del dibujo: tus personajes a píxeles viven en la acera y protagonizan portadas
 - [x] 11. Modo foto de la torre: tecla F, cuatro marcos, pie y pegatinas
-- [ ] 12. La ronda de inversión: combate de cartas contra inversores
+- [x] 12. La ronda de inversión: combate de cartas contra inversores, con 38 cartas, 15 amuletos y 14 rivales (Slay the Spire)
