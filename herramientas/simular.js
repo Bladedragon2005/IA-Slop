@@ -53,6 +53,7 @@ while (m.E.t < horas * 3600) {
   if (RARO.hayAre() && Math.random() < 0.002) { const k = 7 + Math.floor(Math.random() * 9); if (Math.random() < 0.6) E.are.d[k] = 1; E.are.r = Math.min(150, E.are.r + 8); m.recalcular(); }
   if (E.ab.lentes && Math.random() < 0.004) RARO.DEL.lentes.haz();
   if (E.ab.pila && Math.random() < 0.002) RARO.DEL.pila.haz();
+  if (E.ab.escala && Math.random() < 0.02) RARO.DEL.escala.haz();
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }

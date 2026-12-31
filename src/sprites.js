@@ -18,6 +18,7 @@ var SPR = (function () {
     pilas: '...ggggggg../...gdndydg../...ggggggg../..ggggggg.../..gdydndg.../..ggggggg.../...ggggggg../...gdndndg../...ggggggg../.kkkkkkkkkk./.mmmmmmmmmm./.mmmmmmmmmm.',
     avion: '............/............/w.........../ww........../www.....ww../wwwwwwwwwsw./rwwwwwwwwwww/.rrwwwwwwww./....ggg...../...ggg....../..ggg......./............',
     antena: '.ggggg....../..ggggg...r./...ggggg.g../....ggggg.../.....gggg.../......gggg../.....g..gg../.....gg...../.....gg...../....gggg..../...gg..gg.../..kkkkkkkk..',
+    telesc: '..........yy/........yyyy/......mmyyy./....mmmmyy../..ddmmmm..../.ssdmm....../.sssd......./..sdkk....../....kkk...../...k.k.k..../..k..k..k.../.k...k...k..',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',
