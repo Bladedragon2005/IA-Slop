@@ -183,5 +183,5 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Vigésima lista
 
 - [x] 1. La bola: se le pega todo y crece de una tecla al universo, en catorce tamaños (Katamari)
-- [ ] 2. Las normas se empujan: las reglas son bloques (Baba Is You)
+- [x] 2. Las normas se empujan: las reglas son bloques (Baba Is You)
 - [ ] 3. El paquete que hace tic y un manual que no ayuda (Keep Talking and Nobody Explodes)

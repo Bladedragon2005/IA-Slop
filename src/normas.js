@@ -1,0 +1,40 @@
+// Las normas se empujan: las reglas son bloques en el suelo. Si las descolocas, dejan de cumplirse
+(() => {
+  const m = MOTOR, { D, avisar, ingresar } = m.kit, R = RARO, E = () => m.E, Q = () => E().nrm; let g = null;
+  // minúsculas, cosas; mayúsculas y signos, palabras
+  R.PALNM = { B: 'BECA', M: 'MESA', S: 'SLOP', C: 'CAFÉ', F: 'COPA', L: 'LLAVE', P: 'PUERTA', '=': 'ES', '&': 'Y', T: 'TÚ', E: 'EMPUJA', X: 'PARA', W: 'META', H: 'HUNDE', D: 'QUEMA', A: 'ABRE', Z: 'CIERRA' };
+  const NOM = 'BMSCFLP', PRO = 'TEXWHDAZ', esP = t => t !== t.toLowerCase() || t === '=' || t === '&';
+  R.NIVNM = [
+    ['El primer día', 'La copa es la meta. De momento, todo en orden.', 'B=T....F=W|..........|mmmmmmmmmm|.b...c..f.|mmmmmmmmmm|..........|M=X....C=E'],
+    ['La mesa no para', 'Una norma solo vale mientras sus tres palabras estén juntas.', 'B=T....F=W|..........|......mmmm|.b....m..m|......m.fm|.M=X..mmmm|..........'],
+    ['Se ha caído la meta', 'Hay una copa. Falta que signifique algo.', 'B=T.......|M=X.......|..........|.b..F.=...|........W.|..........|mmmm..f...'],
+    ['Suelo mojado', 'El slop quema. Lo dice el cartel.', 'B=T...sss.|F=W...s.f.|......sss.|.b....s.s.|...S=D.sss|......sss.|..........'],
+    ['Cambio de puesto', 'La beca no llega. La mesa, quizá.', 'F=W.......|M=X....f..|mmmmmmm...|m.....m...|m..M..m...|m..B=Tm...|m.b...m...|mmmmmmm...'],
+    ['Todo vale', 'No hay copa por ningún sitio.', 'B=T....|M=X....|.......|.b.F.C.|...=..c|...W...|.......'],
+    ['A la piscina', 'Lo que hunde, se hunde también.', 'B=T.s...s.|C=E.s...s.|S=H.s...s.|....s.c.sf|.b.cs...s.|....s...s.|F=W.s...s.'],
+    ['Cerrado por inventario', 'La llave abre. La puerta cierra. El resto es burocracia.', 'B=T..m....|P=Z&Xm..f.|.....mmpmm|L=A&Em....|.l....p...|.b.l.m....|M=X..m.F=W'],
+    ['Ascenso interno', 'Una cosa puede ser otra cosa. Pasa en todas las empresas.', 'B=T.......|F=W.......|..........|.b.M.=....|......F...|.......mmm|.......mmm'],
+    ['Dos puestos', 'Con Y caben dos ideas en la misma norma.', 'B=T..s....|F=W..s..f.|C=E..s....|.....sssss|.b.&......|....H..c..|S=D.......'],
+    ['Autoayuda', 'La meta eras tú.', 'B=T.......|M=X.......|mmm..mmmmm|..........|.b.&......|.....W....|..........'],
+    ['Dejarlo pasar', 'Si nada para, nada estorba. Tampoco el slop.', 'B=T..m.ss.|F=W..m.sf.|.....m.ss.|.b...mmmmm|.M=X......|.....S=D..|..........'],
+    ['Plantilla completa', 'Si no puedes con el slop, contrátalo.', 'B=T..sss..|F=W..sfs..|.....sss..|.b........|...S=.....|......B...|S=D.......'],
+    ['Reciclaje', 'Hacen falta dos cafés y hay cero. Las mesas miran al suelo.', 'B=T..ss...|C=E..ss...|S=H..ss.f.|..mm.ss...|.b.M.ss...|...=.ssF=W|..C..ss...']
+  ];
+  const abre = f => { const l = []; f.split('|').forEach((r, y) => [...r].forEach((t, x) => { if (t !== '.') l.push({ t, x, y, id: l.length }); })); return l; };
+  // las normas que se leen de izquierda a derecha y de arriba abajo
+  const lee = l => { const p = {}, act = new Set(), o = { q: {}, c: [], act }; for (const e of l) if (esP(e.t)) p[e.x + ',' + e.y] = e.t; const cer = (x, y, dx, dy) => { const W = []; let X = x, Y = y; const s = () => p[X + ',' + Y], av = () => { W.push(X + ',' + Y); X += dx; Y += dy; }; if (!NOM.includes(s() || '?')) return; const su = [s()]; av(); while (s() === '&' && NOM.includes(p[(X + dx) + ',' + (Y + dy)] || '?')) { av(); su.push(s()); av(); } if (s() !== '=') return; av(); let n = 0; while ((NOM + PRO).includes(s() || '?')) { const v = s(); n++; av(); for (const a of su) { if (PRO.includes(v)) (o.q[a.toLowerCase()] = o.q[a.toLowerCase()] || new Set()).add(v); else o.c.push([a.toLowerCase(), v.toLowerCase()]); } if (s() !== '&' || !(NOM + PRO).includes(p[(X + dx) + ',' + (Y + dy)] || '?')) break; av(); } if (n) W.forEach(k => act.add(k)); }; for (const k in p) { const [x, y] = k.split(',').map(Number); cer(x, y, 1, 0); cer(x, y, 0, 1); } return o; };
+  const es = (r, e, v) => esP(e.t) ? v === 'E' : !!r.q[e.t] && r.q[e.t].has(v);
+  const paso = (l0, w, h, dx, dy) => { let l = l0.map(e => ({ ...e })), r = lee(l), mov = 0; const en = (x, y) => l.filter(e => e.x === x && e.y === y); const lista = l.filter(e => es(r, e, 'T')).sort((a, b) => (b.x - a.x) * dx + (b.y - a.y) * dy), ya = new Set();
+    const puede = (e, vis) => { const x = e.x + dx, y = e.y + dy; if (x < 0 || y < 0 || x >= w || y >= h) return false; for (const o of en(x, y)) { if (ya.has(o) || vis.has(o)) continue; if (es(r, e, 'A') && es(r, o, 'Z') || es(r, e, 'Z') && es(r, o, 'A')) continue; if (es(r, o, 'E')) { if (!puede(o, vis)) return false; vis.add(o); } else if (es(r, o, 'X')) { if (es(r, o, 'T') && puede(o, vis)) { vis.add(o); continue; } return false; } } return true; };
+    for (const e of lista) { if (ya.has(e)) continue; const vis = new Set(); if (puede(e, vis)) { vis.add(e); for (const o of vis) if (!ya.has(o)) { o.x += dx; o.y += dy; ya.add(o); mov = 1; } } } if (!mov) return null;
+    r = lee(l); for (const [a, b] of r.c) { if (a === b) continue; if (r.c.some(c => c[0] === a && c[1] === a)) continue; for (const e of l) if (e.t === a && !e.n) { e.t = b; e.n = 1; } } for (const e of l) delete e.n; r = lee(l); const mu = new Set(), ce = {}; for (const e of l) (ce[e.x + ',' + e.y] = ce[e.x + ',' + e.y] || []).push(e); let win = 0; for (const k in ce) { const c = ce[k]; if (c.length > 1) { for (const e of c) if (es(r, e, 'H') && !mu.has(e)) { const o = c.find(q => q !== e && !mu.has(q)); if (o) { mu.add(e); mu.add(o); } } for (const e of c) if (es(r, e, 'A') && !mu.has(e)) { const o = c.find(q => q !== e && !mu.has(q) && es(r, q, 'Z')); if (o) { mu.add(e); mu.add(o); } } if (c.some(e => es(r, e, 'D') && !mu.has(e))) for (const e of c) if (es(r, e, 'T')) mu.add(e); } const v = c.filter(e => !mu.has(e)); if (v.some(e => es(r, e, 'T')) && v.some(e => es(r, e, 'W'))) win = 1; } l = l.filter(e => !mu.has(e)); return { l, r, win, mu: [...mu] }; };
+  const clave = l => l.map(e => e.t + String.fromCharCode(48 + e.x + e.y * 16)).sort().join('');
+  // el camino más corto, para saber que se puede
+  R.resuelveNm = (f, tope = 400000) => { const l = abre(f), h = f.split('|').length, w = f.split('|')[0].length, vis = new Map([[clave(l), null]]); let fr = [[l, '']], n = 0; while (fr.length) { const nx = []; for (const [a, c] of fr) for (const [k, dx, dy] of [['d', 1, 0], ['a', -1, 0], ['w', 0, -1], ['s', 0, 1]]) { const p = paso(a, w, h, dx, dy); if (!p) continue; if (p.win) return c + k; const q = clave(p.l); if (vis.has(q)) continue; vis.set(q, 1); if (++n > tope) return null; if (!p.l.some(e => es(p.r, e, 'T'))) continue; nx.push([p.l, c + k]); } fr = nx; } return ''; };
+  R.hayNm = () => E().st.juegos >= 300; R.enNm = () => g;
+  R.abreNm = i => { i |= 0; if (!R.hayNm() || i < 0 || i > Math.min(Q().v, R.NIVNM.length - 1)) return false; const f = R.NIVNM[i][2]; g = { i, l: abre(f), h: f.split('|').length, w: f.split('|')[0].length, n: 0, ant: [], f: 'juega' }; g.r = lee(g.l); return true; };
+  R.andaNm = (dx, dy) => { if (!g || g.f !== 'juega') return false; const p = paso(g.l, g.w, g.h, dx, dy); if (!p) return false; const nr = [...p.r.act].filter(k => !g.r.act.has(k)).length, mu = p.mu.length; g.ant.push(g.l); if (g.ant.length > 300) g.ant.shift(); g.l = p.l; g.r = p.r; g.n++; g.di = [dx, dy]; avisar('normas', { f: nr ? 'norma' : mu ? 'chof' : 'paso', mu: p.mu }); if (p.win) { const q = Q(); g.f = 'fin'; g.nu = !q.e[g.i]; if (g.nu || g.n < q.e[g.i]) q.e[g.i] = g.n; if (g.i === q.v) q.v++; q.n++; g.g = D(E().media).mul(g.nu ? 90 + g.i * 25 : 15); ingresar(g.g); m.recalcular(); avisar('normas', { f: 'fin', i: g.i }); } return true; };
+  R.atrasNm = () => { if (!g || !g.ant.length || g.f !== 'juega') return false; g.l = g.ant.pop(); g.r = lee(g.l); g.n--; return true; }; R.muertaNm = () => !!g && g.f === 'juega' && !g.l.some(e => es(g.r, e, 'T')); R.saleNm = () => { g = null; };
+  R.multNm = () => 1.04 ** Object.keys(Q().e).length;
+  m.extra({ nueva: () => ({ nrm: { v: 0, n: 0, e: {} } }), efectos(ap) { const q = Q(); if (q && q.n) ap(['idmul', R.multNm()]); } });
+})();
