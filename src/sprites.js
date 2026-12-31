@@ -6,6 +6,7 @@ var SPR = (function () {
     copa1: '............/.dgggggggd../dwgggggggkd./d.wgggggg.d./.dwggggggd../..wggggg..../...wggg...../....gg....../....gg....../..kkkkkk..../..kddddk..../............',
     copa2: '............/.oyyyyyyyo../owyyyyyyyko./o.wyyyyyy.o./.owyyyyyyo../..wyyyyy..../...wyyy...../....yy....../....yy....../..kkkkkk..../..kooook..../............',
     copa3: '............/.mxxxxxxxm../mcxxxxxxxkm./m.cxxxxxx.m./.mcxxxxxxm../..cxxxxx..../...cxxx...../....xx....../....xx....../..kkkkkk..../..kmmmmk..../............',
+    constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',
     cajat: '............/..mmmmmmmm../.mccccccccm./mmmmwwwwmmmm/mcccwwwwcccm/mccccwwccccm/mccccccccccm/mckkccccwwcm/mckkccccwwcm/mccccccccccm/mmmmmmmmmmmm/............',
     gruat: 'yyyyyyyyyyy./y.y.y.y.yk../yyyyyyyyyk../..yy....k.../..yy....k.../..yy...kkk../..yy...rrr../..yy...rrr../..yy......../..yy......../.yyyy......./kkkkkk......',

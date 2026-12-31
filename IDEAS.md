@@ -117,3 +117,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 5. Ocho cuartitos más en el segundo sótano y gente conocida que saluda en la planta 0
 - [x] 6. El correo neumático: cápsulas por tubos de cristal, desvíos y gatos que llevan la contraria
 - [x] 7. El palmarés: cuatro copas en veinte juegos; la mejor es de cartón
+- [x] 8. Lo que sueña la IA: desenredar hilos entre estrellas y llenar un cielo de constelaciones dudosas
