@@ -4,7 +4,7 @@
 
   // ---------- fábrica de trozos ---------- 8 × 5 casillas. Cada casilla lleva como mucho un trozo: x es la mezcla (1 arte, 2 música, 4 bug) y h si ha pasado por el horno
   R.FW = 8; R.FH = 5; const DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]]; R.BOCAS = { 0: 1, 16: 2, 32: 4 }; R.SALIDA = 23;
-  R.PIEZAS = [{ id: 'c', n: 'Cinta', d: 'Lleva trozos. Pulsa otra vez para girarla.', p: 1 }, { id: 'm', n: 'Mezcladora', d: 'Junta dos trozos distintos en uno. Saca el resultado hacia donde apunta.', p: 8 }, { id: 'h', n: 'Horno', d: 'Dobla el valor de un trozo, una sola vez.', p: 20 }, { id: 't', n: 'Túnel', d: 'Salta una casilla en línea recta.', p: 12 }, { id: 'x', n: 'Quitar', d: 'Vacía la casilla.', p: 0 }];
+  R.PIEZAS = [{ id: 'c', n: 'Cinta', d: 'Lleva trozos. Pulsa otra vez para girarla.', p: 1 }, { id: 'm', n: 'Mezcla', d: 'Junta dos trozos distintos en uno. Saca el resultado hacia donde apunta.', p: 8 }, { id: 'h', n: 'Horno', d: 'Dobla el valor de un trozo, una sola vez.', p: 20 }, { id: 't', n: 'Túnel', d: 'Salta una casilla en línea recta.', p: 12 }, { id: 'x', n: 'Quitar', d: 'Vacía la casilla.', p: 0 }];
   R.TROZO = { 1: 'arte', 2: 'música', 4: 'bug', 3: 'videoclip', 5: 'glitch bonito', 6: 'chiptune roto', 7: 'juego entero' };
   R.valTrozo = i => { const n = (i.x & 1) + (i.x >> 1 & 1) + (i.x >> 2 & 1); return [0, 1, 5, 25][n] * (i.h ? 2 : 1); };
   R.hayFab = () => E().st.juegos >= 450 || E().trofeos >= 2; R.multFab = () => 1 + 0.14 * Math.log2(1 + E().fab.r); R.costePieza = k => medio(6 * R.PIEZAS.find(p => p.id === k).p);

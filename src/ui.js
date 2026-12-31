@@ -23,8 +23,7 @@ var UI = (function () {
   // ---------- morph ----------
   let filtroT = null; const filtrado = h => { const p = document.body.classList; return filtroT && (p.contains('sin-e') || p.contains('sin-siete') || p.contains('reto-vocales')) ? h.replace(/(^|>)([^<>]+)/g, (a, b, c) => b + filtroT(c)) : h; };
   function morph(el, html) {
-    html = html.replace(/(\d) %/g, '$1\u00a0%').replace(/([\wñáéíóú+]) ×(?=\d)/g, '$1\u00a0×'); // que el número no se quede solo en otra línea
-    html = filtrado(html); if (el._h === html) return; el._h = html; html = html.replace(/™(?=[^<>]*<)/g, '<sup>TM</sup>'); const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
+    html = filtrado(html); if (el._h === html) return; el._h = html; html = html.replace(/(\d) %/g, '$1\u00a0%').replace(/([\wñáéíóú+]) ×(?=\d)/g, '$1\u00a0×'); /* que el número no se quede solo en otra línea */ html = html.replace(/™(?=[^<>]*<)/g, '<sup>TM</sup>'); const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
   }
   function sinc(a, b) {
     const A = a.childNodes, B = b.childNodes; while (A.length > B.length) a.removeChild(a.lastChild);
