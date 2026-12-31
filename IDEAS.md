@@ -111,3 +111,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Duodécima lista
 
 - [x] 1. ¿Quién ha sido?: un quién es quién con las 500 caras de la planta 0, y conocer a cada persona
+- [x] 2. La máquina del 87: una consola de verdad con carpetas, claves, módem, una serpiente y doce disquetes

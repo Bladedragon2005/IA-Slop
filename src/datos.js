@@ -329,8 +329,8 @@ DATOS.chispas = [
   { id: 'c_precio', n: 'Economía de escala', d: 'Cada IA encarece la siguiente un 13 % en vez de un 15 %.', c: 26, ef: ['crec', 0.02], req: ['c_venta'] },
   { id: 'c_linea', n: 'Sexto equipo', d: 'Un equipo más.', c: 42, ef: ['linea', 1], req: ['c_gente'] },
   { id: 'c_reto', n: 'Dos palabras de moda', d: 'Los premios de las palabras de moda cuentan el doble de niveles.', c: 60, ef: ['doblereto', 1], req: ['c_precio'] },
-  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 1600, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
-  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 2100, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
+  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 1750, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
+  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 2300, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
 ];
 // Lo que dice tu gente cuando pasea por la torre
 DATOS.frases = {
@@ -480,7 +480,7 @@ DATOS.logros = [
   ['Adiós a todo', 'Convierte ocho etapas del universo.', ['rar', 'uni', 8]],
   ['Compromiso', 'Pulsa la vaca 3 veces.', ['rar', 'vaca', 3]],
   ['Tecnología punta', 'Suelda 5 chips.', ['rar', 'chips', 5]],
-  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 59]],
+  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 60]],
   ['Lo he visto con mis ojos', 'Resuelve 6 sucesos distintos.', ['rar', 'sucesos', 6]],
   ['Álbum completo', 'Resuelve los 23 sucesos.', ['rar', 'sucesos', 23]],
   ['Aprendizaje automático', 'Que la IA de verdad sepa 150 palabras.', ['rar', 'palabras', 150]],
@@ -536,6 +536,10 @@ DATOS.logros = [
   ['Se nota en la cara', 'Resuelve un caso con 2 preguntas sin gastar.', ['rar', 'olfato', 2]],
   ['Hola, buenos días', 'Conoce a 100 de los 500.', ['rar', 'conoces', 100]],
   ['Quinientos nombres', 'Conoce a los 500.', ['rar', 'conoces', 500]],
+  ['640 K bastan', 'Encuentra un disquete en la máquina del 87.', ['rar', 'disqw', 1]],
+  ['Arqueología del sótano', 'Encuentra los 12 disquetes.', ['rar', 'disqw', 12]],
+  ['Se muerde la cola', 'Come 25 manzanas con la serpiente.', ['rar', 'manzw', 25]],
+  ['La máquina que decía sí', 'Sube la máquina del 87 a la planta 0.', ['rar', 'subew', 1]],
   ['Estaba trabajando', 'Disimula cuando pase la jefa.', ['rar', 'visitasj', 1]],
   ['Persona del trimestre', 'Supera 5 visitas de la jefa seguidas.', ['rar', 'rachaj', 5]],
   ['No es lo que parece', 'Que la jefa te pille jugando.', ['rar', 'pillada', 1]],

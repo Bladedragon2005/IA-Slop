@@ -51,6 +51,7 @@ while (m.E.t < horas * 3600) {
   if (RARO.haySil() && Math.random() < 0.0015) { E.sil.n++; if (Math.random() < 5 / (5 + E.sil.max)) E.sil.max++; m.recalcular(); }
   if (RARO.hayTel()) { if (!E.tel.on || Math.random() < 0.002) RARO.zapa(Math.floor(Math.random() * 9)); if (Math.random() < 0.02) RARO.pillaT(); }
   if (RARO.hayAre() && Math.random() < 0.002) { const k = 7 + Math.floor(Math.random() * 9); if (Math.random() < 0.6) E.are.d[k] = 1; E.are.r = Math.min(150, E.are.r + 8); m.recalcular(); }
+  if (E.ab.consola && RARO.nDisW() < 10 && Math.random() < 0.01) { RARO.abreW(); const G = ['CD CARTAS', 'LEE AGENDA', 'CD JUEGOS', 'BIT', 'POEMA', 'amor', 'CD RED', 'MODEM', '512 1024 2048', 'MODEM', '84024201215', 'CD IA', 'SI.EXE', '¡Gracias!', 'ADIÓS', 'CD TRABAJO', 'CAJA', '137', 'CD ..', 'DIR TODO', 'CD PAPELERA', 'LEE IDEA', 'BICHO', 'Sí', 'HORA 1987', 'CD CARTAS', 'LEE HOY', 'SIMSALABÍN'], k = E.con.n % G.length; for (const t of G.slice(0, 4 + Math.floor(E.con.n / 3))) RARO.enviaW(t); RARO.cierraW(); }
   if (E.ab.quien && Math.random() < 0.08) RARO.DEL.quien.haz();
   if (E.ab.jefa && RARO.tocaJef()) { RARO.vieneJ(); const b = Math.random() < 0.7; while (RARO.enJef()) RARO.pasoJ(0.5, b); }
   if (RARO.hayRobo() && Math.random() < 0.12) RARO.DEL.robo.haz(E);
