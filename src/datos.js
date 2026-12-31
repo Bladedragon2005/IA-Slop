@@ -490,7 +490,7 @@ DATOS.logros = [
   ['Bajo tierra', 'Llega a la planta −30.', ['rar', 'ascens', 30]],
   ['El centro del edificio', 'Llega a la planta −100.', ['rar', 'ascens', 100]],
   ['Está todo relacionado', 'Une 5 cosas en el corcho.', ['rar', 'hilos', 5]],
-  ['Quinientas sillas', 'Une todo lo que se puede unir.', ['rar', 'hilos', 74]],
+  ['Quinientas sillas', 'Une todo lo que se puede unir.', ['rar', 'hilos', 80]],
   ['Exterminio', 'Supera el nivel 5 de la caza.', ['rar', 'caza', 5]],
   ['Fin de temporada', 'Supera el nivel 12 de la caza.', ['rar', 'caza', 12]],
   ['Tormenta de ideas', 'Suelta 200 bolas.', ['rar', 'bolas', 200]],
