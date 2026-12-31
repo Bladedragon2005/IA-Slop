@@ -93,3 +93,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 ## Décima lista
 
 - [x] 1. El pasillo B: laberintos en primera persona por debajo del sótano
+- [x] 2. Cuatro sucesos más: falta una textura, manifestación de IAs, una aleta en la acera y atasco de papel

@@ -482,7 +482,7 @@ DATOS.logros = [
   ['Tecnología punta', 'Suelda 5 chips.', ['rar', 'chips', 5]],
   ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 50]],
   ['Lo he visto con mis ojos', 'Resuelve 6 sucesos distintos.', ['rar', 'sucesos', 6]],
-  ['Álbum completo', 'Resuelve los 19 sucesos.', ['rar', 'sucesos', 19]],
+  ['Álbum completo', 'Resuelve los 23 sucesos.', ['rar', 'sucesos', 23]],
   ['Aprendizaje automático', 'Que la IA de verdad sepa 150 palabras.', ['rar', 'palabras', 150]],
   ['Una joya nueva cada hora', 'Encuentra 6 estilos en la radio.', ['rar', 'estilos', 6]],
   ['Buena cobertura', 'Pesca 10 especies.', ['rar', 'peces', 10]],
