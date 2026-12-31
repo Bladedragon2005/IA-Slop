@@ -77,6 +77,7 @@ while (m.E.t < horas * 3600) {
   if (E.ab.motin && Math.random() < 0.004 && E.mtn.v < 9) { E.mtn.v++; m.recalcular(); }
   if (E.ab.comic && E.vin.c && !E.vin.g && Math.random() < 0.05) { E.vin.c--; E.vin.n++; if (Math.random() < 0.6) { E.vin.b++; m.recalcular(); } }
   if (E.ab.llamada && Math.random() < 0.004) { const k = Math.min(E.vdc.v, 8); E.vdc.w++; E.vdc.e[k] = 2; if (E.vdc.v < 9) E.vdc.v++; m.recalcular(); }
+  if (E.ab.taper && Math.random() < 0.01) { RARO.azarTa(); if (RARO.cierraTa()) { while (RARO.diaTa()); RARO.dejaTa(); } for (const k of ['p', 'z', 'm']) RARO.compraTa(k); }
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }
