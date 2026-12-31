@@ -2,10 +2,14 @@
 (() => {
   const m = MOTOR, { D, avisar } = m.kit, R = RARO, E = () => m.E;
   // los que se quedan para jugar; mudanzas y la puerta van aparte
-  R.JUEGAN = ['ialoca', 'boton', 'ajedrez', 'hoyo', 'portal', 'bola', 'inver', 'dibujo', 'huerto', 'liga', 'pinball', 'robo', 'paloma', 'golf', 'fachada', 'horda'];
+  R.JUEGAN = ['ajedrez', 'inver', 'liga', 'pinball', 'golf', 'robo', 'horda'];
+  // las que se jugaban hasta el segundo recorte: quien las tuviera se lleva también la mejora
+  const NUEVAS = ['ialoca', 'boton', 'hoyo', 'portal', 'bola', 'dibujo', 'huerto', 'paloma', 'fachada'];
   // rareza, qué pasa, qué mejora y cuánto
   const P = 'prod', V = 'venta', F = 'fans', I = 'idmul', H = 'hype', N = 'nota';
   R.PASIVAS = [
+    ['ialoca', 'Aprende sola de lo que se oye en el pasillo. Ha empezado a decir tacos.', P], ['boton', 'Le han puesto una tapa y un cartel de «no». Se oye latir.', P], ['hoyo', 'Alguien cava detrás de la torre y sube cosas en un cubo.', I], ['portal', 'La puerta del fondo da a otro universo. Mandan catálogos.', V], ['bola', 'Rueda sola por el barrio. Vuelve con clientes pegados.', F],
+    ['dibujo', 'Hay rotuladores en la sala de espera. Todo se cuelga en la nevera.', F], ['huerto', 'Las maduran solas en la azotea.', P], ['paloma', 'Tiene despacho, tarjeta y opinión. Firma lo que le pongas.', V], ['fachada', 'Una persona sube a la oficina por fuera. Dice que tarda menos.', H],
     ['prompt', 'Alguien ha colgado el prompt perfecto en la nevera.', P], ['menu', 'Tres platos al día y nadie pregunta de qué son.', P], ['concurso', 'Paloma presenta. La audiencia compra.', V], ['chat', 'Chatbot n.º 7 contesta a todo el mundo que tiene razón.', F], ['motin', 'Los botones han firmado un convenio. Obedecen casi siempre.', P], ['comic', 'Sale solo cada domingo. A la gente le gusta el gato.', F],
     ['llamada', 'Las reuniones empiezan y acaban sin que nadie se entere.', I], ['taper', 'Lo que vive en el táper ya sabe programar un poco.', P], ['conga', 'La fila da vueltas sola y pasa por todas las mesas.', H], ['futuro', 'Tu yo de mañana paga las facturas. Ya se apañará.', V], ['tele', 'Siempre encendida en el canal donde sales tú.', F], ['fusion', 'Dos empresas iguales se juntan cada noche. Nadie sabe quién manda.', V],
     ['jefa', 'Suena una campanita cuando viene. Todo el mundo teclea más fuerte.', P], ['fotos', 'Alguien repasa a boli las fotocopias que no se ven.', I], ['calidad', 'Un señor juega cinco segundos a cada juego y asiente.', N], ['quien', 'Los 500 llevan una pegatina con su nombre.', P], ['cielo', 'La IA sueña despacio y toma apuntes.', I], ['trastero', 'Los muebles encajan. El gato, no.', P],
@@ -24,7 +28,7 @@
   const DA = { prod: 1.15, venta: 1.15, fans: 1.15, idmul: 1.15, hype: 1.15, nota: 1 }, NOM = { prod: '% de código', venta: '% de ventas', fans: '% de fans', idmul: '% de I+D', hype: '% de duración del hype' };
   R.PAS = {}; R.PASIVAS.forEach(p => R.PAS[p[0]] = p); R.efPas = p => p[2] === N ? '+1 de nota' : '+' + Math.round((DA[p[2]] - 1) * 100) + ' ' + NOM[p[2]];
   // los logros de lo que ya no se juega no se enseñan, salvo que ya los tengas
-  const VIVOS = 'mvsn mvsl hyom hyov hyoh ajdv ivsg ivsf dibn dibp facr facl hord hork horr horl blnv blnc hoyos hoyosp hoyos1 puntosp pisosp multip kaiju ligar ligav ligam palabras semillas frase palo pnevera pcuadro psueno pqueso sucesos abiertas pasn'.split(' ');
+  const VIVOS = 'ajdv ivsg ivsf hord hork horr horl hoyos hoyosp hoyos1 puntosp pisosp multip kaiju ligar ligav ligam pnevera pcuadro psueno pqueso sucesos abiertas pasn'.split(' ');
   R.logroVivo = l => R.sinCola || !!E().todoR || l[2][0] !== 'rar' || VIVOS.includes(l[2][1]);
   R.juega = id => !!E().todoR || !R.PAS[id]; R.tienePas = id => !!E().pas[id]; R.nPas = () => Object.keys(E().pas).length;
   // las que no pasaban por la cola también se callan
@@ -34,9 +38,9 @@
   R.ofertas = () => Object.keys(E().ofp).map(id => ({ id, c: E().ofp[id], p: R.PAS[id] })).sort((a, b) => a.c.cmp(b.c));
   R.comprarPas = id => { const e = E(), c = e.ofp[id]; if (!c || e.din.lt(c)) return false; e.din = e.din.sub(c); delete e.ofp[id]; e.pas[id] = 1; m.recalcular(); avisar('pasiva', id); return true; };
   // al pasar una partida de antes: lo que ya estaba abierto queda como tuyo con lo que hubieras conseguido, y se recoge lo que quedó a medias
-  R.recoge = () => { const e = E(); if (e.todoR) return; for (const id in e.ab) if (R.PAS[id]) { delete e.ab[id]; e.pas[id] = e.pas[id] || 2; } e.vend = {}; e.tent = []; e.pres = null; if (e.reto) e.reto = null; if (e.giro) e.giro.j = null; if (e.chat) e.chat.p = null; m.recalcular(); };
+  R.recoge = () => { if (E().todoR) return; if (R.enPu()) R.vuelvePu(); const e = E(); e.mk.pon = 0; for (const id in e.ab) if (R.PAS[id]) { delete e.ab[id]; e.pas[id] = e.pas[id] || (NUEVAS.includes(id) ? 1 : 2); } e.vend = {}; e.tent = []; e.pres = null; if (e.reto) e.reto = null; if (e.giro) e.giro.j = null; if (e.chat) e.chat.p = null; m.recalcular(); };
   R.ponTodo = si => { const e = E(); e.todoR = si ? 1 : 0; if (si) { for (const id in e.pas) if (id !== 'chat') e.ab[id] = 2; e.ofp = {}; m.recalcular(); } else R.recoge(); };
   m.extra({ nueva: () => ({ pas: {}, ofp: {}, ofT: 0, todoR: 0, pasV: 0 }), revive: e => { for (const id in e.ofp) e.ofp[id] = D(e.ofp[id]); }, cierra() { E().ofp = {}; E().ofT = E().t + 60; },
     efectos(ap) { const e = E(); if (!e.pas) return; for (const id in e.pas) if (e.pas[id] === 1 && R.PAS[id]) { const k = R.PAS[id][2]; ap([k, DA[k]]); } },
-    tic() { const e = E(); if (R.sinCola) return; if (!e.pasV) { e.pasV = 1; R.recoge(); const n = R.nPas(); if (n) avisar('recogido', n); } if (e.todoR || e.t < e.ofT || !(e.media > 0)) return; if (Object.keys(e.ofp).length >= TOPE) { e.ofT = e.t + 10; return; } const id = siguiente(); if (!id) { e.ofT = e.t + 20; return; } e.ofp[id] = redondo(D(e.media).mul(45 + 25 * Object.keys(e.ofp).length).max(50)); e.ofT = e.t + ESP; } });
+    tic() { const e = E(); if (R.sinCola) return; if (e.pasV < 2) { const a = R.nPas(); e.pasV = 2; R.recoge(); const n = R.nPas() - a; if (n) avisar('recogido', n); return; } if (e.todoR || e.t < e.ofT || !(e.media > 0)) return; if (Object.keys(e.ofp).length >= TOPE) { e.ofT = e.t + 10; return; } const id = siguiente(); if (!id) { e.ofT = e.t + 20; return; } e.ofp[id] = redondo(D(e.media).mul(45 + 25 * Object.keys(e.ofp).length).max(50)); e.ofT = e.t + ESP; } });
 })();

@@ -274,7 +274,7 @@ var UI = (function () {
     ventana(`<h2>Ha pasado una cosa</h2><div class="intro">${S.img('manos', 96)}<div><p>El Generador de Manos tenía que dibujar manos. Le han salido <b>patas de gallina</b>. Se las ha puesto al edificio.</p><p>La torre se ha levantado, ha dado una vuelta a la manzana y ha vuelto contentísima.</p><p>Ahora podéis <b>mudaros a otros sitios</b>. Algunos existen.</p></div></div><div class="fila"><button class="boton prim" data-a="mapa">¿Adónde vamos?</button><button class="boton" data-a="cerrar">Luego</button></div>`);
   }
   function estropear() { // lo que ha roto el botón, en clases del cuerpo de la página
-    const n = m.E.bot.n; for (let i = 1; i <= 12; i++) document.body.classList.toggle('mal' + i, n >= i && !(aj.quieto && (i === 1 || i === 4))); ESCENA.males = n;
+    const n = RARO.hayBoton() ? m.E.bot.n : 0; for (let i = 1; i <= 12; i++) document.body.classList.toggle('mal' + i, n >= i && !(aj.quieto && (i === 1 || i === 4))); ESCENA.males = n;
     if (n >= 8 && !estropear.p) { const c = document.createElement('canvas'), s = S.lienzo('palomas'); c.width = c.height = 32; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(s, 0, 0, 32, 32); estropear.p = 1; document.body.style.setProperty('--paloma', `url(${c.toDataURL()}) 4 4, auto`); }
   }
   let malN = -1;
@@ -389,7 +389,7 @@ var UI = (function () {
   const tumbas = () => { const t = m.E.tum; return t.length ? `<h3>Aquí yacen tus empresas (${m.E.tumN})</h3><div class="tumbas">${t.slice(0, 9).map(q => `<div class="tumba" data-k="t${q.n}" data-tip="${esct(q.m ? `Su mejor juego: ${q.m} (${q.no}). ` : '')}${esct(RARO.EPI[q.e])}"><b>${esct(RARO.nombreE(q.n))}</b><small>Vivió ${dur(q.d)}</small><small>${num(q.j)} juegos</small><small>${eur(q.g)}</small></div>`).join('')}</div>` : ''; };
   function pintar() {
     morph($('#cab'), cabecera()); morph($('#estudio'), estudio()); morph($('#escribir'), escribir()); morph($('#pests'), pestanas()); $('#panel').dataset.t = tab; morph($('#panel'), P[tab]() + (tab === 'pivotar' ? tumbas() : tab === 'logros' ? expediente() : '')); morph($('#suceso'), suceso()); morph($('#resena'), resenaH());
-    if (m.E.bot.n !== malN) { malN = m.E.bot.n; estropear(); }
+    if ((RARO.hayBoton() ? m.E.bot.n : 0) !== malN) { malN = RARO.hayBoton() ? m.E.bot.n : 0; estropear(); }
     { const d = $('#arbol'); d.hidden = !arbolA; if (arbolA) morph(d, arbolH()); }
     { const d = $('#dentro'), si = DENTRO.abierto && m.E.den; d.hidden = !si; if (si) DENTRO.pon(d, morph, num); }
     U.pinta(); document.body.dataset.vista = movil; tip();

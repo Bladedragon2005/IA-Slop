@@ -49,4 +49,4 @@ El aspecto por defecto es «Cuaderno» y se genera con `npm run estilo` (`herram
 
 ## Minijuegos y mejoras de oficina
 
-Por defecto se juegan 18 rarezas (`JUEGAN` en `src/pasivas.js`, más las mudanzas y la puerta) y las otras 89 son mejoras de un solo pago que funcionan solas. En Ajustes, «Todos los minijuegos» las vuelve a abrir. Para cambiar una de sitio, muévela entre `JUEGAN` y `PASIVAS`.
+Por defecto se juegan 9 rarezas (`JUEGAN` en `src/pasivas.js`, más las mudanzas y la puerta) y las otras 98 son mejoras de un solo pago que funcionan solas. En Ajustes, «Todos los minijuegos» las vuelve a abrir. Para cambiar una de sitio, muévela entre `JUEGAN` y `PASIVAS`.
