@@ -80,3 +80,8 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 3. Siete sucesos más en la torre: ballena, globos, apagón, croqueta gigante, otro jugador, piezas y un paquete
 - [x] 4. La silla 501: doce cerraduras repartidas por todo el juego y un final
 - [x] 5. El menú del día: tres recados diarios y una tarjeta de sellos que no caduca
+
+## Novena lista
+
+- [x] 1. Fusiones y adquisiciones: empresas que caen en una caja y se fusionan (Suika)
+- [x] 2. Karaoke del viernes: seis canciones a cuatro teclas

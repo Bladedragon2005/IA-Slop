@@ -70,5 +70,5 @@ var SONIDO = (function () {
   }
   function vol(a, b) { vM = a; vE = b; if (gM) { gM.gain.value = a * a * 1.2; gE.gain.value = b * b * 1.4; } }
   setInterval(musica, 120);
-  return { clima(n, a, l) { clima.noche = n; clima.alto = a; clima.lug = l; }, abrir, fx, vol, patron(p) { if (!!p !== !!pat && ac) { prox = ac.currentTime + 0.1; paso = 0; cola = []; } pat = p; }, pasoR() { if (!ac || !pat) return -1; let q = -1; for (const [t, s] of cola) if (t <= ac.currentTime) q = s; return q; }, prueba(i, s, p) { if (ac && ac.state === 'running' && p[i][s] && !pat) una(gE, ac.currentTime, i, s); }, dormir(b) { if (ac) b ? ac.suspend() : ac.resume(); } };
+  return { nota(tp, n, d, g, fin) { if (ac && vE > 0 && ac.state === 'running') nota(gE, tp, n, ac.currentTime, d, g, fin); }, calla(b) { if (gM) gM.gain.value = b ? 0 : vM * vM * 1.2; }, clima(n, a, l) { clima.noche = n; clima.alto = a; clima.lug = l; }, abrir, fx, vol, patron(p) { if (!!p !== !!pat && ac) { prox = ac.currentTime + 0.1; paso = 0; cola = []; } pat = p; }, pasoR() { if (!ac || !pat) return -1; let q = -1; for (const [t, s] of cola) if (t <= ac.currentTime) q = s; return q; }, prueba(i, s, p) { if (ac && ac.state === 'running' && p[i][s] && !pat) una(gE, ac.currentTime, i, s); }, dormir(b) { if (ac) b ? ac.suspend() : ac.resume(); } };
 })();

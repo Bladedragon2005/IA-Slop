@@ -1,0 +1,29 @@
+// Fusiones y adquisiciones: empresas que caen en una caja y, si son iguales, se fusionan. Y el karaoke del viernes
+(() => {
+  const m = MOTOR, { az } = m.kit, R = RARO, E = () => m.E, F = () => E().fus;
+  R.CJW = 150; R.CJH = 184; R.CJL = 34; // caja por dentro y altura de la raya
+  R.FUS = [['Becario con portátil', 7], ['Dos amigos', 10], ['Garaje', 13], ['Startup', 17], ['Unicornio', 21], ['Consultora', 26], ['Banco', 31], ['Multinacional', 37], ['Monopolio', 44], ['La Empresa', 52]].map(([n, r]) => ({ n, r }));
+  const nueva = () => ({ b: [], pt: 0, s: 0, q: 0, max: 0 }), sale = () => { const r = az(); return r < 0.36 ? 0 : r < 0.66 ? 1 : r < 0.88 ? 2 : 3; };
+  R.hayFus = () => E().st.juegos >= 150 && E().st.pivotes >= 1; R.multFus = () => (1 + 0.08 * F().max) * Math.pow(1.15, Math.min(20, F().z));
+  // cada bola es [tamaño, x, y, x anterior, y anterior, segundos por encima de la raya]
+  R.soltarF = x => { const p = F().p; if (p.q > 0) return false; const r = R.FUS[p.s].r; x = Math.max(r, Math.min(R.CJW - r, x)) + (az() - 0.5) * 0.4; p.b.push([p.s, x, 12, x, 11, 0]); p.s = p.g; p.g = sale(); p.q = 0.55; F().n++; return true; };
+  const H = 1 / 60; let resto = 0;
+  function sub(ev) { const p = F().p, b = p.b; p.q -= H;
+    for (const o of b) { const vx = (o[1] - o[3]) * 0.985, vy = Math.min(5, (o[2] - o[4]) * 0.995 + 0.16); o[3] = o[1]; o[4] = o[2]; o[1] += vx; o[2] += vy; }
+    for (let k = 0; k < 5; k++) { for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) { const A = b[i], B = b[j], s = R.FUS[A[0]].r + R.FUS[B[0]].r; let dx = B[1] - A[1], dy = B[2] - A[2], d = dx * dx + dy * dy; if (d >= s * s) continue; d = Math.sqrt(d) || 0.01;
+          if (A[0] === B[0]) { b.splice(j, 1); b.splice(i, 1); const n = A[0] + 1, x = (A[1] + B[1]) / 2, y = (A[2] + B[2]) / 2, S = F(); p.pt += (n + 1) * (n + 2) / 2; S.fu++; if (n >= R.FUS.length) { S.z++; p.pt += 200; m.recalcular(); ev.push({ t: 'estado', x, y }); return; } b.push([n, x, y, x, y, 0]); p.max = Math.max(p.max, n); if (n > S.max) { S.max = n; m.recalcular(); ev.push({ t: 'nueva', n, x, y }); } else ev.push({ t: 'une', n, x, y }); return; }
+          const ma = R.FUS[A[0]].r ** 2, mb = R.FUS[B[0]].r ** 2, q = (s - d) / d * 0.8, fa = mb / (ma + mb), fb = 1 - fa; A[1] -= dx * q * fa; A[2] -= dy * q * fa; B[1] += dx * q * fb; B[2] += dy * q * fb; }
+      for (const o of b) { const r = R.FUS[o[0]].r; if (o[1] < r) o[1] = r; if (o[1] > R.CJW - r) o[1] = R.CJW - r; if (o[2] > R.CJH - r) { o[2] = R.CJH - r; o[3] += (o[1] - o[3]) * 0.15; } } }
+    for (const o of b) { o[5] = o[2] - R.FUS[o[0]].r < R.CJL ? o[5] + H : 0; if (o[5] > 2.2) { ev.push(R.cerrarF()); return; } } }
+  R.cerrarF = () => { const S = F(), p = S.p, rec = p.pt > S.rec, seg = Math.min(1800, p.pt * 1.5); if (rec) S.rec = p.pt; S.pa++; const g = m.kit.D(E().media).mul(seg); m.kit.ingresar(g); S.p = nueva(); S.p.g = sale(); return { t: 'fin', pt: p.pt, rec, g }; };
+  R.pasoF = dt => { const ev = []; resto = Math.min(0.1, resto + dt); while (resto >= H) { resto -= H; sub(ev); } return ev; };
+  R.mejorF = () => { const p = F().p, r = R.FUS[p.s].r; let bx = r, bv = -1e9; for (let x = r; x <= R.CJW - r; x += 6) { let y = R.CJH - r, d = null; for (const o of p.b) { const s = r + R.FUS[o[0]].r, dx = Math.abs(o[1] - x); if (dx < s) { const h = o[2] - Math.sqrt(s * s - dx * dx); if (h < y) { y = h; d = o; } } } const v = y * 0.6 + (d ? d[0] === p.s ? 120 : -6 * Math.abs(d[0] - p.s) : 0) + az() * 4; if (v > bv) { bv = v; bx = x; } } return bx; };
+
+  // karaoke: seis canciones que se componen solas a partir de una semilla
+  R.CANC = [['Compila, corazón', 92, 0.34, 'Balada. Trata de un punto y coma'], ['El becario y la impresora', 104, 0.42, 'Basada en hechos reales'], ['Reunión que pudo ser un correo', 112, 0.5, 'Dura lo que dura. Se nota'], ['Mi jefa es una paloma', 122, 0.58, 'Rumba. Se prohíbe tirar migas'], ['Se me ha caído el servidor', 134, 0.66, 'Metal melódico de oficina'], ['Quinientos', 146, 0.74, 'La cantan todos. No cabe nadie más']].map(([n, v, d, t]) => ({ n, v, d, t }));
+  const ESC = [60, 62, 64, 67, 69, 72, 74, 76]; R.canc = i => { const c = R.CANC[i], b = 30 / c.v, l = []; let s = 977 + i * 3571, q = 3; const a = () => (s = s * 16807 % 2147483647) / 2147483647, fr = Array.from({ length: 16 }, (_, k) => k % 4 === 0 ? a() < 0.95 : a() < c.d * (k & 1 ? 0.55 : 1.1)); for (let k = 0; k < 96; k++) { if (!fr[k % 16] && !(k > 64 && a() < c.d * 0.25)) continue; q = Math.max(0, Math.min(7, q + Math.floor(a() * 5) - 2)); let ca = q >> 1; const u = l[l.length - 1]; if (u && u.c === ca && k * b - u.t < 0.2) ca = (ca + 1) % 4; l.push({ t: k * b, c: ca, n: ESC[q] }); if (i > 2 && k % 16 === 0) l.push({ t: k * b, c: (ca + 2) % 4, n: ESC[q] - 12 }); } return { l, b, fin: 96 * b }; };
+  R.abK = i => i === 0 || (E().kar.b[i - 1] || 0) >= 50; R.estK = i => { const p = E().kar.b[i] || 0; return p >= 95 ? 3 : p >= 80 ? 2 : p >= 50 ? 1 : 0; }; R.totK = () => R.CANC.reduce((a, c, i) => a + R.estK(i), 0); R.hayKar = () => E().st.juegos >= 260 && E().st.pivotes >= 1; R.multKar = () => 1 + 0.08 * R.totK();
+  R.finK = (i, p) => { if (!R.CANC[i] || !R.abK(i)) return null; const K = E().kar, a = R.estK(i); p = Math.max(0, Math.min(100, Math.round(p))); K.n++; const rec = p > (K.b[i] || 0); if (rec) K.b[i] = p; const g = E().mediaId * p * (rec ? 2 : 0.6); E().id += g; m.recalcular(); return { p, rec, g, e: R.estK(i), mas: R.estK(i) - a }; };
+  m.extra({ nueva: () => ({ fus: { max: 0, rec: 0, z: 0, n: 0, fu: 0, pa: 0, p: { ...nueva(), g: 1 } }, kar: { n: 0, b: {} } }), efectos(ap) { if (F().max) ap(['venta', R.multFus()]); if (R.totK()) ap(['fans', R.multKar()]); } });
+  const d = { id: 'fusion', n: 'Que Borja firme las fusiones sin leerlas', de: 'empresas soltadas', uso: e => e.fus.n, meta: 150, haz: () => { R.soltarF(R.mejorF()); for (let i = 0; i < 20; i++) R.pasoF(0.1); } }; R.DELEGA.push(d); R.DEL.fusion = d;
+})();
