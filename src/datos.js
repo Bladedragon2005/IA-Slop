@@ -329,8 +329,8 @@ DATOS.chispas = [
   { id: 'c_precio', n: 'Economía de escala', d: 'Cada IA encarece la siguiente un 13 % en vez de un 15 %.', c: 26, ef: ['crec', 0.02], req: ['c_venta'] },
   { id: 'c_linea', n: 'Sexto equipo', d: 'Un equipo más.', c: 42, ef: ['linea', 1], req: ['c_gente'] },
   { id: 'c_reto', n: 'Dos palabras de moda', d: 'Los premios de las palabras de moda cuentan el doble de niveles.', c: 60, ef: ['doblereto', 1], req: ['c_precio'] },
-  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 2500, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
-  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 3300, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
+  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 3200, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
+  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 4300, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
 ];
 // Lo que dice tu gente cuando pasea por la torre
 DATOS.frases = {
@@ -480,7 +480,7 @@ DATOS.logros = [
   ['Adiós a todo', 'Convierte ocho etapas del universo.', ['rar', 'uni', 8]],
   ['Compromiso', 'Pulsa la vaca 3 veces.', ['rar', 'vaca', 3]],
   ['Tecnología punta', 'Suelda 5 chips.', ['rar', 'chips', 5]],
-  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 74]],
+  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 75]],
   ['Lo he visto con mis ojos', 'Resuelve 6 sucesos distintos.', ['rar', 'sucesos', 6]],
   ['Álbum completo', 'Resuelve los 23 sucesos.', ['rar', 'sucesos', 23]],
   ['Aprendizaje automático', 'Que la IA de verdad sepa 150 palabras.', ['rar', 'palabras', 150]],
@@ -586,6 +586,10 @@ DATOS.logros = [
   ['El país entero en casa', 'Acaba una temporada de la telenovela con un 65 % de audiencia.', ['rar', 'novr', 65]],
   ['Hoy no me puedo levantar del sofá', 'Consigue 6 temporadas premiadas.', ['rar', 'novp', 6]],
   ['Lo sabía desde el principio', 'Cierra un cabo suelto de hace ocho capítulos.', ['rar', 'novv', 8]],
+  ['Hola, mundo', 'Supera 3 niveles del becario programable.', ['rar', 'becn', 3]],
+  ['Recursividad', 'Supera 15 niveles del becario programable.', ['rar', 'becn', 15]],
+  ['Quince años de experiencia', 'Supera 40 niveles del becario programable.', ['rar', 'becn', 40]],
+  ['Código limpio', 'Resuelve 10 niveles del becario con una solución elegante.', ['rar', 'bece', 10]],
   ['Ropa de cuadros', 'Completa 3 hoyos de minigolf.', ['rar', 'hoyos', 3]],
   ['Hoyo en uno', 'Mete la bola de un golpe.', ['rar', 'hoyos1', 1]],
   ['Reunión en el hoyo 18', 'Completa los 18 hoyos.', ['rar', 'hoyos', 18]],
