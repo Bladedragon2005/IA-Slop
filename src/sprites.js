@@ -31,6 +31,8 @@ var SPR = (function () {
     mantai: '............/.rrrrrrrrrr./.ryrryrryrr./.rrrrrrrrrr./.rwwwwwwwwr./.rrrrrrrrrr./.ryrryrryrr./.rrrrrrrrrr./.rwwwwwwwwr./.rrrrrrrrrr./.y.y.y.y.y../............',
     croqu: '............/......mmmm../....mmccccm./...mccocccm./..mccccccom./.mcoccccccm./.mccccoccm../.mccccccm.../.mcocccm..../..mmmmm...../............/............',
     prueb: '............/kkkkkkkkkkkk/kttttttttttk/ktwwwwwwwwtk/ktwwwwwwnwtk/ktwwwwwnnwtk/ktwnwwnnwwtk/ktwnnnnwwwtk/ktwwnnwwwwtk/kttttttttttk/kkkkkkkkkkkk/...kkkkkk...',
+    reacaf: '..w...w...../...w...w..../..w...w...../kkkkkkkkkkk./krrrrrrrrrkk/krryyyyyrrkk/krrykykyrrk./krryykyyrrkk/krrykykyrrkk/krryyyyyrrk./krrrrrrrrrk./kkkkkkkkkkk.',
+    basura2: '....dddd..../..dddddddd../.kkkkkkkkkk./............/.gggggggggg./.gdggdggdgg./.gdggdggdgg./.gdggdggdgg./.gdggdggdgg./.gdggdggdgg./.gggggggggg./..gggggggg..',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',

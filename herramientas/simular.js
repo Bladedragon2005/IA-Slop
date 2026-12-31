@@ -57,6 +57,7 @@ while (m.E.t < horas * 3600) {
   if (E.ab.uvas && Math.random() < 0.01) RARO.DEL.uvas.haz();
   if (E.ab.impresora && Math.random() < 0.05) RARO.DEL.impresora.haz();
   if (E.ab.calidad && Math.random() < 0.003) RARO.DEL.calidad.haz();
+  if (E.ab.reactor && Math.random() < 0.05) RARO.DEL.reactor.haz();
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }

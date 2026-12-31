@@ -125,3 +125,10 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 13. Las campanadas: cuartos que engañan, doce uvas que a veces no lo son y fuegos artificiales sobre la torre
 - [x] 14. La impresora: doce síntomas, doce remedios sin lógica, un manual que se rellena y notas pegadas que arreglan solas
 - [x] 15. Control de calidad: doce minijuegos de segundos, uno por género, con la portada, el tema y los bugs de tus juegos
+
+## Decimotercera lista
+
+- [x] 1. Dieciséis cuartitos nuevos en el segundo sótano, ya son 32
+- [x] 2. El reactor de café: tablero de piezas que dan energía y calor (a lo Reactor Incremental), con explosiones en cadena
+- [ ] 3. La telenovela de la oficina: capítulos con giros que eliges tú
+- [ ] 4. El plató de la sección Imposible: un hotel de ventanas donde duermen los bugs
