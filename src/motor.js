@@ -85,7 +85,7 @@ var MOTOR = (function () {
     for (const n of F.chispas) for (let i = 0, l = n.inf ? E.ch[n.id] || 0 : E.ch[n.id] ? 1 : 0; i < l; i++) ap(n.ef);
     for (const p of F.palabras) for (let i = 0, l = nivelPal(p.id) * (M.doblereto ? 2 : 1); i < l; i++) ap(p.ef);
     for (const n of F.habilidades) if (E.hab[n.id]) { ap(n.ef); if (n.k) M.cla[n.k] = 1; }
-    for (const o of EXT) if (o.efectos) o.efectos(ap);
+    for (const o of EXT) if (o.efectos && (o.uni || !E.mvs || !E.mvs.v)) o.efectos(ap); // en otro universo solo valen sus leyes
     { const l = lugar(); if (l) l.ef.forEach(ap); for (const q of F.lugares) for (let i = 0; i < postal(q.id).n; i++) { ap(q.pr); ap(q.pr2); } }
     { const s = socio(); if (s) { ap(s.ef); ap(s.pega); } }
     if (E.palabra === 'artesanal') M.ia.propia = (M.ia.propia || 1) * 25;
@@ -454,7 +454,7 @@ var MOTOR = (function () {
     dt *= M.tiempo;
     E.t += dt;
     if (E.buffs.length) E.buffs = E.buffs.filter(b => b.fin > E.t);
-    if (E.den) ticD(dt); else if (E.st.juegos >= 60 && E.st.notaMax >= 80) abrirDentro();
+    if (E.den) ticD(dt); else if (E.st.juegos >= 60 && E.st.notaMax >= 80 && !(E.mvs && E.mvs.v)) abrirDentro();
     if (E.viaje && E.t >= E.viaje.fin) llegar();
     if (E.lugar === 'lunes') { const r = enReunion(); E.reu += dt; if (E.reu > 54) { E.reu = 0; sella('lunes', 1); } if (enReunion() !== r) avisar('reunion', !r); }
     if (E.lugar === 'vaca' && E.t >= E.proxMuu) { E.proxMuu = E.t + 40; const c = soltarPanza(2.2); sella('vaca', 1); avisar('muu', c); }
@@ -538,11 +538,15 @@ var MOTOR = (function () {
     if (e.suceso && e.suceso.fin === 'INF') e.suceso.fin = Infinity;
     E = e; vendido = D(0); idJuegos = 0; recalcular();
   }
+  // guarda aparte todo lo de esta empresa (para irse a otro universo) y lo vuelve a poner tal como estaba
+  const CASA = ['slop', 'slopT', 'sl', 'chis', 'chisT', 'ch', 'pal', 'hab', 'den', 'vit', 'postal', 'lugar', 'viaje', 'trofeos', 'suceso', 'proxSuceso', 'media', 'mediaId', 'combos', 'asig'];
+  function aparta() { const o = {}; for (const k of [...Object.keys(empresa()), ...CASA]) o[k] = E[k]; return JSON.stringify(o, (k, v) => v === Infinity ? 'INF' : v); }
+  function repone(txt, seg) { const c = JSON.parse(txt), o = Object.assign(JSON.parse(serializar()), c); if (o.ano) o.ano.fin += seg; o.t0 += seg; o.proxSuceso += seg; for (const b of o.buffs) if (b.fin !== 'INF') b.fin += seg; if (o.viaje) o.viaje.fin += seg; cargar(JSON.stringify(o)); }
   function empezar() { E = nueva(); vendido = D(0); idJuegos = 0; recalcular(); }
   empezar();
 
   return { extra, kit: { D, az: () => az(), avisar: (a, b) => avisar(a, b), ingresar, elige: l => elige(l), titular: (g, t) => titular(g, t) }, get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
-    vetado, medir, mide: k => MIDE[k] ? MIDE[k](E) || 0 : 0, reiniciar, empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
+    vetado, medir, mide: k => MIDE[k] ? MIDE[k](E) || 0 : 0, reiniciar, empezar, cargar, serializar, aparta, repone, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
     generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, lugar, sella, postal, postales, abierto, metaPostal, mudar, rematar, dentroHay, empujeD, multD, costeD, prodD, clicD, puertaD, HAB, habNivel, habXp, habPuntos, habCerrada, habDisp, aprender, olvidar, tocarD, comprarD, bajarD, enReunion, notaVenta, VIAJE, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, avance, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();

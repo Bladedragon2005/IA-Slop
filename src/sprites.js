@@ -91,6 +91,7 @@ var SPR = (function () {
     eg_rumor: '..kkkkkkkk../.kwwwwwwwwk./kwwwwwwwwwwk/kwwkwwwwkwwk/kwwkwwwwkwwk/kwwwwwwwwwwk/kwwwkkkkwwwk/.kwwwwwwwwk./..kkkwwkkk../....kwk...../...okk..o.../..oo...oo...',
     eg_frito: '............/............/...kkkkkk.../.kkwwwwwwkk./kwwwwyyywwwk/kwwwyyyyywwk/kwwwykykywwk/kwwwyyyyywwk/.kwwwyyywwk./..kkwwwwkk../...o....o.../..oo...oo...',
     eg_tortilla: '............/............/............/..kkkkkkkk../.kyyoyyyoyk./kyykyyyykyyk/kyykyyyykyyk/koyyykkyyyok/kyyoyyyyoyyk/.kkkkkkkkkk./...o....o.../..oo...oo...',
+    portal: '...kkkkkk.../..kxxxxxxk../.kxeeeeeexk./.kxeiiiiexk./kxeiiwwiiexk/kxeiwwwwiexk/kxeiwwwwiexk/kxeiiwwiiexk/.kxeiiiiexk./.kxeeeeeexk./..kxxxxxxk../...kkkkkk...',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',

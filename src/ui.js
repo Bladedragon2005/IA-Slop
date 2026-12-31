@@ -21,7 +21,7 @@ var UI = (function () {
   const tarda = c => { const f = m.E.din.gte(c) ? 0 : new Decimal(c).sub(m.E.din).div(Math.max(1e-9, m.E.media)).toNumber(); return f ? 'Lo tendrás en ' + dur(f) : ''; };
 
   // ---------- morph ----------
-  let filtroT = null; const filtrado = h => { const p = document.body.classList; return filtroT && (p.contains('sin-e') || p.contains('sin-siete') || p.contains('reto-vocales')) ? h.replace(/(^|>)([^<>]+)/g, (a, b, c) => b + filtroT(c)) : h; };
+  let filtroT = null; const filtrado = h => { const p = document.body.classList; return filtroT && (p.contains('sin-e') || p.contains('sin-siete') || p.contains('reto-vocales') || p.contains('uni-txt')) ? h.replace(/(^|>)([^<>]+)/g, (a, b, c) => b + filtroT(c)) : h; };
   function morph(el, html) {
     html = filtrado(html); if (el._h === html) return; el._h = html; html = html.replace(/(\d) %/g, '$1\u00a0%').replace(/([\wñáéíóú+]) ×(?=\d)/g, '$1\u00a0×'); /* que el número no se quede solo en otra línea */ html = html.replace(/™(?=[^<>]*<)/g, '<sup>TM</sup>'); const t = document.createElement('template'); t.innerHTML = html; sinc(el, t.content);
   }
@@ -117,7 +117,7 @@ var UI = (function () {
     const E = m.E, libre = E.lineas.findIndex(p => !p), auto = m.M.auto.crear && E.aut.crear;
     let h = '';
     const ob = m.objetivo(); if (ob) { const ok = m.logro(ob[1]), av = !ok && m.avance(ob[1]); h += `<button class="caja objetivo ${ok ? 'ok' : ''}" data-k="obj" data-a="objetivo" ${ok ? '' : 'disabled'}>${S.img('diana', 32)}<span><small>${ok ? '¡Conseguido! Pulsa para cobrar' : 'Objetivo'}</small><b>${ob[0]}${av ? ` <small>${num(av[0])} de ${num(av[1])}</small>` : ''}</b><small class="prem">Premio: ${premioT(ob[2])}</small></span></button>`; }
-    h += U.espera();
+    h += (RARO.cajaPu ? RARO.cajaPu() : '') + U.espera();
     E.lineas.forEach((p, k) => { if (p) h += proyecto(p, k); else if (k === libre && !auto) h += mesa(k); else h += `<div class="caja vacio" data-k="v${k}">Equipo ${k + 1}: libre</div>`; });
     { const t = m.E.tent.length; if (t && E.tent.reduce((a, v) => a.add(v.c), new Decimal(0)).gt(E.media * 90)) h += `<button class="caja lugar" data-k="tent" data-a="tab" data-v="raro">${S.img('slop', 40)}<div><small>El slop está comiendo</small><b>Revienta sus tentáculos</b></div></button>`; }
     if (E.pres) h += presH();
