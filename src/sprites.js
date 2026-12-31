@@ -45,6 +45,7 @@ var SPR = (function () {
     hotelb: '............/.kkkkkkkkkk./.krwrwrwrwk./.kkkkkkkkkk./.kpypypypyk./.kppppppppk./.kpypypypyk./.kppppppppk./.kpypmmpypk./.kpppmmpppk./.kpppmmpppk./kkkkkkkkkkkk',
     gemel: '............/.k...k....../..k.k..k..k./.vvvvv..kk../vwvwvv.nnnn./vkvkvvnwnwnn/vvvvvvnknknn/.vvvv.nnnnnn/.k..k..nnnn./k....k.k..k./......k....k/............',
     fachi: 'ss..yyyy..ss/ss.yyyyyy.ss/ss.ckckcc.ss/so.cccccc.os/s.o.oooo.o.s/s..oooooo..s/s..oooooo..s/gggg.kk.gggg/ggggkk..gggg/dddd....dddd/ss.ss..ss.ss/ss.ss..ss.ss',
+    paletd: '.........oo./........omm./..xxxx.omm../.xxxxxxmm.../xxrrxxmmxx../xxrrxmmxxxx./xxxxwwxxbbx./xyyxwxxxbbx./xyyxxxxxxxx./.xxxnnxx..../..xxnnxx..../....xxx.....',
     golfi: '....krrr..../....krrrrr../....krrr..../....k......./....k......./....k......./....k..ww.../.nnnknwwwwn./nnnnnnwwwwnn/nnkkknnwwnnn/.nnkknnnnnn./..nnnnnnnn..',
     constel: 'pppppppppppp/pwppppppppwp/pplppppppypp/pppppplpyyyp/ppypllpplypp/pyyylpppplpp/ppyppppplppp/ppplpppplppp/pppplppypppp/ppppplyyyppp/ppwppppypppp/pppppppppppp',
     tubon: '....ssss..../...swwsss.../...swssss.../dddddddddddd/..gwyyyygd../..gwyyyygd../..gwywwygd../..gwywwygd../..gwyyyygd../dddddddddddd/...ssssss.../....ssss....',
@@ -255,7 +256,9 @@ var SPR = (function () {
   const img = (id, t, cl) => `<i class="px ${cl || ''}" style="width:${t || 28}px;height:${t || 28}px;background-image:url(${url(id)})"></i>`;
   // Los géneros 'granja' y la IA 'granja' comparten id: la IA usa granja_ia
   const ia = id => id === 'granja' ? 'granja_ia' : id;
-  return { T, cara, lienzo, fino, url, img, ia, persona };
+  // dibujo nuevo o cambiado en marcha (los que pinta quien juega)
+  const define = (id, g) => { if (T[id] === g) return; T[id] = g; delete finos[id]; delete urls[id]; for (const k in cache) if (k === id || k.startsWith(id + '#')) delete cache[k]; };
+  return { T, cara, lienzo, fino, url, img, ia, persona, define };
 })();
 
 // Letra diminuta de 3×5 para los carteles del edificio
@@ -277,7 +280,7 @@ var PORTADA = (function () {
   const mez = (a, b, f) => { const q = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = q(a), B = q(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * f)).join() + ')'; };
   const L = 88;
   function lienzo(j) { // 88×88: fondo tramado, escena, protagonista con sombra, el título de verdad y el sello de la nota
-    const k = [j.g, j.t, j.sem, j.nom].join(); if (cache[k]) return cache[k];
+    const mio = typeof RARO === 'object' && RARO.estrellaDj ? RARO.estrellaDj(j) : null, k = [j.g, j.t, j.sem, j.nom, mio ? mio + RARO.versionDj() : ''].join(); if (cache[k]) return cache[k];
     const c = document.createElement('canvas'); c.width = c.height = L; const x = c.getContext('2d'), r = az((j.sem % 2147483646) + 1), [a, b] = FON[j.t], R = (q, X, Y, w, h) => { x.fillStyle = q; x.fillRect(X | 0, Y | 0, w | 0, h | 0); };
     x.imageSmoothingEnabled = false; const est = Math.floor(r() * 6), cx = 30 + r() * 28, cy = 26 + r() * 14, BA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], tonos = [0, 0.25, 0.5, 0.75, 1].map(f => mez(a, b, f));
     for (let y = 0; y < 66; y++) for (let i = 0; i < L; i++) {
@@ -290,7 +293,7 @@ var PORTADA = (function () {
     else if (hz === 1) for (let i = 0; i < L; i += 9) { const h = 8 + Math.floor(r() * 22); R(osc, i, 66 - h, 8, h); for (let q = 3; q < h - 2; q += 5) R(a, i + 2 + (q % 2) * 3, 66 - h + q, 2, 2); }
     else if (hz === 2) { for (let y = 52; y < 66; y += 1) R((y - 52) % 4 < 2 ? osc : osc2, 0, y, L, 1); for (let i = -4; i < 9; i++) for (let y = 52; y < 66; y++) R(a, 44 + (i - 2) * (4 + (y - 52) * 1.3), y, 1, 1); }
     else for (let i = 0; i < 16; i++) { const X = r() * L, Y = r() * 60, t = r() < 0.3; R('#fff8ec', X, Y, 1, 1); if (t) { R('#fff8ec', X - 2, Y, 5, 1); R('#fff8ec', X, Y - 2, 1, 5); } }
-    const gira = r() < 0.5, S = 56, ox = 8 + r() * 14, oy = 4, he = SPR.fino(j.t), som = document.createElement('canvas'); som.width = som.height = 28; const sx = som.getContext('2d'); sx.drawImage(he, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = 'rgba(16,8,34,.45)'; sx.fillRect(0, 0, 28, 28);
+    const gira = r() < 0.5, S = 56, ox = 8 + r() * 14, oy = 4, he = SPR.fino(mio || j.t), som = document.createElement('canvas'); som.width = som.height = 28; const sx = som.getContext('2d'); sx.drawImage(he, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = 'rgba(16,8,34,.45)'; sx.fillRect(0, 0, 28, 28);
     x.save(); if (gira) { x.translate(L, 0); x.scale(-1, 1); } x.drawImage(som, ox + 4, oy + 5, S, S); x.drawImage(he, ox, oy, S, S); x.restore(); x.drawImage(som, gira ? 4 : L - 30, 40, 28, 28); x.drawImage(SPR.fino(j.g), gira ? 2 : L - 32, 37, 28, 28);
     // título
     const col = ['#ffdf6b', '#ff9cc7', '#a5e8ff', '#fff8ec', '#8df0a0'][Math.floor(r() * 5)]; R(PAL.k, 0, 65, L, 23); R(col, 0, 65, L, 1); const pal = String(j.nom || '').replace(/[«»()¿?¡!:]/g, '').split(' ').filter(Boolean), lin = ['']; for (const p of pal) { const q = lin[lin.length - 1]; if ((q + ' ' + p).trim().length <= 20) lin[lin.length - 1] = (q + ' ' + p).trim(); else if (lin.length < 2) lin.push(p); }

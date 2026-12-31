@@ -137,3 +137,6 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 7. El Hotel Bicho: huéspedes con manías que se afectan entre vecinos, obras y reseñas
 - [x] 8. Por la fachada: subir la torre por fuera a saltos, de la oficina a la barra de menús (a lo Doodle Jump)
 - [x] 9. Nueve hilos más en el corcho y veinte noticias que hablan de lo que haces en las rarezas
+- [x] 10. El rincón del dibujo: tus personajes a píxeles viven en la acera y protagonizan portadas
+- [ ] 11. Modo foto de la torre
+- [ ] 12. La ronda de inversión: combate de cartas contra inversores
