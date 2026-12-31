@@ -1,0 +1,23 @@
+// Carrera de sillas: cuesta abajo, sin frenos y con un extintor
+(() => {
+  const m = MOTOR, { az } = m.kit, R = RARO, E = () => m.E, S = () => E().sil; let g = null;
+  R.MEJS = [{ id: 'rue', n: 'Ruedas de gel', d: 'Más velocidad punta', ic: 'rueds' }, { id: 'gir', n: 'Zapatillas', d: 'Giras mejor', ic: 'zapat' }, { id: 'ext', n: 'Extintor', d: 'El empujón dura más', ic: 'extin' }, { id: 'cas', n: 'Casco de obra', d: 'Los golpes frenan menos', ic: 'casco' }];
+  R.TRAM = ['El pasillo largo', 'El aparcamiento', 'La autovía', 'El desierto', 'La Luna', 'El arcoíris']; R.TRL = 800;
+  R.haySil = () => E().st.juegos >= 220 && E().st.pivotes >= 1; R.enSil = () => g; R.nivS = i => S().m[i] || 0; R.costeS = i => Math.ceil(12 * Math.pow(1.34, R.nivS(i))); R.vmaxS = () => 58 + 4.5 * R.nivS(0); R.multSil = () => Math.pow(1.05, Math.min(S().max, 40));
+  R.subeS = i => { const c = R.costeS(i); if (!R.MEJS[i] || R.nivS(i) >= 15 || S().tor < c) return false; S().tor -= c; S().m[i]++; return true; };
+  R.curvaS = z => (Math.sin(z / 190) * 0.8 + Math.sin(z / 83 + 1.3) * 0.7 + Math.sin(z / 410 + 4) * 0.6) * Math.min(1, z / 250) * (0.7 + 0.05 * Math.min(8, z / R.TRL));
+  R.TICKS = k => 13.8 * Math.pow(0.957, k);
+  R.saleS = () => { if (g && !g.fin) return false; g = { z: 0, x: 0, v: 0, t: 22, k: 0, tb: 0, ex: 2, tor: 0, gol: 0, ad: 0, cosas: [], pr: 60, riv: [0, 1, 2, 3, 4].map(i => ({ z: 25 + i * 18, x: [-0.5, 0.5, 0, -0.6, 0.6][i], v: 0.72 + i * 0.035, i })), seg: 0, fin: 0 }; return true; };
+  const siembra = () => { while (g.pr < g.z + 330) { const k = g.pr / R.TRL, r = az(), x = [-0.62, 0, 0.62][Math.floor(az() * 3)]; if (r < 0.52) { g.cosas.push({ z: g.pr, x, t: 'mal', i: Math.floor(az() * 4) }); if (az() < 0.12 + k * 0.03) g.cosas.push({ z: g.pr, x: x > 0.3 ? -0.62 : x + 0.62, t: 'mal', i: Math.floor(az() * 4) }); } else if (r < 0.9) for (let i = 0; i < 4; i++) g.cosas.push({ z: g.pr + i * 7, x, t: 'tor' }); else g.cosas.push({ z: g.pr, x, t: 'ext' }); g.pr += Math.max(26, 52 - k * 1.5) + az() * 16; } };
+  // gi: -1, 0 o 1. Devuelve lo que ha pasado
+  R.pasoS = (dt, gi) => { const ev = []; if (!g || g.fin) return ev; g.seg += dt; siembra(); const vm = R.vmaxS() * (g.tb > 0 ? 1.45 : 1) * (Math.abs(g.x) > 1 ? 0.45 : 1); g.v += (vm - g.v) * Math.min(1, dt * (g.v > vm ? 2.2 : 0.75)); g.tb = Math.max(0, g.tb - dt); g.gol = Math.max(0, g.gol - dt); const f = g.v / 60, z0 = g.z; g.z += g.v * dt; g.x += gi * dt * (1.35 + 0.1 * R.nivS(1)) * Math.min(1, f) - R.curvaS(g.z) * dt * 0.42 * f; g.x = Math.max(-1.6, Math.min(1.6, g.x));
+    for (const c of g.cosas) if (!c.q && c.z > z0 - 1 && c.z <= g.z + 1.5 && Math.abs(c.x - g.x) < (c.t === 'mal' ? 0.27 : 0.34)) { c.q = 1; if (c.t === 'mal') { g.v *= 0.22 + 0.04 * R.nivS(3); g.gol = 0.5; g.tb = 0; ev.push('golpe'); } else if (c.t === 'tor') { g.tor++; ev.push('tor'); } else { g.ex = Math.min(5, g.ex + 1); ev.push('ext'); } }
+    g.cosas = g.cosas.filter(c => c.z > g.z - 4); for (const r of g.riv) { const de = r.z > z0; r.z += R.vmaxS() * r.v * (r.z < g.z - 60 ? 1.5 : 1) * dt; r.x += Math.sin(g.seg * 0.9 + r.i * 2) * dt * 0.25; if (de && r.z <= g.z) { if (Math.abs(r.x - g.x) < 0.24) { g.v *= 0.75; g.x += g.x > r.x ? 0.3 : -0.3; ev.push('roce'); } g.ad++; g.tor += 2; r.z = g.z + 150 + az() * 160; r.x = (az() - 0.5) * 1.3; r.v = 0.66 + az() * 0.16; ev.push('adelanta'); } }
+    if (g.z >= (g.k + 1) * R.TRL) { g.k++; g.t += R.TICKS(g.k); g.tor += 6 + g.k * 2; ev.push('meta'); } if ((g.t -= dt) <= 0) { g.t = 0; acaba(); ev.push('fin'); } return ev; };
+  R.turboS = () => { if (!g || g.fin || g.ex < 1 || g.tb > 0) return false; g.ex--; g.tb = 1.5 + 0.12 * R.nivS(2); return true; };
+  function acaba() { const s = S(), an = s.max; g.fin = 1; s.n++; s.tor += g.tor; s.ad += g.ad; s.rec = Math.max(s.rec, Math.floor(g.z)); s.max = Math.max(s.max, g.k); g.r = { m: Math.floor(g.z), k: g.k, tor: g.tor, mas: s.max - an, id: E().mediaId * (20 + g.k * 18) }; E().id += g.r.id; m.recalcular(); }
+  R.dejaS = () => { if (g && !g.fin) acaba(); const r = g && g.r; g = null; return r; };
+  // piloto automático para las pruebas
+  R.pilotoS = () => { const c = R.curvaS(g.z + g.v * 0.2) * 0.42 * g.v / 60, l = g.cosas.filter(q => !q.q && q.z > g.z + 1 && q.z < g.z + g.v * 1.1); let mj = 0, mv = -1e9; for (const x of [-0.62, 0, 0.62]) { let v = -Math.abs(x - g.x) * 1.5; for (const q of l) if (Math.abs(q.x - x) < 0.3) v += q.t === 'mal' ? -9 : 1; if (v > mv) { mv = v; mj = x; } } const d = mj - g.x + c * 0.25; return d > 0.06 ? 1 : d < -0.06 ? -1 : 0; };
+  m.extra({ nueva: () => (g = null, { sil: { n: 0, tor: 0, rec: 0, max: 0, ad: 0, m: [0, 0, 0, 0] } }), efectos(ap) { if (S().max) ap(['idmul', R.multSil()]); } });
+})();
