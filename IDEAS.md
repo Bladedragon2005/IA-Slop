@@ -59,3 +59,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. La asamblea de los 500: opiniones que se contagian, un megáfono y votaciones
 - [x] 3. Criadero de juegos: cruzar tus juegos, con genes, mutaciones y pedidos
 - [x] 4. Un segundo sótano dibujado, con un cuartito por máquina
+- [x] 5. Aspectos del panel que se ganan jugando, foto de la torre, expediente y aviso de lo que te espera
