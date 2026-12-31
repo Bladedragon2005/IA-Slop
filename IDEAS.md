@@ -160,3 +160,9 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 
 - [x] 1. El motín de la interfaz: ocho piezas de la pantalla que se rebelan; se negocia por turnos y se esquiva con el puntero (Undertale)
 - [x] 2. El cómic de la empresa: viñetas dibujadas con lo que ha pasado en tu partida
+
+## Decimoséptima lista
+
+- [x] 1. La videollamada: nueve cámaras con perros, gatos y bañeras, y mantener la seriedad hasta el final
+- [ ] 2. El táper del fondo de la nevera: algo vive ahí dentro y crece con las reglas del juego de la vida
+- [ ] 3. La conga de Navidad: una fila que crece por la oficina
