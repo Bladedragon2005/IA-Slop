@@ -2,6 +2,11 @@
 var PAL = { k: '#1b1526', w: '#fff8ec', g: '#a9b4bd', d: '#4d5866', r: '#f2545b', o: '#ff9a3d', y: '#ffdf6b', n: '#56c46a', t: '#22a39f', b: '#3f7fe0', s: '#a5e8ff', p: '#8656d1', l: '#cfb3ff', i: '#ff9cc7', m: '#94593a', c: '#f0b48a', e: '#5e3527', v: '#2f7d4a', x: '#b98363' };
 var SPR = (function () {
   const T = {
+    robo: '.....rr...../.....dd...../..gggggggg../..gbbggbbg../..gggggggg../r.gkkkkkkg.r/rrggyyyyggrr/r.gyygyyyg.r/..gyyygyyg../..gggggggg../..gg....gg../.ddd....ddd.',
+    punok: '............/...oo.oo..../..oooooooo../.oooooooooo./.okookookoo./.oooooooooo./.oooooooooo./..oooooooo../..rrrrrrrr../..rwrrrrrr../..rrrrrrrr../............',
+    persi: 'dddddddddddd/gggggggggggg/dwwwwwwwwwwd/gggggggggggg/dwwwwwwwwwwd/gggggggggggg/dwwwwwwwwwwd/gggggggggggg/..........d./..........d./..........rr/............',
+    cohet: '.....rr...../....rrrr..../...wwwwww.../...wbbbbw.../...wbbbbw.../...wwwwww.../..rwwggwwr../.rrwwggwwrr./.rr.dddd.rr./....yyyy..../....oyyo..../.....oo.....',
+    frego: '..........m./.........m../........m.../.......m..../......m...../.....m....../..rrrr....../..wwwwww..../.wwbwbwbw.../.wbwbwbwbw../wbwbwbwbwbw./.b..b..b..b.',
     arma: '.rr........./rrrr......../rrrrm......./.rr.mm....../......m...../......mm..../..gg.m....../.gddgmm...../gddddg...rr./.gddg..rrrrr/..gg...ddddd/dddddddddddd',
     ahams: '............/..o......o../.oooooooooo./.ooooooooow./.okoooookow./.oooopooooo./owwwwwwwwwwo/owwwwwwwwwwo/owwwwwwwwwwo/.oowwwwwwoo./..oooooooo../..p......p..',
     aventi: '...gggggg.../..gbbddbbg../.gbbbddbbbg./gbbbbddbbbbg/gbbbbddbbbbg/gddddyyddddg/gddddyyddddg/gbbbbddbbbbg/.gbbbddbbbg./..gbbddbbg../...gggggg.../....dddd....',

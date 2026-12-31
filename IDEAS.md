@@ -101,3 +101,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 
 - [x] 1. La clasificatoria: cinco contra cinco en tres calles, quince personajes propios, siete rangos y la Fotocopiadora Ancestral
 - [x] 2. El armatoste: veinte planos para que una bola tarde lo más posible en pulsar «Publicar» (Rube Goldberg)
+- [x] 3. La torre se levanta: un robot gigante llevado por votación contra ocho monstruos que vuelven más grandes

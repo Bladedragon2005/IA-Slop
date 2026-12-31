@@ -34,6 +34,6 @@
   R.cierraL = () => { if (!g || g.f === 'juega') return false; g = null; return true; };
   R.eligeSolo = () => { for (let r = 0; r < 5; r++) { const o = R.CAL[g.el[r]], l = R.CAMPL.filter(c => c.r === r); g.yo[r] = l.map(c => [c, R.maesL(c.id) * 0.05 + (g.ve[r] ? GANA[c.t] === o.t ? 1 : GANA[o.t] === c.t ? -1 : 0 : 0) + az() * 0.3]).sort((a, b) => b[1] - a[1])[0][0].id; } };
   R.mandaSolo = () => { if (g.dr.v && g.a[1].mu <= 0) return void (g.ja = 3); let b = 0, bv = -9; for (let c = 0; c < 3; c++) { const v = g.c[c].p + az() * 0.3 - (g.jb === c ? -0.2 : 0); if (v > bv) { bv = v; b = c; } } g.ja = b; };
-  m.extra({ nueva: () => ({ liga: { pl: 0, pm: 0, n: 0, v: 0, ra: 0, ma: {} } }), efectos(ap) { if (L().pm >= 100) ap(['fans', R.multLiga()]); } });
+  m.extra({ nueva: () => (g = null, { liga: { pl: 0, pm: 0, n: 0, v: 0, ra: 0, ma: {} } }), efectos(ap) { if (L().pm >= 100) ap(['fans', R.multLiga()]); } });
   const d = { id: 'liga', n: 'Que juegue Alberto, que dice que es su trabajo', de: 'partidas', uso: e => e.liga.n, meta: 12, haz: () => { if (!g) { if (az() < 0.1) { R.buscaL(); R.eligeSolo(); R.empiezaL(); } return; } if (g.f === 'elige') { R.eligeSolo(); return void R.empiezaL(); } if (g.f === 'fin') return void R.cierraL(); if (az() < 0.4) R.mandaSolo(); for (let i = 0; i < 20 && g.f === 'juega'; i++) R.pasoLiga(0.1); } }; R.DELEGA.push(d); R.DEL.liga = d;
 })();
