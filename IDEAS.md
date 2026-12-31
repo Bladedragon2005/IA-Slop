@@ -146,3 +146,9 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 1. La pizarra de ideas: juntar dos conceptos para descubrir otro, 144 en total (Little Alchemy, Infinite Craft)
 - [x] 2. La portería: revisar los papeles de quien quiere entrar, con normas absurdas que cambian cada día (Papers, Please)
 - [x] 3. El 32 de diciembre: un día que se repite y del que solo te llevas lo aprendido
+
+## Decimoquinta lista
+
+- [x] 1. El simulacro: gente que anda en línea recta y doce edificios de los que sacarla repartiendo oficios (Lemmings)
+- [ ] 2. La contraseña de Paloma: palabras de cinco letras en seis intentos (Wordle)
+- [ ] 3. El organigrama: juntar cargos iguales hasta lo más alto (2048)
