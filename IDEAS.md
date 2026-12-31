@@ -114,7 +114,7 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. La máquina del 87: una consola de verdad con carpetas, claves, módem, una serpiente y doce disquetes
 - [x] 3. El pinball de la torre: física propia a 240 pasos por segundo, ascensor, multibola y Paloma
 - [x] 4. El trastero: encajar muebles en 9 por 9, con grúa y con gatos que se cambian de sitio
-- [x] 5. Ocho cuartitos más en el segundo sótano y gente conocida que saluda en la planta 0
+- [x] 5. Dieciséis cuartitos más en el segundo sótano y gente conocida que saluda en la planta 0
 - [x] 6. El correo neumático: cápsulas por tubos de cristal, desvíos y gatos que llevan la contraria
 - [x] 7. El palmarés: cuatro copas en veinte juegos; la mejor es de cartón
 - [x] 8. Lo que sueña la IA: desenredar hilos entre estrellas y llenar un cielo de constelaciones dudosas
