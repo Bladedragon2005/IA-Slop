@@ -72,3 +72,8 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 1. Reunión con inversores: jugadas de cartas con diapositivas, veinte asesores y jefes con manías (Balatro)
 - [x] 2. El prompt maestro: una frase con presupuesto de tokens, 24 trozos y 18 combinaciones escondidas
 - [x] 3. El otro lado: la torre se da la vuelta y los números van hacia abajo, hasta el silencio
+
+## Octava lista
+
+- [x] 1. Reglas de la casa: programar el estudio con frases «si pasa esto, haz aquello» (Bitburner)
+- [x] 2. Defensa de la nota: oleadas de reseñas de una estrella (defensa de torres)
