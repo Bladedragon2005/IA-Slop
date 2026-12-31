@@ -46,3 +46,7 @@ La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar e
 ## Aspecto
 
 El aspecto por defecto es «Cuaderno» y se genera con `npm run estilo` (`herramientas/estilos/cuaderno.js` escribe `cuaderno.css`, con los marcos dibujados píxel a píxel). `herramientas/estilos/contraste.js partida.json` busca textos que se lean mal. Los aspectos oscuros siguen en Ajustes. La letra Pixelify Sans tiene licencia OFL.
+
+## Minijuegos y mejoras de oficina
+
+Por defecto se juegan 18 rarezas (`JUEGAN` en `src/pasivas.js`, más las mudanzas y la puerta) y las otras 89 son mejoras de un solo pago que funcionan solas. En Ajustes, «Todos los minijuegos» las vuelve a abrir. Para cambiar una de sitio, muévela entre `JUEGAN` y `PASIVAS`.

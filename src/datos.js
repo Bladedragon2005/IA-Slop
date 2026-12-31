@@ -329,8 +329,8 @@ DATOS.chispas = [
   { id: 'c_precio', n: 'Economía de escala', d: 'Cada IA encarece la siguiente un 13 % en vez de un 15 %.', c: 26, ef: ['crec', 0.02], req: ['c_venta'] },
   { id: 'c_linea', n: 'Sexto equipo', d: 'Un equipo más.', c: 42, ef: ['linea', 1], req: ['c_gente'] },
   { id: 'c_reto', n: 'Dos palabras de moda', d: 'Los premios de las palabras de moda cuentan el doble de niveles.', c: 60, ef: ['doblereto', 1], req: ['c_precio'] },
-  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 2900, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
-  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 3900, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
+  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 600, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
+  { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 900, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
 ];
 // Lo que dice tu gente cuando pasea por la torre
 DATOS.frases = {
@@ -352,7 +352,7 @@ DATOS.objetivos = [
   ['Vende humo en la bolsa con ganancia', ['pelotazos', 1], ['min', 4]], ['Pivota 3 veces', ['pivotes', 3], ['hype', 100]], ['Supera una palabra de moda', ['reto', 1], ['min', 8]], ['Contrata una IA que hace IAs', ['ia', 'iaia', 1], ['min', 5]], ['Saca un juego con 95 de nota', ['nota', 95], ['idmin', 10]],
   ['Llega a la Luna', ['ia', 'lunar', 1], ['min', 5]], ['Gana una gala', ['galas', 1], ['hype', 100]], ['Suma 6 niveles de palabras de moda', ['reto', 6], ['min', 10]], ['Convierte un planeta en cerebro', ['ia', 'cerebro', 1], ['min', 6]],
   ['Crea un universo', ['ia', 'universos', 1], ['min', 6]], ['Descubre 100 combinaciones', ['combos', 100], ['idmin', 20]], ['Alcanza La Singularidad™', ['ia', 'singular', 1], ['min', 10]], ['Abre la tapa', ['tapas', 1], ['min', 10]],
-  ['Suma 15 niveles de palabras de moda', ['reto', 15], ['min', 20]], ['Gana un juicio contra un gato', ['rar', 'gatosv', 1], ['min', 10]], ['Baja tres plantas a oscuras en el Sótano', ['rar', 'osc', 3], ['min', 10]], ['Llega a 500 de valor por minuto en la fábrica', ['rar', 'fab', 500], ['min', 12]], ['Llega al martes', ['rar', 'lunes', 1], ['min', 15]], ['Convierte tu escritorio en videojuegos', ['rar', 'uni', 1], ['min', 20]], ['Déjales firmar', ['final', 1], ['min', 30]]
+  ['Suma 15 niveles de palabras de moda', ['reto', 15], ['min', 20]], ['Gana una partida al ajedrez de oficina', ['rar', 'ajdv', 1], ['min', 10]], ['Cava 30 metros en el agujero', ['rar', 'hyom', 30], ['min', 10]], ['Vence a 3 monstruos con la torre de pie', ['rar', 'kaiju', 3], ['min', 12]], ['Sube 100 metros por la fachada', ['rar', 'facr', 100], ['min', 15]], ['Ten 40 mejoras de oficina', ['rar', 'pasn', 40], ['min', 20]], ['Déjales firmar', ['final', 1], ['min', 30]]
 ];
 
 // ---------- Manos levantadas ---------- lo que dice cada persona de los 500 cuando le haces caso
