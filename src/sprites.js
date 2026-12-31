@@ -2,6 +2,7 @@
 var PAL = { k: '#1b1526', w: '#fff8ec', g: '#a9b4bd', d: '#4d5866', r: '#f2545b', o: '#ff9a3d', y: '#ffdf6b', n: '#56c46a', t: '#22a39f', b: '#3f7fe0', s: '#a5e8ff', p: '#8656d1', l: '#cfb3ff', i: '#ff9cc7', m: '#94593a', c: '#f0b48a', e: '#5e3527', v: '#2f7d4a', x: '#b98363' };
 var SPR = (function () {
   const T = {
+    arenero: '....pp....../...pppp...../....yy....../....yy...oo./....yy...oo./mmmmmmmmmmmm/mbbbbybbbbbm/mbbbyyybbpbm/mbbyyyyyppbm/myyyyyyypppm/mmmmmmmmmmmm/mm........mm',
     tele: '..d......d../...d....d.../....d..d..../mmmmmmmmmmmm/msssssssmyym/mswwssssmmmm/mswsssssmoom/msssssssmmmm/mssssssbmddm/mmmmmmmmmmmm/..m......m../.mm......mm.',
     sillita: '....tttt..../...tttttt.../...tttttt.../...tttttt.../...tttttt.../....tttt..../.d...dd...d./.dttttttttd./...tttttt.../.....dd...../..dddddddd../.kk..kk..kk.',
     rueds: '............/....dddd..../...dggggd.../..dg....gd../.dg..yy..gd./.dg.yyyy.gd./.dg.yyyy.gd./.dg..yy..gd./..dg....gd../...dggggd.../....dddd..../............',

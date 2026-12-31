@@ -329,7 +329,7 @@ DATOS.chispas = [
   { id: 'c_precio', n: 'Economía de escala', d: 'Cada IA encarece la siguiente un 13 % en vez de un 15 %.', c: 26, ef: ['crec', 0.02], req: ['c_venta'] },
   { id: 'c_linea', n: 'Sexto equipo', d: 'Un equipo más.', c: 42, ef: ['linea', 1], req: ['c_gente'] },
   { id: 'c_reto', n: 'Dos palabras de moda', d: 'Los premios de las palabras de moda cuentan el doble de niveles.', c: 60, ef: ['doblereto', 1], req: ['c_precio'] },
-  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 1350, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
+  { id: 'c_firma', n: 'Dejarles firmar', d: 'Quitas tu nombre de los créditos y pones los de los 500.', c: 1600, ef: ['final', 1], req: ['c_linea', 'c_reto', 'c_tiempo'] },
   { id: 'c_ronda', n: 'Otra ronda de té', d: 'Todo el código ×3. Se puede repetir siempre: nadie dice que no.', c: 2100, inf: 1.6, ef: ['prod', 3], req: ['c_firma'] }
 ];
 // Lo que dice tu gente cuando pasea por la torre
@@ -480,7 +480,7 @@ DATOS.logros = [
   ['Adiós a todo', 'Convierte ocho etapas del universo.', ['rar', 'uni', 8]],
   ['Compromiso', 'Pulsa la vaca 3 veces.', ['rar', 'vaca', 3]],
   ['Tecnología punta', 'Suelda 5 chips.', ['rar', 'chips', 5]],
-  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 56]],
+  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 57]],
   ['Lo he visto con mis ojos', 'Resuelve 6 sucesos distintos.', ['rar', 'sucesos', 6]],
   ['Álbum completo', 'Resuelve los 23 sucesos.', ['rar', 'sucesos', 23]],
   ['Aprendizaje automático', 'Que la IA de verdad sepa 150 palabras.', ['rar', 'palabras', 150]],
@@ -532,6 +532,9 @@ DATOS.logros = [
   ['Doctorado en botones', 'Aprueba los 20 planos del armatoste.', ['rar', 'armat', 20]],
   ['Efecto mariposa', 'Una bola con 40 toques antes del botón.', ['rar', 'armar', 40]],
   ['Mejor que la oficina técnica', 'Iguala el récord de la oficina técnica en 5 planos.', ['rar', 'armac', 5]],
+  ['Química de recreo', 'Descubre 3 mezclas en el arenero.', ['rar', 'granos', 3]],
+  ['Todo reacciona', 'Descubre las 9 mezclas del arenero.', ['rar', 'granos', 9]],
+  ['Alquimia industrial', 'Una máquina que dé 200 de oro por minuto.', ['rar', 'orom', 200]],
   ['¿Has visto eso?', 'Pilla un momento en la tele.', ['rar', 'momentos', 1]],
   ['Un canal más de los que hay', 'Pilla los momentos de los ocho canales.', ['rar', 'momentos', 8]],
   ['Tienes buena cara', 'Salúdate en el canal 0.', ['rar', 'canalc', 1]],
