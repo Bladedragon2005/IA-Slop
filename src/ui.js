@@ -291,7 +291,7 @@ var UI = (function () {
       <div class="fila"><button class="boton" data-a="copiar">Copiar</button><button class="boton" data-a="cargar">Cargar</button><button class="boton malo" data-a="borrar">Borrar partida</button></div>
       ${pielesH()}
       <h3>El cartel de la azotea</h3><div class="fila"><input id="rotulo" maxlength="12" value="${esct(m.E.cartel.t)}" aria-label="Texto del cartel"><button class="boton" data-a="rotular">Poner</button></div><div class="neones">${RARO.NEON.map((c, i) => `<button style="background:${c}" data-a="neon" data-v="${i}" aria-label="Color ${i + 1}"></button>`).join('')}</div><div class="fila"><button class="boton" data-a="foto">Hacer una foto de la torre</button></div>
-      <h3>Teclas</h3><p class="texto">Espacio: escribir código. 1 a 0: pestañas. C: cerebro. U: mapa. B: directorio. J: disimular. D: la puerta. N: sorpréndeme. P: publicar. O: cobrar objetivo. M: comprar mejoras. Rueda o flechas sobre la torre: subir y bajar.</p>
+      <h3>Foto</h3><div class="fila"><button class="boton" data-a="foto">Hacer una foto de la torre</button></div><h3>Teclas</h3><p class="texto">Espacio: escribir código. 1 a 0: pestañas. C: cerebro. U: mapa. B: directorio. J: disimular. F: foto de la torre. D: la puerta. N: sorpréndeme. P: publicar. O: cobrar objetivo. M: comprar mejoras. Rueda o flechas sobre la torre: subir y bajar.</p>
       <button class="boton prim ancho" data-a="cerrar">Volver al juego</button>`);
   }
 
