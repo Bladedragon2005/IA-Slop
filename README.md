@@ -31,7 +31,7 @@ La partida se guarda sola en el navegador. En Ajustes se puede copiar y cargar e
 | `src/escena.js` | La torre |
 | `src/sonido.js` | Música y efectos sintetizados |
 | `src/ui.js` | Interfaz, teclas y guardado |
-| `src/raro*.js`, `sotano*.js`, `oficina.js`, `taller.js`, `sucesos.js` | Las rarezas. Cada una se enchufa al motor con `MOTOR.extra` |
+| `src/raro*.js`, `sotano*.js`, `oficina.js`, `taller.js`, `sucesos.js`, `ocio.js`, `quinta.js`, `guerra.js`, `sexta.js`, `septima.js`, `prompt.js`, `reves.js`, `octava.js` | Las rarezas. Cada una se enchufa al motor con `MOTOR.extra` |
 | `src/ui-*.js` | Sus paneles |
 | `src/apertura.js` | En qué orden se abren |
 
