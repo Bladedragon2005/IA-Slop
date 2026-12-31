@@ -118,3 +118,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 6. El correo neumático: cápsulas por tubos de cristal, desvíos y gatos que llevan la contraria
 - [x] 7. El palmarés: cuatro copas en veinte juegos; la mejor es de cartón
 - [x] 8. Lo que sueña la IA: desenredar hilos entre estrellas y llenar un cielo de constelaciones dudosas
+- [x] 9. Minigolf de oficina: dieciocho hoyos con ventiladores, slop, café, papeleras y ascensores
