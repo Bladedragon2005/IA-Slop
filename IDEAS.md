@@ -94,3 +94,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 
 - [x] 1. El pasillo B: laberintos en primera persona por debajo del sótano
 - [x] 2. Cuatro sucesos más: falta una textura, manifestación de IAs, una aleta en la acera y atasco de papel
+- [x] 3. Directorio de la torre: buscador de rarezas (tecla B) y casillas fijas a mano

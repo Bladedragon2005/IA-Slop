@@ -63,8 +63,12 @@ var UIRARO = u => {
     granboton() { const r = RARO.pulsar(); if (!r) return no(); if (r.pum != null) return; SONIDO.fx('mal'); brindis(r.mal, 'bug', 'largo'); estropear(); },
     pedir() { RARO.pedir(); }, pagar() { if (!RARO.pagar()) no(); }, pasar() { RARO.pasar(); },
   };
-  // lo que pide atención, para la columna izquierda
-  const espera = () => { const l = L.filter(r => r.hay(m.E) && (r.av && r.av(m.E) || m.E.ab[r.id] === 1)); return l.length ? `<div class="caja espera" data-k="espera"><small>Te esperan</small><div>${l.slice(0, 9).map(r => `<button data-k="${r.id}" data-a="ir" data-v="${r.id}" class="${m.E.ab[r.id] === 1 ? 'nuevo' : ''}" data-tip="${r.n}" aria-label="${r.n}">${S.img(r.ic, 28)}</button>`).join('')}</div></div>` : ''; };
+  RARO.irA = acciones.ir;
+  // lo que pide atención y lo que se ha dejado a mano, para la columna izquierda
+  const casilla = (r, av) => `<button data-k="${r.id}" data-a="ir" data-v="${r.id}" class="${m.E.ab[r.id] === 1 ? 'nuevo' : ''} ${av ? '' : 'mano9'}" data-tip="${r.n}" aria-label="${r.n}">${S.img(r.ic, 28)}</button>`;
+  const espera = () => {
+    const l = L.filter(r => r.hay(m.E)), F9 = (u.aj.fav || []).map(id => l.find(r => r.id === id)).filter(Boolean), q = r => r.av && r.av(m.E) || m.E.ab[r.id] === 1, av = l.filter(r => q(r) && !F9.includes(r)); if (!av.length && l.length < 6) return '';
+    return `<div class="caja espera" data-k="espera"><div class="fila"><small>${F9.length ? 'A mano' : av.length ? 'Te esperan' : 'Todo atendido'}</small>${l.length > 5 ? `<button class="mini2 direb" data-a="directorio" data-tip="Las ${l.length} rarezas en una lista (tecla B)">Directorio</button>` : ''}</div>${F9.length ? `<div data-k="fijas">${F9.map(r => casilla(r, q(r))).join('')}</div>${av.length ? '<small>Te esperan</small>' : ''}` : ''}${av.length ? `<div data-k="av">${av.slice(0, F9.length ? 5 : 10).map(r => casilla(r, true)).join('')}</div>` : ''}</div>`; };
   function evento(t, d) {
     for (const x of X) x.evento && x.evento(t, d);
     switch (t) {
