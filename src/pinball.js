@@ -32,7 +32,7 @@
       if (pa.on && Math.hypot(b.x - pa.x, b.y - 150) < 9 && !b.im) { b.vy = -Math.abs(b.vy) * 0.6 - 60; b.vx += (b.x - pa.x) * 6; b.im = 0.3; suma(750, 'pio', pa.x, 150); pa.on = Math.min(pa.on, 1.2); }
       if (!g.asc && g.b.length < 2 && !b.im && !b.car && Math.hypot(b.x - R.ASCP[0], b.y - R.ASCP[1]) < R.ASCP[2]) { b.q = 2; }
       g.pal.forEach((p, i) => { const [px, py] = R.PIVP[i], s = i ? -1 : 1, X = px + s * Math.cos(p.a) * LP, Y = py + Math.sin(p.a) * LP, w = p.w * s; choca(b, px, py, X, Y, 0.35, 2.6, (cx, cy) => -(cy - py) * w, cx => (cx - px) * w); });
-      if (Math.hypot(b.vx, b.vy) < 4 && !b.car) { b.par = (b.par || 0) + DT; if (b.par > 1.6 && b.y < 215) { b.vx += (az() - 0.5) * 90; b.vy -= 50; b.par = 0; } } else b.par = 0;
+      if (Math.hypot(b.vx, b.vy) < 4 && !b.car) { b.par = (b.par || 0) + DT; if (b.par > 1.6 && (b.y < 215 || !g.pal.some(p => p.on))) { b.vx += (az() - 0.5) * 90; b.vy -= 50; b.par = 0; } } else b.par = 0;
       if (!b.q && b.car && b.y > 239 && Math.abs(b.vy) < 6) b.vy = 0; if (b.y > 262) b.q = 1; }
     const c = g.b.find(b => b.q === 2); if (c) { c.q = 0; c.vx = c.vy = 0; g.b.splice(g.b.indexOf(c), 1); g.asc = { b: c, t: 0.9 }; g.pis++; P().mp = Math.max(P().mp, g.pis); suma(300 * (1 + 0.3 * niv(2)) * Math.min(12, g.pis), 'piso', R.ASCP[0], R.ASCP[1]); if (++g.multi >= 4 && !g.b.length) { g.multi = 0; for (let i = 0; i < 2; i++) g.b.push({ x: 60 + i * 26, y: 50, vx: i ? 40 : -40, vy: 0, car: 0, q: 0 }); P().mb++; g.sal = Math.max(g.sal, 8 + niv(1)); ev('multi'); } }
     for (const b of g.b.filter(o => o.q === 1)) { g.b.splice(g.b.indexOf(b), 1); if (g.sal > 0 && !g.falta) { g.b.push({ x: 147.5, y: 236, vx: 0, vy: -290 - az() * 40, car: 1, q: 0 }); ev('salva'); } else ev('cae'); }

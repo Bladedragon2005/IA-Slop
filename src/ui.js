@@ -246,7 +246,7 @@ var UI = (function () {
     const c = $('#brindis'), ult = c.lastElementChild;
     // varios logros seguidos comparten aviso en vez de tapar la torre
     if (ult && ic === 'trofeo' && ult.dataset.ic === 'trofeo' && txt.startsWith('Logro: ')) { const n = +(ult.dataset.n || 1) + 1; ult.dataset.n = n; ult.lastChild.textContent = n + ' logros, el último: ' + txt.slice(7); return; }
-    const d = document.createElement('div'); d.dataset.ic = ic || 'estrella'; d.className = 'brindis ' + (cl || ''); d.innerHTML = S.img(ic || 'estrella', 28) + '<span></span>'; d.lastChild.textContent = txt; if (ir) { d.dataset.a = 'ir'; d.dataset.v = ir; d.setAttribute('role', 'button'); } c.appendChild(d); while (c.children.length > 3) c.firstChild.remove(); setTimeout(() => d.remove(), cl === 'largo' ? 7000 : 4200);
+    const d = document.createElement('div'); d.dataset.ic = ic || 'estrella'; d.className = 'brindis ' + (cl || ''); d.innerHTML = S.img(ic || 'estrella', 28) + '<span></span>'; d.lastChild.textContent = txt; if (ir) { d.dataset.a = 'ir'; d.dataset.v = ir; d.setAttribute('role', 'button'); } c.appendChild(d); while (c.children.length > (innerWidth < 901 ? 2 : 3)) c.firstChild.remove(); setTimeout(() => d.remove(), cl === 'largo' ? 7000 : 4200);
   }
   let tick = null, tFin = 0; const ultN = [];
   function noticia() {
