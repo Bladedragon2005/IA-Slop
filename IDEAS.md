@@ -79,3 +79,4 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. Defensa de la nota: oleadas de reseñas de una estrella (defensa de torres)
 - [x] 3. Siete sucesos más en la torre: ballena, globos, apagón, croqueta gigante, otro jugador, piezas y un paquete
 - [x] 4. La silla 501: doce cerraduras repartidas por todo el juego y un final
+- [x] 5. El menú del día: tres recados diarios y una tarjeta de sellos que no caduca
