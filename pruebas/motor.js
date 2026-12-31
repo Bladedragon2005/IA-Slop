@@ -1,6 +1,7 @@
 // Comprobaciones rápidas de las reglas.  node pruebas/motor.js
 const assert = require('assert'), cargar = require('../herramientas/cargar');
 const { MOTOR: m, DATOS: F, RARO } = cargar(7), paso = (s, f) => { for (let i = 0; i < s * 4; i++) { m.tic(0.25); f && f(); } };
+RARO.sinCola = true; // las pruebas no esperan turno
 // contenido coherente
 for (const l of [F.ias, F.mejoras, F.id, F.slop, F.generos, F.temas, F.sucesos]) assert.equal(new Set(l.map(x => x.id)).size, l.length, 'ids repetidos');
 for (const n of F.id) for (const r of n.req || []) assert(m.INV[r], r); for (const n of F.slop) for (const r of n.req || []) assert(m.SL[r], r);
@@ -73,6 +74,8 @@ for (const v of F.logros.map(l => l[2]).concat(F.objetivos.map(o => o[1]))) { co
   assert(m.E.lun.v > 5); assert(m.E.lun.s > 0); assert(RARO.planear('reu', 1)); assert(m.E.her.n > 1); assert(m.E.gat.t > 500); m.E.gat.caj = 1e4; m.E.gat.ovi = 1e4; assert(RARO.construir('casa')); assert(RARO.mandar('caza', -1)); assert(!RARO.mandar('caza', -9)); m.E.gat.of = {}; m.E.gat.rat = 0; const n = m.E.gat.n; paso(60); assert(m.E.gat.n < n || n === 1); assert(RARO.asigG() <= m.E.gat.n);
   assert(RARO.bajarO()); m.cargar(m.serializar()); for (let i = 0; i < 4000 && m.E.osc.v; i++) RARO.moverO([1, -1, 23, -23][Math.floor(Math.random() * 4)]); assert(m.E.osc.v || m.E.osc.prox > m.E.t); RARO.salirO();
   assert(RARO.confiar(0, 1)); assert(!RARO.confiar(0, 1)); m.E.uni.dr = new D(1e50); paso(10); assert.equal(m.E.uni.fin, 1); assert.equal(m.E.uni.tot, 8); assert(RARO.otroUni()); assert(m.ausencia(7200)); m.cargar(m.serializar()); paso(5); assert(isFinite(m.M.prod)); }
+// la cola: una rareza cada vez, y a las partidas viejas no se les quita nada
+{ RARO.sinCola = false; m.empezar(); m.tic(0.25); m.E.st.juegos = 700; m.E.st.pivotes = 3; paso(3); assert.equal(Object.keys(m.E.ab).length, 1); paso(230); assert.equal(Object.keys(m.E.ab).length, 2); m.cargar(m.serializar()); assert.equal(Object.keys(m.E.ab).length, 2); m.empezar(); m.E.st.juegos = 700; m.E.st.pivotes = 3; m.tic(0.25); assert(Object.keys(m.E.ab).length > 10); RARO.sinCola = true; for (const l of F.logros) if (l[2][0] === 'rar') { m.logro(l[2]); const a = m.avance(l[2]); assert(!a || a[1] === l[2][2], l[0]); } }
 // vitrina y jam
 assert.equal(new Set(F.vitrina.map(v => v.id)).size, 16); m.E.vitT = 0; m.E.st.juegos = 50; { const n = Object.values(m.E.vit).reduce((a, b) => a + b, 0); assert(m.hallar(1)); assert.equal(m.hallar(1), null); assert.equal(Object.values(m.E.vit).reduce((a, b) => a + b, 0), n + 1); m.E.proxJam = 0; assert(m.hayJam()); assert(m.terminarJam(9).id > 0); assert(!m.hayJam()); }
 // la ronda de té se repite y cada vez cuesta más

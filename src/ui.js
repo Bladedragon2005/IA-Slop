@@ -104,7 +104,7 @@ var UI = (function () {
     const p = m.E.pres, s = dur((p.fin - m.E.t) / m.M.tiempo); return p.debe ? `<div class="caja pres" data-k="pres"><small>Le debes a tu yo del futuro. Quedan ${s}</small><b>${eur(p.debe)}</b><button class="boton prim" data-a="pagar" ${m.E.din.gte(p.debe) ? '' : 'disabled'}>Devolvérselo</button></div>`
       : `<div class="caja pres" data-k="pres"><small>Carta de tu yo de dentro de un rato (${s})</small><b>«Toma ${eur(m.E.media * 600)}. En 7 minutos me devuelves la mitad más. Sé dónde vives»</b><div class="fila"><button class="boton prim" data-a="pedir">Aceptar</button><button class="boton" data-a="pasar">No me fío de mí</button></div></div>`;
   }
-  const U = UIRARO({ pestana: () => tab, filtro: f => filtroT = f, romanos: f => romF = f, ola: f => { cerrar(); SONIDO.fx('ola'); ESCENA.ola(false, () => { f(); pintar(); }); }, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
+  const U = UIRARO({ pestana: () => tab, irTab: v => { movilTab('ias'); A.tab(v); }, filtro: f => filtroT = f, romanos: f => romF = f, ola: f => { cerrar(); SONIDO.fx('ola'); ESCENA.ola(false, () => { f(); pintar(); }); }, num, eur, dur, barra, pct, esct, presH, lugarH: () => lugarH(), morph, SONIDO, no: () => no(), flota: (...a) => flota(...a), brindis: (...a) => brindis(...a), ventana: (...a) => ventana(...a), cerrar: () => cerrar(), estropear: () => estropear(), pintar: () => pintar(), $ });
   // ---------- mudanzas ----------
   const rango = (l, n) => l.rangos ? l.rangos[n] : n ? '■'.repeat(n) + '□'.repeat(F.NIVELPOS - n) : '';
   function lugarH() {
@@ -241,11 +241,11 @@ var UI = (function () {
     if (!resena || m.E.suceso || performance.now() > resenaT) return ''; const j = resena;
     return `<div class="caja resena" data-k="${j.n}">${PORTADA.img(j, 88)}<div><div class="fila"><b class="tit">${esct(j.nom)}</b><b class="nota gorda ${colNota(j.nota)}">${j.nota}</b></div>${j.crit.map(([q, c]) => `<p>«${c}» <small>${q}</small></p>`).join('')}<small>${j.nuevo ? `Combinación nueva: ${['fatal', 'regular', 'buena', 'maravillosa'][m.afin(j.g, j.t)]}. ` : ''}${j.moda ? 'Va de moda. ' : ''}Venderá ${eur(j.tot)}, +${num(j.fans)} fans, +${num(j.id)} I+D</small></div></div>`;
   }
-  function brindis(txt, ic, cl) {
+  function brindis(txt, ic, cl, ir) {
     const c = $('#brindis'), ult = c.lastElementChild;
     // varios logros seguidos comparten aviso en vez de tapar la torre
     if (ult && ic === 'trofeo' && ult.dataset.ic === 'trofeo' && txt.startsWith('Logro: ')) { const n = +(ult.dataset.n || 1) + 1; ult.dataset.n = n; ult.lastChild.textContent = n + ' logros, el último: ' + txt.slice(7); return; }
-    const d = document.createElement('div'); d.dataset.ic = ic || 'estrella'; d.className = 'brindis ' + (cl || ''); d.innerHTML = S.img(ic || 'estrella', 28) + '<span></span>'; d.lastChild.textContent = txt; c.appendChild(d); while (c.children.length > 3) c.firstChild.remove(); setTimeout(() => d.remove(), cl === 'largo' ? 7000 : 4200);
+    const d = document.createElement('div'); d.dataset.ic = ic || 'estrella'; d.className = 'brindis ' + (cl || ''); d.innerHTML = S.img(ic || 'estrella', 28) + '<span></span>'; d.lastChild.textContent = txt; if (ir) { d.dataset.a = 'ir'; d.dataset.v = ir; d.setAttribute('role', 'button'); } c.appendChild(d); while (c.children.length > 3) c.firstChild.remove(); setTimeout(() => d.remove(), cl === 'largo' ? 7000 : 4200);
   }
   let tick = null, tFin = 0; const ultN = [];
   function noticia() {

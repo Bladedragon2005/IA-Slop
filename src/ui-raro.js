@@ -15,7 +15,7 @@ var UIRARO = u => {
     { id: 'slop', n: 'El slop', ic: 'slop', hay: () => RARO.haySlop(), av: E => E.tent.length > 1, h: E => { let h; { const tot = E.tent.reduce((a, v) => a.add(v.c), new Decimal(0)); h = carta('slop', S.img('slop', 54), 'El slop: ' + RARO.FASES[E.fase].toLowerCase(), E.fase ? `Tu código va ×${num(1 + 0.3 * E.fase, 1)}. Sus tentáculos se comen el ${Math.round(RARO.comen() * 100)} % de las ventas.` : 'Se mueve cuando no miras. Cuanto más slop juntas, antes se despierta.',
       `${E.fase < 4 ? barra(Math.max(0, E.hambre) / 100, 'slopb') : ''}${E.tent.length ? `<small>Reviéntalos con tres toques, aquí o en la torre. Devuelven lo comido ×${num(RARO.VUELVE, 1)}. Llevan ${eur(tot)}.</small><div class="tents">${E.tent.map((v, i) => `<button class="tent v${v.v}" data-k="${v.s}" data-a="reventar" data-v="${i}">${S.img('tentaculo', 36)}<small>${num(v.c)}</small></button>`).join('')}</div>` : ''}
       <div class="fila"><button class="boton" data-a="cebar" ${E.fase < 4 && E.id >= 20 ? '' : 'disabled'} data-tip="Le das un 10 % de tu I+D y se despierta antes.">Darle de comer</button><button class="boton" data-a="calmar" ${E.fase && E.slop >= 1 ? '' : 'disabled'} data-tip="Se duerme un buen rato y suelta todo lo comido.">Calmarlo (${num(RARO.costeCalma())} de slop)</button></div>`); } return h; } },
-    { id: 'futuro', n: 'El futuro', ic: 'reloj', hay: E => E.st.juegos >= 120, av: E => E.pres && !E.pres.debe, h: E => { let h; h = carta('para', S.img('reloj', 54), 'Préstamos del futuro', `Paradojas: ${E.para}. Código ×${num(RARO.multPara(), 2)} para siempre.`, E.pres ? '<small class="efec">Tienes una carta en el panel del estudio.</small>' : `<small>Tu yo del futuro te escribirá pronto. Si no le pagas, provocas una paradoja: 100 segundos fatales y un premio permanente.</small>`); return h; } },
+    { id: 'futuro', n: 'El futuro', ic: 'reloj', hay: () => RARO.hayFuturo(), av: E => E.pres && !E.pres.debe, h: E => { let h; h = carta('para', S.img('reloj', 54), 'Préstamos del futuro', `Paradojas: ${E.para}. Código ×${num(RARO.multPara(), 2)} para siempre.`, E.pres ? '<small class="efec">Tienes una carta en el panel del estudio.</small>' : `<small>Tu yo del futuro te escribirá pronto. Si no le pagas, provocas una paradoja: 100 segundos fatales y un premio permanente.</small>`); return h; } },
     { id: 'huerto', n: 'Huerto', ic: 'setas', hay: () => RARO.hayHuerto(), av: E => E.huerto.c.filter(RARO.madura).length > 11, h: huerto },
     { id: 'dioses', n: 'Dioses', ic: 'ojo', hay: () => RARO.hayDioses(), av: E => E.altar.s.includes(null) && RARO.rezos() > 0, h: dioses },
     { id: 'paloma', n: 'La jefa', ic: 'palomas', hay: () => RARO.hayPaloma(), h: paloma }
@@ -42,11 +42,12 @@ var UIRARO = u => {
   }
   const sels = {}, zona = z => L.filter(r => (r.z || 'raro') === z), abiertas = (z = 'raro') => zona(z).filter(r => r.hay(m.E));
   function panel(z = 'raro') {
-    const E = m.E, T = zona(z), l = abiertas(z); if (!l.length) return '<p class="texto">Aquí todavía no pasa nada raro.</p>'; if (!l.some(r => r.id === sels[z])) sels[z] = l[l.length - 1].id; sel = sels[z]; vistas[sel] = 1;
-    return `<div class="rarezas">${l.map(r => `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''}" data-k="${r.id}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>`).join('')}${l.length < T.length ? `<span class="no" data-tip="Quedan ${T.length - l.length} por descubrir">${S.img('candado', 22)}<span>${T.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E);
+    const E = m.E, T = zona(z), l = abiertas(z); if (!l.length) return '<p class="texto">Aquí todavía no pasa nada raro.</p>'; if (!l.some(r => r.id === sels[z])) sels[z] = l[l.length - 1].id; sel = sels[z]; if (E.ab[sel] === 1) E.ab[sel] = 2;
+    return `<div class="rarezas">${l.map(r => `<button class="${sel === r.id ? 'si' : ''} ${r.av && r.av(E) ? 'av' : ''} ${E.ab[r.id] === 1 ? 'nuevo' : ''}" data-k="${r.id}" data-a="rareza" data-v="${r.id}">${S.img(r.ic, 30)}<span>${r.n}</span></button>`).join('')}${l.length < T.length ? `<span class="no" data-tip="Quedan ${T.length - l.length} por descubrir">${S.img('candado', 22)}<span>${T.length - l.length} más</span></span>` : ''}</div>` + l.find(r => r.id === sel).h(E);
   }
   const acciones = {
     ...Object.assign({}, ...X.map(x => x.acciones)),
+    ir(v) { const q = L.find(x => x.id === v); if (!q) return; sels[q.z || 'raro'] = v; u.irTab(q.z || 'raro'); },
     rareza(v) { sels[L.find(q => q.id === v).z || 'raro'] = sel = v; SONIDO.fx('tecla'); }, semilla(v) { semilla = v; SONIDO.fx('tecla'); }, trono(v) { trono = +v; SONIDO.fx('tecla'); },
     huerto(v, e) { const c = m.E.huerto.c[v]; if (!c) return RARO.plantar(+v, semilla) ? SONIDO.fx('compra') : no(); const r = RARO.cosechar(+v); SONIDO.fx(r.mad ? 'moneda' : 'bug'); if (r.c && e) flota(e.clientX, e.clientY - 14, '+' + eur(r.c)); if (r.nueva) { SONIDO.fx('logro'); brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } if (r.oro) brindis('La frase perfecta. Código un 25 % mayor, para siempre.', 'trofeo', 'largo'); },
     cosecharT() { let s = new Decimal(0); m.E.huerto.c.forEach((c, i) => { if (RARO.madura(c)) { const r = RARO.cosechar(i); if (r.c) s = s.add(r.c); if (r.nueva) brindis('Semilla nueva: «' + r.p.n + '»', r.p.ic, 'largo'); } }); SONIDO.fx('moneda'); if (s.gt(0)) brindis('Cosecha: ' + eur(s), 'setas'); },
@@ -60,6 +61,7 @@ var UIRARO = u => {
   function evento(t, d) {
     for (const x of X) x.evento(t, d);
     switch (t) {
+      case 'abre': { const q = L.find(x => x.id === d); if (q) { SONIDO.fx('trofeo'); brindis('Nuevo en ' + (q.z ? 'el Sótano' : 'Raro') + ': ' + q.n, q.ic, 'largo nuevo', d); } break; }
       case 'rezo': SONIDO.fx('logro'); brindis(d.n + ' ha escuchado tu petición. Más o menos.', d.ic, 'largo'); break;
       case 'paloma': SONIDO.fx(d[1] ? 'mano' : 'aviso'); if (sel !== 'paloma') brindis(d[0], 'palomas'); break;
       case 'despierta': SONIDO.fx('ola'); brindis('El slop: ' + RARO.FASES[d].toLowerCase(), 'slop', 'largo'); break;

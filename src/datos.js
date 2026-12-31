@@ -348,7 +348,7 @@ DATOS.objetivos = [
   ['Vende humo en la bolsa con ganancia', ['pelotazos', 1], ['min', 4]], ['Pivota 3 veces', ['pivotes', 3], ['hype', 100]], ['Supera una palabra de moda', ['reto', 1], ['min', 8]], ['Contrata una IA que hace IAs', ['ia', 'iaia', 1], ['min', 5]], ['Saca un juego con 95 de nota', ['nota', 95], ['idmin', 10]],
   ['Llega a la Luna', ['ia', 'lunar', 1], ['min', 5]], ['Gana una gala', ['galas', 1], ['hype', 100]], ['Suma 6 niveles de palabras de moda', ['reto', 6], ['min', 10]], ['Convierte un planeta en cerebro', ['ia', 'cerebro', 1], ['min', 6]],
   ['Crea un universo', ['ia', 'universos', 1], ['min', 6]], ['Descubre 100 combinaciones', ['combos', 100], ['idmin', 20]], ['Alcanza La Singularidad™', ['ia', 'singular', 1], ['min', 10]], ['Abre la tapa', ['tapas', 1], ['min', 10]],
-  ['Suma 15 niveles de palabras de moda', ['reto', 15], ['min', 20]], ['Déjales firmar', ['final', 1], ['min', 30]]
+  ['Suma 15 niveles de palabras de moda', ['reto', 15], ['min', 20]], ['Gana un juicio contra un gato', ['rar', 'gatosv', 1], ['min', 10]], ['Baja tres plantas a oscuras en el Sótano', ['rar', 'osc', 3], ['min', 10]], ['Llega a 500 de valor por minuto en la fábrica', ['rar', 'fab', 500], ['min', 12]], ['Llega al martes', ['rar', 'lunes', 1], ['min', 15]], ['Convierte tu escritorio en videojuegos', ['rar', 'uni', 1], ['min', 20]], ['Déjales firmar', ['final', 1], ['min', 30]]
 ];
 
 // ---------- Manos levantadas ---------- lo que dice cada persona de los 500 cuando le haces caso
@@ -444,7 +444,39 @@ DATOS.logros = [
   ['A la moda', 'Publica 10 juegos del género de moda.', ['modas', 10]], ['Hype infinito', 'Llega a 100 de hype.', ['hype', 100]], ['Decisiones, decisiones', 'Resuelve 25 sucesos.', ['sucesos', 25]],
   ['Plantilla completa', 'Reúne a las 16 personas (y animales).', ['gente', 16]], ['Mentora', 'Sube a alguien al nivel 20.', ['nivel', 20]], ['Trilogía', 'Publica una tercera parte.', ['saga', 3]], ['Fast & Fantasy XII', 'Publica una duodécima parte.', ['saga', 12]],
   ['Palabrero', 'Supera las seis palabras de moda.', ['retos6', 1]], ['Diccionario entero', 'Suma 30 niveles de palabras de moda.', ['reto', 30]], ['Discurso preparado', 'Gana una gala.', ['galas', 1]], ['Estantería reforzada', 'Gana 25 galas.', ['galas', 25]],
-  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['El cliente siempre tiene la razón', 'Cumple 10 encargos.', ['encargos', 10]], ['El cliente nunca tiene la razón', 'Cumple 100 encargos.', ['encargos', 100]], ['Hágalo usted mismo', 'Haz 12 reformas en total.', ['reformas', 12]], ['Vendedor de humo', 'Vende un valor por el doble de lo que costó.', ['dobles', 1]], ['El lobo de Bangalore', 'Vende con ganancia 50 veces.', ['pelotazos', 50]], ['Se llama escuchar', 'Atiende 25 manos levantadas entre los 500.', ['ayudas', 25]], ['Puerta abierta', 'Atiende 200 manos levantadas.', ['ayudas', 200]], ['Primero yo', 'Písale un estreno a Humo.ai.', ['pisados', 1]], ['Monopolio de la prisa', 'Písale 20 estrenos a Humo.ai.', ['pisados', 20]], ['Anticuario', 'Encuentra 5 objetos de la vitrina.', ['vitrina', 5]], ['Conservadora del museo', 'Encuentra los 16 objetos de la vitrina.', ['vitrina', 16]], ['Mecanógrafa', 'Escribe 10 palabras en una game jam.', ['jamMax', 10]], ['Dedos de fuego', 'Escribe 18 palabras en una game jam.', ['jamMax', 18]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']]
+  ['¿Hay alguien ahí?', 'Abre la tapa de La Singularidad™.', ['tapas', 1]], ['Muy abierta', 'Abre la tapa 5 veces.', ['tapas', 5]], ['Créditos', 'Déjales firmar.', ['final', 1]], ['El cliente siempre tiene la razón', 'Cumple 10 encargos.', ['encargos', 10]], ['El cliente nunca tiene la razón', 'Cumple 100 encargos.', ['encargos', 100]], ['Hágalo usted mismo', 'Haz 12 reformas en total.', ['reformas', 12]], ['Vendedor de humo', 'Vende un valor por el doble de lo que costó.', ['dobles', 1]], ['El lobo de Bangalore', 'Vende con ganancia 50 veces.', ['pelotazos', 50]], ['Se llama escuchar', 'Atiende 25 manos levantadas entre los 500.', ['ayudas', 25]], ['Puerta abierta', 'Atiende 200 manos levantadas.', ['ayudas', 200]], ['Primero yo', 'Písale un estreno a Humo.ai.', ['pisados', 1]], ['Monopolio de la prisa', 'Písale 20 estrenos a Humo.ai.', ['pisados', 20]], ['Anticuario', 'Encuentra 5 objetos de la vitrina.', ['vitrina', 5]], ['Conservadora del museo', 'Encuentra los 16 objetos de la vitrina.', ['vitrina', 16]], ['Mecanógrafa', 'Escribe 10 palabras en una game jam.', ['jamMax', 10]], ['Dedos de fuego', 'Escribe 18 palabras en una game jam.', ['jamMax', 18]], ['Un googol de euros', 'Gana 10 elevado a 100.', ['ganado', '1e100']],
+  ['Unidad de rescate', 'Haz 5 expediciones a internet profundo.', ['rar', 'expedH', 5]],
+  ['Arqueología digital', 'Encuentra 12 reliquias.', ['rar', 'reliq', 12]],
+  ['Museo del foro', 'Encuentra las 24 reliquias.', ['rar', 'reliq', 24]],
+  ['Un gato menos', 'Gana un juicio.', ['rar', 'gatosv', 1]],
+  ['Jurisprudencia felina', 'Vence a 10 gatos.', ['rar', 'gatosv', 10]],
+  ['Mano verde', 'Descubre 8 semillas.', ['rar', 'semillas', 8]],
+  ['La frase perfecta', 'Cosecha la frase perfecta.', ['rar', 'frase', 1]],
+  ['Al mando', 'La paloma ha decidido 25 cosas.', ['rar', 'palo', 25]],
+  ['Politeísmo', 'Sienta a tres dioses.', ['rar', 'dios', 3]],
+  ['Coleccionista de ausencias', 'Recupera 5 conceptos.', ['rar', 'recu', 5]],
+  ['Cadena de montaje', 'Llega a 1.000 de valor por minuto en la fábrica.', ['rar', 'fab', 1000]],
+  ['Porque sí', 'Supera un reto absurdo.', ['rar', 'retosn', 1]],
+  ['Porque sí, pero mucho', 'Supera 10 niveles de retos.', ['rar', 'retosn', 10]],
+  ['¿Qué juego es este?', 'Supera 3 giros de género.', ['rar', 'giros', 3]],
+  ['Seis bocas que alimentar', 'Ten las seis mascotas.', ['rar', 'masc', 6]],
+  ['Terror de la oficina', 'Vence a 15 rivales con tus mascotas.', ['rar', 'peleas', 15]],
+  ['Álbum lleno', 'Consigue los 36 cromos.', ['rar', 'cromos', 36]],
+  ['Sin ratón, mejor', 'Usa 30 atajos.', ['rar', 'atajos', 30]],
+  ['Sinergias', 'Reestructura la cadena de mando.', ['rar', 'rees', 1]],
+  ['Orquesta de uno', 'Suma 100 niveles de oficios.', ['rar', 'ofi', 100]],
+  ['Donde no llega la fibra', 'Baja 5 plantas a oscuras.', ['rar', 'osc', 5]],
+  ['El Módem', 'Baja 15 plantas a oscuras.', ['rar', 'osc', 15]],
+  ['Orgullo ajeno', 'Tu héroe llega solo al nivel 20.', ['rar', 'heroe', 20]],
+  ['Es martes', 'Llega al martes.', ['rar', 'lunes', 1]],
+  ['Semana laboral', 'Llega al martes 5 veces.', ['rar', 'lunes', 5]],
+  ['Miau cívico', 'Reúne 12 gatos en el desván.', ['rar', 'desvan', 12]],
+  ['Un pequeño paso para un gato', 'Construye la nave de cartón.', ['rar', 'nave', 1]],
+  ['Adiós, escritorio', 'Convierte tu escritorio en videojuegos.', ['rar', 'uni', 1]],
+  ['Adiós a todo', 'Convierte ocho etapas del universo.', ['rar', 'uni', 8]],
+  ['Compromiso', 'Pulsa la vaca 3 veces.', ['rar', 'vaca', 3]],
+  ['Tecnología punta', 'Suelda 5 chips.', ['rar', 'chips', 5]],
+  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 24]]
 ];
 if (typeof module !== 'undefined') module.exports = DATOS;
 // ---------- Dentro de tus juegos ---------- cada nivel es un estudio metido en un juego del nivel de arriba, con peores gráficos

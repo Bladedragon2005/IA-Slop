@@ -25,12 +25,12 @@ var RARO = (() => {
   m.extra({ empresa: () => ({ bot: { n: 0, prox: 0 } }), efectos: ap => ap(['prod', R.multBoton(E().bot.n)]) });
 
   // ---------- préstamos del futuro ----------
-  R.multPara = () => 1 + 0.06 * Math.pow(E().para, 0.8);
+  R.hayFuturo = () => E().st.juegos >= 120; R.multPara = () => 1 + 0.06 * Math.pow(E().para, 0.8);
   R.pedir = () => { const p = E().pres; if (!p || p.debe) return false; const c = D(E().media).mul(600); p.debe = c.mul(1.5); p.fin = E().t + 420; ingresar(c); avisar('presta', c); return true; };
   R.pagar = () => { const e = E(), p = e.pres; if (!p || !p.debe || e.din.lt(p.debe)) return false; e.din = e.din.sub(p.debe); e.pres = null; e.proxPres = e.t + 300; e.st.pagados = (e.st.pagados || 0) + 1; avisar('pagado'); return true; };
   R.pasar = () => { if (E().pres && !E().pres.debe) { E().pres = null; E().proxPres = E().t + 240; } };
   m.extra({ nueva: () => ({ pres: null, proxPres: 0, para: 0 }), revive: e => { if (e.pres && e.pres.debe) e.pres.debe = D(e.pres.debe); }, efectos: ap => ap(['prod', R.multPara()]),
-    tic() { const e = E(); if (e.st.juegos < 120 || !e.media) return; if (!e.proxPres) e.proxPres = e.t + 30; if (!e.pres && e.t > e.proxPres) { e.pres = { fin: e.t + 240 }; avisar('oferta'); } else if (e.pres && e.t > e.pres.fin) { if (e.pres.debe) { e.para++; e.pres = null; e.proxPres = e.t + 420; e.buffs.push({ k: 'prod', x: 0.5, fin: e.t + 100, n: 'Paradoja temporal' }); m.recalcular(); avisar('paradoja', e.para); } else R.pasar(); } } });
+    tic() { const e = E(); if (!R.hayFuturo() || !e.media) return; if (!e.proxPres) e.proxPres = e.t + 30; if (!e.pres && e.t > e.proxPres) { e.pres = { fin: e.t + 240 }; avisar('oferta'); } else if (e.pres && e.t > e.pres.fin) { if (e.pres.debe) { e.para++; e.pres = null; e.proxPres = e.t + 420; e.buffs.push({ k: 'prod', x: 0.5, fin: e.t + 100, n: 'Paradoja temporal' }); m.recalcular(); avisar('paradoja', e.para); } else R.pasar(); } } });
   // ---------- huerto de prompts ---------- las palabras maduras hacen efecto; dos vecinas maduras pueden cruzarse en un hueco
   R.PLANTAS = [
     { id: 'haz', n: 'Haz un juego', ic: 'codigo', t: 2, ef: ['prod', 0.02] }, { id: 'gato', n: 'con gatos', ic: 'gatos', t: 3, ef: ['fans', 0.05] },

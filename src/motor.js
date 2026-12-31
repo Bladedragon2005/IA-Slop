@@ -9,6 +9,7 @@ var MOTOR = (function () {
   const elige = l => l[Math.floor(az() * l.length)];
 
   const EXT = []; // las rarezas de raro.js se enchufan aquí
+  const MIDE = {}, medir = o => Object.assign(MIDE, o);
   const vetado = (t, v) => EXT.some(o => o.impide && o.impide(t, v)); // los retos cierran cosas
   function extra(o) { EXT.push(o); for (const k of ['nueva', 'empresa']) if (o[k]) { const v = o[k](); for (const q in v) if (!(q in E)) E[q] = v[q]; } recalcular(); }
   const deExtras = k => Object.assign({}, ...EXT.map(o => o[k] ? o[k]() : {}));
@@ -431,6 +432,7 @@ var MOTOR = (function () {
   function cobrarObjetivo() { const o = objetivo(); if (!o || !logro(o[1])) return false; E.obj++; const p = premio(o[2]); avisar('objetivo', { o, p }); return p; }
   function logro(v) {
     const [k, a, b] = v, s = E.st;
+    if (k === 'rar') return !!MIDE[a] && MIDE[a](E) >= b;
     switch (k) {
       case 'juegos': return s.juegos >= a; case 'ia': return (s.iaMax[a] || 0) >= b; case 'ganado': return E.ganT.gte(a); case 'nota': return s.notaMax >= a; case 'mala': return s.notaMin < a;
       case 'fans': return s.fansMax >= a; case 'hype': return s.hypeMax >= a; case 'inv': return Object.keys(E.inv).length >= a; case 'mej': return Object.keys(E.mej).length >= a; case 'inven': return !!E.inv[a]; case 'gente': return Object.keys(E.gente).length >= a;
@@ -441,6 +443,7 @@ var MOTOR = (function () {
   function avance(v) {
     const [k, a, b] = v, s = E.st;
     const r = { juegos: s.juegos, nota: s.notaMax, fans: s.fansMax, hype: s.hypeMax, combos: Object.keys(E.combos).length, gente: Object.keys(E.gente).length, vitrina: Object.keys(E.vit).length, reto: sumaPal(), inv: Object.keys(E.inv).length, mej: Object.keys(E.mej).length }[k];
+    if (k === 'rar') return b > 1 && MIDE[a] ? [Math.min(b, MIDE[a](E)), b] : null;
     if (k === 'ia') return b > 1 ? [Math.min(b, s.iaMax[a] || 0), b] : null;
     if (k === 'ganado') return [E.ganT.gte(a) ? D(a) : E.ganT, D(a)];
     const n = r != null ? r : typeof s[k] === 'number' && k !== 'final' ? s[k] : null; return n == null || a <= 1 ? null : [Math.min(a, Math.floor(n)), a];
@@ -539,7 +542,7 @@ var MOTOR = (function () {
   empezar();
 
   return { extra, kit: { D, az: () => az(), avisar: (a, b) => avisar(a, b), ingresar, elige: l => elige(l), titular: (g, t) => titular(g, t) }, get E() { return E; }, get M() { return M; }, IA, MEJ, INV, SL, CAMP, GEN, TEM, SUC, PUNTOS, UMBRAL,
-    vetado, reiniciar, empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
+    vetado, medir, reiniciar, empezar, cargar, serializar, recalcular, tic, cps, clic, cpsIA, multGlobal, precioIA, maxIA, visibleIA, comprarIA, saltos, proxSalto, mejVisible, comprarMejora, invDisp, investigar, slDisp, comprarSlop,
     generos, temas, afin, crear, publicar, teclear, aplastar, prevista, reqAmb, nomAmb, ambIdeal, enModa, multVenta, cuentas, multFans, campana, cumple, secreto, sucesoActual, decidir, globo, slopGanado, ganPara, pivotar, lugar, postal, postales, abierto, metaPostal, mudar, rematar, dentroHay, empujeD, multD, costeD, prodD, clicD, puertaD, HAB, habNivel, habXp, habPuntos, habCerrada, habDisp, aprender, olvidar, tocarD, comprarD, bajarD, enReunion, notaVenta, VIAJE, socio, ofertaSocios, multSlop, chispasGanadas, abrirTapa, chDisp, costeChi, comprarChispa, nivelPal, metaPal, sumaPal, rival, ANO, nivel, xpNivel, nivelMax, aporta, asignar, asignarSolo, secuela, multSaga, ayudar, hallar, hayJam, terminarJam, reformable, reformar, encolar, enCola, hayEncargos, encaja, rechazar, hayBolsa, accion, comprarValor, venderValor, TOPEACC, COMISION, valorDe, romano, objetivo, cobrarObjetivo, avance, logro, tope, GENTE, PAL, CHI, ausencia, mejorCompra, combosBuenas,
     azar: f => { az = f; }, oir: f => oyentes.push(f) };
 })();
