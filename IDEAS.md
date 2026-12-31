@@ -167,3 +167,9 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 2. El táper del fondo de la nevera: algo vive ahí dentro y crece con las reglas del juego de la vida
 - [x] 3. La conga de Navidad: una fila que crece por la oficina
 - [x] 4. El agujero: cavar bajo la torre, vender lo que sale y mejorar la máquina hasta cruzar el planeta (Motherload)
+
+## Decimoctava lista
+
+- [x] 1. Póker de tarjetas de visita: manos, 32 sellos, tienda y quince reuniones (Balatro)
+- [ ] 2. Batalla automática de equipos sobre un tablero (Teamfight Tactics)
+- [ ] 3. El huevo: rueda por la propia pantalla del juego y hay que cuidarlo hasta que se abra

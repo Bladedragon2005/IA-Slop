@@ -80,6 +80,7 @@ while (m.E.t < horas * 3600) {
   if (E.ab.taper && Math.random() < 0.01) { RARO.azarTa(); if (RARO.cierraTa()) { while (RARO.diaTa()); RARO.dejaTa(); } for (const k of ['p', 'z', 'm']) RARO.compraTa(k); }
   if (E.ab.conga && Math.random() < 0.003) { const k = Math.min(E.cga.v, 7); E.cga.w++; E.cga.e[k] = 2; if (E.cga.v < 8) E.cga.v++; m.recalcular(); }
   if (E.ab.hoyo && Math.random() < 0.06 && E.hyo.mx < 199) { E.hyo.mx++; if (E.hyo.mx % 10 === 0) m.recalcular(); }
+  if (E.ab.poker && Math.random() < 0.004 && E.pkr.x < 14) { E.pkr.x++; m.recalcular(); }
   if (E.ab.golf && Math.random() < 0.004) for (let i = 0; i < 8; i++) RARO.DEL.golf.haz();
   if (E.ab.cielo && Math.random() < 0.05) RARO.DEL.cielo.haz();
   if (E.ab.tubos && Math.random() < 0.0015) { RARO.dejaTu(); RARO.abreTu(); for (let i = 0; i < 3000 && !RARO.enTu().fin; i++) { if (i % 10 === 0 && Math.random() < 0.93) RARO.guiaTu(); RARO.pasoTu(0.05); } }
