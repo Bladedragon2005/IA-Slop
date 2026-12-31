@@ -476,7 +476,7 @@ DATOS.logros = [
   ['Adiós a todo', 'Convierte ocho etapas del universo.', ['rar', 'uni', 8]],
   ['Compromiso', 'Pulsa la vaca 3 veces.', ['rar', 'vaca', 3]],
   ['Tecnología punta', 'Suelda 5 chips.', ['rar', 'chips', 5]],
-  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 31]],
+  ['Ya no sé ni qué hago aquí', 'Abre todas las rarezas.', ['rar', 'abiertas', 34]],
   ['Lo he visto con mis ojos', 'Resuelve 6 sucesos distintos.', ['rar', 'sucesos', 6]],
   ['Álbum completo', 'Resuelve los 12 sucesos.', ['rar', 'sucesos', 12]],
   ['Aprendizaje automático', 'Que la IA de verdad sepa 150 palabras.', ['rar', 'palabras', 150]],
@@ -486,10 +486,16 @@ DATOS.logros = [
   ['Bajo tierra', 'Llega a la planta −30.', ['rar', 'ascens', 30]],
   ['El centro del edificio', 'Llega a la planta −100.', ['rar', 'ascens', 100]],
   ['Está todo relacionado', 'Une 5 cosas en el corcho.', ['rar', 'hilos', 5]],
-  ['Quinientas sillas', 'Une todo lo que se puede unir.', ['rar', 'hilos', 20]],
+  ['Quinientas sillas', 'Une todo lo que se puede unir.', ['rar', 'hilos', 23]],
   ['Exterminio', 'Supera el nivel 5 de la caza.', ['rar', 'caza', 5]],
   ['Fin de temporada', 'Supera el nivel 12 de la caza.', ['rar', 'caza', 12]],
   ['Tormenta de ideas', 'Suelta 200 bolas.', ['rar', 'bolas', 200]],
+  ['Arqueología de software', 'Desentierra 6 fósiles distintos.', ['rar', 'fosiles', 6]],
+  ['Hola otra vez, mundo', 'Desentierra los 18 fósiles.', ['rar', 'fosiles', 18]],
+  ['Quórum', 'Aprueba 3 actas en la asamblea.', ['rar', 'actas', 3]],
+  ['Pensamiento único', 'Consigue que casi todos opinen igual el día de la votación.', ['rar', 'unan', 1]],
+  ['Pura raza', 'Cría un juego con 60 puntos de genes.', ['rar', 'cria', 60]],
+  ['Pedigrí', 'Entrega 8 pedidos del criadero.', ['rar', 'pedidosC', 8]],
   ['Jefe de verdad', 'Delega cinco cosas.', ['rar', 'deleg', 5]]
 ];
 if (typeof module !== 'undefined') module.exports = DATOS;

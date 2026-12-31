@@ -37,6 +37,9 @@ while (m.E.t < horas * 3600) {
   if (RARO.hayAsc() && RARO.esperaAsc() <= 0 && Math.random() < 1 / 200) { RARO.bajar(); for (let i = 0; i < 40 && E.asc.v; i++) { RARO.puertaA(i % 3); if (E.asc.v && E.asc.v.vi < 2) RARO.subirA(); else RARO.bajar(); } if (E.asc.v) RARO.subirA(); }
   if (RARO.hayCaz() && Math.random() < 1 / 200) { const d = RARO.datosCz(E.caz.o); const k = Math.round(d.meta * (0.5 + Math.random() * 0.8)); RARO.finCz(E.caz.o, k, k * d.pata); for (const c of RARO.CAZA) RARO.mejorarCz(c[0]); }
   if (RARO.hayTob() && Math.random() < 1 / 25 && RARO.soltarT()) RARO.caeT(Math.floor((Math.random() + Math.random() + Math.random()) / 3 * 7), 8);
+  if (RARO.hayExc()) { RARO.iniExc(); if (E.exc.p > 5 && Math.random() < 0.2) { const l = E.exc.t.map((t, i) => t > 0 ? i : -1).filter(i => i >= 0), b = l.filter(i => E.exc.v[i] >= 0); RARO.picar(Math.random() < 0.55 && b.length ? b[0] : l[Math.floor(Math.random() * l.length)]); } RARO.bajarCapa(); if (E.exc.p > 20) RARO.afilar(); }
+  if (E.asa.s && Math.random() < 0.15) RARO.arengar(Math.floor(Math.random() * 500), 0);
+  if (RARO.hayCri() && Math.random() < 1 / 30) { const l = E.cri.l.slice().sort((a, b) => RARO.sumaG(b) - RARO.sumaG(a)), c = l.find(RARO.cumpleC); if (l.length < 3) RARO.adoptar(); else if (c && l.length > 2) RARO.entregarC(c.k); else if (l.length >= RARO.sitios()) RARO.soltarC(l[l.length - 1].k); if (l.length > 1) RARO.cruzar(l[0].k, l[1].k); }
   if (m.hayJam()) m.terminarJam(6 + Math.floor(Math.random() * 6));
   if (E.ia.propia && Math.random() < 1 / 100) m.ayudar();
   while (m.cobrarObjetivo()); if (E.suceso) m.decidir(0);

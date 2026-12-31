@@ -52,3 +52,10 @@ Van en una pestaña propia, el Sótano, como si fueran máquinas recreativas.
 - [x] 1. El corcho: unir con hilo rojo dos rarezas que tengan que ver. Veinte conexiones escondidas
 - [x] 2. Temporada de bugs: cacerías de medio minuto con su propio árbol de mejoras (Nodebuster)
 - [x] 3. Tobogán de ideas: bolas, clavos y siete cajones
+
+## Quinta lista
+
+- [x] 1. Código heredado: excavar fósiles de 2019 a 1969 siguiendo los números de cada fila y columna (Digseum)
+- [x] 2. La asamblea de los 500: opiniones que se contagian, un megáfono y votaciones
+- [x] 3. Criadero de juegos: cruzar tus juegos, con genes, mutaciones y pedidos
+- [x] 4. Un segundo sótano dibujado, con un cuartito por máquina
